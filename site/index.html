@@ -25,7 +25,7 @@
   --bg:#f7f7f7;--stage:#f2f2f2;--panel:#fff;--ink:#0a0a0a;--t2:#5c5c5c;--t3:#78787c;--line:rgba(0,0,0,.075);--fill:#efefef;--fill2:rgba(29,29,31,.08);--lift:0 1px 2px rgba(0,0,0,.04),0 0 0 1px rgba(0,0,0,.06);--lift2:0 12px 32px -14px rgba(0,0,0,.16),0 0 0 1px rgba(0,0,0,.08);--accent:#0a7cff;--preview-shadow:0 1px 2px rgb(18 24 38 / .05),0 5px 14px -3px rgb(18 24 38 / .08),0 14px 28px -10px rgb(18 24 38 / .08);
   --sbg:#f3f3f3;--ssf:#fff;--ssf2:#e6e6e6;--stx:#0a0a0a;--st2:#8a8a8a;--sln:#e8e8e8;--sac:#0a7cff;color-scheme:light}
 [data-theme=dark]{
-  --bg:#0b0b0c;--stage:#121214;--panel:#161618;--ink:#f5f5f5;--t2:#a1a1a6;--t3:#8a8a8e;--line:rgba(255,255,255,.08);--fill:#202023;--fill2:rgba(255,255,255,.09);--lift:0 0 0 1px rgba(255,255,255,.07);--lift2:0 10px 28px -12px rgba(0,0,0,.38),0 0 0 1px rgba(255,255,255,.11);--accent:#2b8fff;--preview-shadow:0 1px 2px rgb(0 0 0 / .16);
+  --bg:#0b0b0c;--stage:#121214;--panel:#161618;--ink:#f5f5f5;--t2:#a1a1a6;--t3:#8a8a8e;--line:rgba(255,255,255,.055);--fill:#202023;--fill2:rgba(255,255,255,.09);--lift:0 0 0 1px rgba(255,255,255,.035);--lift2:0 10px 28px -12px rgba(0,0,0,.38),0 0 0 1px rgba(255,255,255,.06);--accent:#2b8fff;--preview-shadow:0 1px 2px rgb(0 0 0 / .16);
   --sbg:#0b0b0c;--ssf:#19191b;--ssf2:#2a2a2d;--stx:#f5f5f5;--st2:#8a8a8e;--sln:#262629;--sac:#2b8fff;color-scheme:dark}
 :root{--cv0:#eaedef;--cv1:#dde5e9;--cv2:#cbd5da;--cv3:#f1f4f5;--cv-mid:rgba(255,255,255,.32);--grain:.42;--bad:#E5484D;--good:#30A46C;--font:"Halden",-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;--display:"Halden Display","Halden",-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;--mono:ui-monospace,"SF Mono",Menlo,monospace;--out:cubic-bezier(.22,1,.36,1);--ease:cubic-bezier(.2,0,0,1);--io:cubic-bezier(.65,0,.35,1);--sp-rel:cubic-bezier(.22,1.12,.36,1)}
 :root[data-theme=dark]{--font:"Halden Dark","Halden",-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
@@ -111,7 +111,7 @@ header.sc{box-shadow:inset 0 -1px 0 var(--line)}
   linear-gradient(135deg,color-mix(in srgb,var(--cv1) 22%,var(--cv0)) 0%,var(--cv0) 52%,color-mix(in srgb,var(--cv2) 24%,var(--cv0)) 100%)}
 .thumb.cov,.hero3.cov{box-shadow:none}
 /* dark covers: pure uniform anodized neutral surface, zero blotchy gradients, zero grain — crisp hairline carries elevation */
-:root[data-theme=dark] :is(.thumb.cov,.hero3.cov){background:linear-gradient(180deg,#1b1b1e 0%,#141416 58%,#101012 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.065),inset 0 1px 0 rgba(255,255,255,.055)}
+:root[data-theme=dark] :is(.thumb.cov,.hero3.cov){background:linear-gradient(180deg,#1b1b1e 0%,#141416 58%,#101012 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.028),inset 0 1px 0 rgba(255,255,255,.018)}
 /* cover backgrounds: quiet architectural mineral tones — barely-there temperature shifts so the HMI component and its own accents stay the sole focus. */
 [data-ctx=voice]{--cv0:#eceef1;--cv1:#e1e6ed;--cv2:#d1d7e2;--cv3:#f3f5f8}
 [data-ctx=med]{--cv0:#efedeb;--cv1:#e7e1dd;--cv2:#d9d0cb;--cv3:#f5f3f1}
@@ -319,7 +319,7 @@ footer{margin-top:160px;padding:20px 0 48px;display:flex;justify-content:space-b
 [data-theme=dark] .veil{background:rgba(0,0,0,.35)}
 [data-theme=dark] .seg4 .ind{background:rgba(255,255,255,.12);box-shadow:none}
 @property --dialog-surface-opacity{syntax:"<number>";inherits:true;initial-value:1}
-@property --lift{syntax:"<length>";inherits:false;initial-value:26px}
+@property --lift{syntax:"<length>";inherits:false;initial-value:0px}
 @property --dialog-copy-opacity{syntax:"<number>";inherits:true;initial-value:1}
 .sheet2{position:fixed;left:50%;top:48px;width:min(720px,calc(100vw - 48px));transform:translateX(-50%);transform-origin:top left;isolation:isolate;border-radius:14px;will-change:transform}
 /* one element owns the motion: the surface is drawn by the sheet itself (Dashline .sheet::before) */
@@ -331,9 +331,9 @@ footer{margin-top:160px;padding:20px 0 48px;display:flex;justify-content:space-b
 .sheet2[data-closing] .nv.cb,.sheet2[data-closing] .nv.cb *{transition:none!important;animation-play-state:paused!important;will-change:auto!important}
 .sheet2:focus,.sbody:focus{outline:none}
 .sci{flex:1;min-height:0;display:flex;flex-direction:column;padding:16px 24px 20px}
-.dtop{flex:none;display:flex;align-items:center;justify-content:space-between;height:32px;padding:0 0 0 4px;margin-bottom:12px}
+.dtop{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;height:34px;padding:0 0 0 2px;margin-bottom:12px}
 .dtop .mono{color:var(--t3)}
-.dtop .act{display:flex;gap:4px}
+.dtop .act{display:flex;align-items:center;gap:6px;flex:none}
 .rb{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--t2);transition:background-color .2s,color .2s}
 .rb:hover{background:var(--fill);color:var(--ink)}.rb:disabled{opacity:.3;pointer-events:none}
 .cstage{position:relative;overflow:hidden;user-select:none}
@@ -346,14 +346,11 @@ footer{margin-top:160px;padding:20px 0 48px;display:flex;justify-content:space-b
 .handle::before{content:"";position:absolute;top:0;bottom:0;left:-.5px;width:1px;background:var(--ink);opacity:.45}
 .handle span{position:absolute;top:50%;left:0;border-radius:50%;background:var(--panel);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 4px 12px rgba(0,0,0,.12);display:grid;place-items:center}
 .ecard{flex:1;min-height:0;display:flex;flex-direction:column;overflow:visible}
-.ecard .hero3{flex:none;border-radius:10px;aspect-ratio:16/9;max-height:46dvh;padding:0;display:block}
-.ecard .hero3 .cstage{position:absolute;left:50%;top:50%;width:min(640px,calc(100% - 32px));transform:translate(-50%,-50%)}
+.ecard .hero3{flex:none;border-radius:10px;aspect-ratio:16/9;max-height:46dvh;padding:0;display:block;container-type:size}
+.ecard .hero3 .cstage{position:absolute;left:50%;top:50%;width:min(640px,calc(100cqw - 32px),calc((100cqh - 24px) * var(--stage-ar,1.7778)));transform:translate(-50%,-50%)}
 .ecard .hero3 .htools{position:absolute;left:0;right:0;bottom:16px;margin:0}
-/* centre the component in the space above the Before/After toggle (16 px inset + 36 px control), so tall panels don't sink onto it */
-.ecard .hero3 .cstage{transform:translate(-50%,calc(-50% - var(--lift,26px)))}
-/* phones: the sheet slides up (no cover morph), so the stage can be taller and give the panel air above the toggle */
+/* phones: the sheet slides up (no cover morph), so the stage can be taller */
 @media(max-width:620px){.ecard .hero3{aspect-ratio:4/3}}
-@media(min-width:621px){.ecard .hero3.full-stage:has(.st.dial){aspect-ratio:3/2}}
 .hero3{position:relative;border-radius:16px 16px 0 0;corner-shape:superellipse(1.6);background:var(--stage);display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px}
 
 .hcap{margin:8px 0 0;font-size:12px;line-height:16px;color:var(--t3)}
@@ -481,10 +478,10 @@ footer{margin-top:160px;padding:20px 0 48px;display:flex;justify-content:space-b
 .nv.mp .mp-ring{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2.5px solid #FA243C;box-sizing:border-box;pointer-events:none}
 .nv.mp .mp-p{position:absolute;left:50%;top:50%;border-radius:50%;pointer-events:none}
 /* 025 call banner (silky spring morph across Incoming <-> Active) */
-.nv.cb{--cb-btn:rgba(29,29,31,.08);--cb-div:rgba(15,23,41,.10);--cb-grab:rgba(29,29,31,.16);--cb-ok:#14A085;--cb-no:#D9362B;--cb-sp:cubic-bezier(.24,1.10,.42,1);position:relative;height:108px;width:660px;display:flex;align-items:center;justify-content:space-between;padding:0 20px 8px 20px;gap:20px;border-radius:20px;overflow:hidden;box-shadow:var(--preview-shadow);transition:width .54s var(--cb-sp)}
+.nv.cb{--cb-btn:rgba(29,29,31,.08);--cb-div:rgba(15,23,41,.10);--cb-ok:#14A085;--cb-no:#D9362B;--cb-sp:cubic-bezier(.24,1.10,.42,1);position:relative;height:108px;width:660px;display:flex;align-items:center;justify-content:space-between;padding:0 24px 0 20px;gap:20px;border-radius:20px;overflow:hidden;box-shadow:var(--preview-shadow);transition:width .54s var(--cb-sp)}
 .nv.cb[data-st=active]{width:828px}
 .nv.cb::after{content:"";position:absolute;inset:0;border-radius:inherit;corner-shape:inherit;box-shadow:inset 0 0 0 1px rgba(29,29,31,.05);pointer-events:none}
-[data-theme=dark] .cov .kp:not(.is-b) .nv.cb{--cb-btn:rgba(255,255,255,.12);--cb-div:rgba(255,255,255,.12);--cb-grab:rgba(255,255,255,.22);--cb-ok:#14A085;--cb-no:#FF453A}
+[data-theme=dark] .cov .kp:not(.is-b) .nv.cb{--cb-btn:rgba(255,255,255,.12);--cb-div:rgba(255,255,255,.12);--cb-ok:#14A085;--cb-no:#FF453A}
 [data-theme=dark] .cov .kp:not(.is-b) .nv.cb::after{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 1px 0 rgba(255,255,255,.05)}
 .nv.cb .cb-l{display:flex;align-items:center;gap:20px;min-width:0}
 .nv.cb .cb-r{display:flex;align-items:center;gap:20px;flex:none}
@@ -525,7 +522,6 @@ footer{margin-top:160px;padding:20px 0 48px;display:flex;justify-content:space-b
 .nv.cb .cb-st{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:500;font-size:24px;line-height:32px;color:var(--cb-ok);white-space:nowrap;opacity:0;filter:blur(2.5px);pointer-events:none;transition:opacity .28s var(--out),filter .28s var(--out)}
 .nv.cb .cb-st.is-cur{opacity:1;filter:blur(0)}
 .nv.cb .cb-st.is-prev{opacity:0;filter:blur(2.5px)}
-.nv.cb .cb-grab{position:absolute;left:50%;bottom:8px;width:48px;height:4px;margin-left:-24px;border-radius:999px;background:var(--cb-grab)}
 /* 026 scheduled charging (decluttered HeroUI v3 card anatomy) */
 .sc-card{--sc-bg:#fff;--sc-bd:rgba(15,23,41,.10);--sc-tile:rgba(29,29,31,.06);--sc-acc:#007AFF;--sc-off:rgba(29,29,31,.35);--sc-wk-off:rgba(29,29,31,.42);width:772px;height:320px;padding:28px 32px;border-radius:20px;background:var(--sc-bg);box-shadow:inset 0 0 0 2px var(--sc-bd),var(--preview-shadow);display:flex;flex-direction:column;gap:24px;font-family:var(--font);color:var(--fg);overflow:hidden;text-align:left}
 [data-theme=dark] .cov .kp:not(.is-b) .sc-card{--sc-bg:#222225;--sc-bd:rgba(255,255,255,.09);--sc-tile:rgba(255,255,255,.08);--sc-acc:#0A84FF;--sc-off:rgba(255,255,255,.32);--sc-wk-off:rgba(255,255,255,.40)}
@@ -548,10 +544,10 @@ footer{margin-top:160px;padding:20px 0 48px;display:flex;justify-content:space-b
 .sc-card .sc-d{width:52px;height:44px;border:0;background:transparent;border-radius:12px;font-family:inherit;font-weight:500;font-size:20px;line-height:28px;color:var(--sc-wk-off);cursor:pointer;transition:color .28s ease,transform .4s var(--sp-rel)}
 .sc-card .sc-d:active{transform:scale(.92);transition-duration:.10s;transition-timing-function:var(--ease)}
 .sc-card .sc-d.on{background:var(--sc-tile);color:var(--fg)}
-.sc-card .sc-edit{width:52px;height:44px;border:0;padding:0;background:var(--sc-tile);color:var(--fg);display:grid;place-items:center;cursor:pointer;border-radius:12px;transition:background-color .22s ease,color .22s ease,transform .4s var(--sp-rel)}
+.sc-card .sc-edit{width:52px;height:44px;border:0;padding:0;background:transparent;color:var(--fg);display:grid;place-items:center;cursor:pointer;border-radius:12px;transition:background-color .22s ease,color .22s ease,transform .4s var(--sp-rel)}
 .sc-card .sc-edit:active{transform:scale(.91);transition-duration:.10s;transition-timing-function:var(--ease)}
 /* 027 display brightness (unified greys, spacious rhythm, white thumb) */
-.db-card{--db-bg:#fff;--db-bd:rgba(15,23,41,.10);--db-trk:rgba(29,29,31,.07);--db-sel:#fff;--db-acc:#007AFF;width:772px;height:316px;padding:32px;border-radius:20px;background:var(--db-bg);box-shadow:inset 0 0 0 2px var(--db-bd),var(--preview-shadow);display:flex;flex-direction:column;gap:28px;font-family:var(--font);color:var(--fg);text-align:left}
+.db-card{--db-bg:#fff;--db-bd:rgba(15,23,41,.10);--db-trk:rgba(29,29,31,.07);--db-sel:#fff;--db-acc:#007AFF;width:772px;height:316px;padding:36px 32px;border-radius:20px;background:var(--db-bg);box-shadow:inset 0 0 0 2px var(--db-bd),var(--preview-shadow);display:flex;flex-direction:column;justify-content:space-between;font-family:var(--font);color:var(--fg);text-align:left}
 [data-theme=dark] .cov .kp:not(.is-b) .db-card{--db-bg:#222225;--db-bd:rgba(255,255,255,.09);--db-trk:rgba(255,255,255,.09);--db-sel:rgba(255,255,255,.14);--db-acc:#0A84FF}
 :root:not([data-color=on]) .db-card{--db-acc:var(--fg)}
 .db-card .db-t{margin:0;font-weight:500;font-size:28px;line-height:40px;color:var(--fg)}
@@ -570,6 +566,101 @@ footer{margin-top:160px;padding:20px 0 48px;display:flex;justify-content:space-b
 .db-card .db-sl.is-drag .db-th{transform:scaleY(1.16) scaleX(1.12);transition-duration:.12s;transition-timing-function:var(--ease)}
 .db-card .db-sr{height:10px;flex:1;min-width:0;border-radius:999px;background:var(--db-trk)}
 .db-card .db-val{flex:none;width:48px;text-align:right;font-weight:500;font-size:28px;line-height:40px;font-variant-numeric:tabular-nums;color:var(--fg)}
+/* 028 fan speed (774×116 capsule bar: left Dashline fan, middle 0–7 capsule slider with grey off state, right tabular numeral) */
+.fs-bar{--fs-surf:#fff;--fs-bd:rgba(0,0,0,.06);--fs-trk:#ebebec;--fs-ic:#1d1d1f;--fs-acc:#007AFF;--fs-off:#d2d2d5;--fs-th:#fcfcfc;--fs-dot:rgba(113,113,122,.22);--fs-dot-on:rgba(252,252,252,.28);position:relative;width:774px;height:116px;border-radius:999px;background:var(--fs-surf);box-shadow:var(--preview-shadow);display:grid;grid-template-columns:135px 504px 135px;align-items:center;font-family:var(--font);color:var(--fs-ic)}
+.fs-bar::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:4;box-shadow:inset 0 0 0 1.5px var(--fs-bd)}
+[data-theme=dark] .cov .kp:not(.is-b) .fs-bar{--fs-surf:#222225;--fs-bd:rgba(255,255,255,.09);--fs-trk:rgba(255,255,255,.10);--fs-ic:#fff;--fs-acc:#0A84FF;--fs-off:#3a3a3c;--fs-th:#fcfcfc;--fs-dot:rgba(255,255,255,.22);--fs-dot-on:rgba(255,255,255,.32)}
+:root:not([data-color=on]) .fs-bar{--fs-acc:#1d1d1f;--fs-off:#d2d2d5;--fs-th:#fcfcfc;--fs-dot-on:rgba(255,255,255,.28)}
+:root[data-theme=dark]:not([data-color=on]) .cov .kp:not(.is-b) .fs-bar{--fs-acc:#ededef;--fs-off:#3a3a3c;--fs-th:#141416;--fs-dot-on:rgba(20,20,22,.28)}
+.fs-bar *{box-sizing:border-box}
+.fs-bar .fs-ic{display:grid;place-items:center;padding-left:14px;pointer-events:none;user-select:none;-webkit-user-select:none}
+.fs-bar .fs-ic svg{width:44px;height:44px;display:block;color:var(--fs-ic)}
+.fs-bar .fs-val{display:grid;place-items:center;padding-right:14px;font-family:var(--font);font-weight:600;font-size:40px;line-height:44px;font-variant-numeric:tabular-nums;color:var(--fs-ic);pointer-events:none;user-select:none;-webkit-user-select:none}
+.fs-bar .fs-sl{position:relative;width:504px;height:60px;border-radius:999px;background:var(--fs-trk);cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;overflow:visible;--fw:294px}
+.fs-bar .fs-sl::before{content:"";position:absolute;left:0;right:0;top:-24px;bottom:-24px}
+.fs-bar .fs-clip{position:absolute;inset:0;border-radius:999px;overflow:hidden;pointer-events:none}
+.fs-bar .fs-fill{position:absolute;left:0;top:0;bottom:0;width:var(--fw);min-width:84px;border-radius:999px;background:var(--fs-acc);z-index:1;transition:width .26s var(--out),background-color .22s ease}
+.fs-bar .fs-sl.is-zero .fs-fill{background:var(--fs-off)}
+.fs-bar .fs-th{position:absolute;top:6px;left:calc(var(--fw) - 78px);width:72px;height:48px;border-radius:999px;background:var(--fs-th);box-shadow:0 2px 6px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.08);z-index:3;pointer-events:none;transform-origin:center;transition:left .26s var(--out),transform .34s var(--sp-rel),background-color .22s ease}
+.fs-bar .fs-sl.is-drag .fs-fill{transition:width .10s var(--ease),background-color .22s ease}
+.fs-bar .fs-sl.is-drag .fs-th{transition:left .10s var(--ease),transform .12s var(--ease);transform:scale(.94)}
+.fs-bar .fs-dots{position:absolute;inset:0;pointer-events:none;z-index:2}
+.fs-bar .fs-dot{position:absolute;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--fs-dot);transition:background-color .2s ease,opacity .18s ease}
+.fs-bar .fs-dot.on{background:var(--fs-dot-on)}
+.fs-bar .fs-dot.cur{opacity:0}
+/* 029 airflow scale (774×116 25-tick 0–6 precision ruler: 3-tier heights + proximity wave drag + 40px SemiBold numeral) */
+.as-bar{--as-surf:#fff;--as-bd:rgba(0,0,0,.06);--as-ink:#1d1d1f;--as-fill:linear-gradient(90deg,rgba(29,29,31,0) 0%,rgba(29,29,31,.035) 50%,rgba(29,29,31,.115) 100%);--as-tk-end:rgba(29,29,31,.72);--as-tk-end-on:rgba(29,29,31,.32);--as-tk-maj-on:rgba(29,29,31,.26);--as-tk-maj:rgba(29,29,31,.42);--as-tk-min-on:rgba(29,29,31,.11);--as-tk-min:rgba(29,29,31,.16);--as-nd-sh:0 2px 8px rgba(0,0,0,.18);--nx:252px;position:relative;width:774px;height:116px;border-radius:24px;corner-shape:superellipse(1.6);background:var(--as-surf);box-shadow:var(--preview-shadow);overflow:hidden;display:grid;grid-template-columns:135px 504px 135px;align-items:center;font-family:var(--font);color:var(--as-ink)}
+.as-bar::after{content:"";position:absolute;inset:0;border-radius:inherit;corner-shape:inherit;pointer-events:none;z-index:4;box-shadow:inset 0 0 0 1.5px var(--as-bd)}
+[data-theme=dark] .cov .kp:not(.is-b) .as-bar{--as-surf:#222225;--as-bd:rgba(255,255,255,.09);--as-ink:#fff;--as-fill:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.045) 50%,rgba(255,255,255,.14) 100%);--as-tk-end:rgba(255,255,255,.80);--as-tk-end-on:rgba(255,255,255,.34);--as-tk-maj-on:rgba(255,255,255,.28);--as-tk-maj:rgba(255,255,255,.46);--as-tk-min-on:rgba(255,255,255,.12);--as-tk-min:rgba(255,255,255,.18);--as-nd-sh:0 0 12px rgba(255,255,255,.26)}
+.as-bar *{box-sizing:border-box}
+.as-bar .as-fill{position:absolute;left:0;top:0;bottom:0;width:calc(135px + var(--nx));background:var(--as-fill);pointer-events:none;z-index:0;transition:width .32s var(--sp-rel),opacity .22s ease}
+.as-bar.is-zero .as-fill{width:0;opacity:0}
+.as-bar.is-drag .as-fill{transition:opacity .16s ease}
+.as-bar .as-ic{position:relative;z-index:1;display:grid;place-items:center;pointer-events:none;user-select:none;-webkit-user-select:none;transition:opacity .22s ease}
+.as-bar.is-zero .as-ic{opacity:.42}
+.as-bar .as-ic svg{width:44px;height:44px;display:block;color:var(--as-ink)}
+.as-bar .as-val{position:relative;z-index:1;display:grid;place-items:center;font-family:var(--font);font-weight:600;font-size:40px;line-height:44px;font-variant-numeric:tabular-nums;color:var(--as-ink);pointer-events:none;user-select:none;-webkit-user-select:none;transition:opacity .22s ease}
+.as-bar .as-vp{height:52px;width:44px;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 16%,#000 84%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0%,#000 16%,#000 84%,transparent 100%)}
+.as-bar .as-reel{display:flex;flex-direction:column;transform:translate3d(0,calc(var(--lvl,3) * -52px),0);transition:transform .34s cubic-bezier(.22,1,.36,1);will-change:transform}
+.as-bar .as-reel span{display:grid;place-items:center;height:52px;line-height:44px}
+.as-bar.is-zero .as-val{opacity:.48}
+.as-bar .as-sl{position:relative;z-index:1;width:504px;height:68px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.as-bar .as-sl::before{content:"";position:absolute;left:-14px;right:-14px;top:-24px;bottom:-24px}
+.as-bar .as-tks{position:absolute;inset:0;pointer-events:none;z-index:1}
+.as-bar .as-tk{position:absolute;top:50%;width:2.5px;height:26px;margin:-13px 0 0 -1.25px;border-radius:999px;background:var(--as-tk-min);transform:scaleY(var(--sy,1));opacity:var(--op,1);transition:background-color .14s ease,transform .22s var(--out),opacity .16s ease;will-change:transform,opacity}
+.as-bar .as-sl.is-drag .as-tk{transition:background-color .08s ease,transform .08s var(--ease),opacity .08s ease}
+.as-bar .as-tk.on{background:var(--as-tk-min-on)}
+.as-bar .as-tk.maj{width:3px;height:36px;margin:-18px 0 0 -1.5px;background:var(--as-tk-maj)}
+.as-bar .as-tk.maj.on{background:var(--as-tk-maj-on)}
+.as-bar .as-tk.end{width:3px;height:44px;margin:-22px 0 0 -1.5px;background:var(--as-tk-end)}
+.as-bar .as-tk.end.on{background:var(--as-tk-end-on)}
+.as-bar .as-nd{position:absolute;top:50%;left:var(--nx);width:10px;height:68px;margin:-34px 0 0 -5px;border-radius:999px;background:var(--as-ink);box-shadow:var(--as-nd-sh);pointer-events:none;z-index:2;transform-origin:center;transition:left .32s var(--sp-rel),transform .34s var(--sp-rel),opacity .22s ease}
+.as-bar.is-zero .as-nd{opacity:.48}
+.as-bar .as-sl.is-drag .as-nd{transition:transform .12s var(--ease);transform:scale(.93)}
+/* 030 memory parking (660×648 spacious 3-row floating side panel aligned 1:1 with .nv/002 type & color tokens) */
+.mr-card{--fg:#1d1d1f;--mfg:rgba(29,29,31,.65);--mr-surf:rgba(255,255,255,.92);--mr-bd:rgba(29,29,31,.05);--mr-sel:#ededef;--mr-tag-bg:rgba(29,29,31,.08);--mr-tag-fg:rgba(29,29,31,.65);--mr-acc:#007AFF;--mr-acc-e:#409CFF;--mr-on-acc:#fff;--mr-rt:rgba(29,29,31,.38);--mr-map-bg:rgba(29,29,31,.05);--mr-map-sel:#fff;position:relative;width:660px;height:648px;padding:24px;border-radius:20px;background:var(--mr-surf);box-shadow:inset 0 0 0 2px var(--mr-bd),var(--preview-shadow);display:flex;flex-direction:column;gap:20px;font-family:var(--font);color:var(--fg);text-align:left}
+[data-theme=dark] .cov .kp:not(.is-b) .mr-card{--fg:#fff;--mfg:rgba(255,255,255,.60);--mr-surf:#232326;--mr-bd:rgba(255,255,255,.09);--mr-sel:#2e2e32;--mr-tag-bg:rgba(255,255,255,.10);--mr-tag-fg:rgba(255,255,255,.60);--mr-acc:#0c6fd2;--mr-acc-e:#0a84ff;--mr-on-acc:#fff;--mr-rt:rgba(255,255,255,.40);--mr-map-bg:rgba(255,255,255,.05);--mr-map-sel:rgba(255,255,255,.08)}
+:root:not([data-color=on]) .mr-card{--mr-acc:#1d1d1f;--mr-acc-e:rgba(255,255,255,.14);--mr-on-acc:#fff}
+:root[data-theme=dark]:not([data-color=on]) .cov .kp:not(.is-b) .mr-card{--mr-acc:#f5f5f7;--mr-acc-e:rgba(255,255,255,.22);--mr-on-acc:#141416}
+.mr-card *{box-sizing:border-box}
+.mr-card .mr-hd{flex:none;height:52px;padding:0 2px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mr-card .mr-hdl{display:flex;align-items:center;gap:12px;min-width:0}
+.mr-card .mr-close{flex:none;width:44px;height:44px;border:0;padding:0;border-radius:12px;background:transparent;color:var(--fg);display:grid;place-items:center;cursor:pointer;transition:background-color .2s ease,transform .38s var(--sp-rel)}
+.mr-card .mr-close:active{transform:scale(.92);transition-duration:.10s;transition-timing-function:var(--ease)}
+.mr-card .mr-ht{margin:0;font-weight:500;font-size:32px;line-height:44px;color:var(--fg);white-space:nowrap}
+.mr-card .mr-edit{flex:none;width:44px;height:44px;padding:0;border:0;border-radius:12px;background:transparent;color:var(--fg);display:grid;place-items:center;cursor:pointer;transition:background-color .2s ease,transform .38s var(--sp-rel)}
+.mr-card .mr-edit:active{transform:scale(.92);transition-duration:.10s;transition-timing-function:var(--ease)}
+.mr-card .mr-list{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.mr-card .mr-ind{position:absolute;top:0;left:0;border-radius:16px;background:var(--mr-sel);pointer-events:none;z-index:0;transform-origin:0 0}
+.mr-card .mr-row{position:relative;z-index:1;flex:none;width:100%;height:140px;padding:20px 20px 20px 24px;border:0;border-radius:16px;background:transparent;color:inherit;font-family:inherit;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:24px;cursor:pointer;transition:transform .38s var(--sp-rel)}
+.mr-card .mr-row:active{transform:scale(.985);transition-duration:.10s;transition-timing-function:var(--ease)}
+.mr-card .mr-row.on{background:var(--mr-sel)}
+.mr-card .mr-list:has(.mr-ind) .mr-row.on{background:transparent}
+.mr-card .mr-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.mr-card .mr-top{display:flex;align-items:center;gap:12px;min-width:0}
+.mr-card .mr-tag{flex:none;height:34px;padding:0 12px;border-radius:999px;background:var(--mr-tag-bg);color:var(--mr-tag-fg);font-weight:500;font-size:20px;line-height:28px;display:inline-flex;align-items:center;justify-content:center;transition:background-color .22s ease,color .22s ease,box-shadow .22s ease}
+.mr-card .mr-row.on .mr-tag{background:var(--mr-acc);box-shadow:inset 0 0 0 2px var(--mr-acc-e);color:var(--mr-on-acc)}
+.mr-card .mr-name{margin:0;font-weight:500;font-size:28px;line-height:38px;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mr-card .mr-addr{margin:0;font-weight:500;font-size:24px;line-height:32px;color:var(--mfg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mr-card .mr-map{flex:none;width:124px;height:96px;border-radius:12px;background:var(--mr-map-bg);display:grid;place-items:center;color:var(--mr-rt);transition:background-color .24s ease,color .24s ease}
+.mr-card .mr-row.on .mr-map{background:var(--mr-map-sel);color:var(--mr-acc)}
+.mr-card .mr-map svg{width:124px;height:96px;display:block}
+.mr-card .mr-ft{flex:none;height:68px;margin-top:4px;display:flex;align-items:center}
+.mr-card .mr-new{flex:1;height:68px;border:0;border-radius:16px;background:var(--mr-acc);box-shadow:inset 0 0 0 2px var(--mr-acc-e);color:var(--mr-on-acc);font-family:inherit;font-weight:500;font-size:28px;line-height:40px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .38s var(--sp-rel)}
+.mr-card .mr-new:active{transform:scale(.97);transition-duration:.10s;transition-timing-function:var(--ease)}
+/* 031 parking summary (772×128 read-only 3-metric floating toast: refined 56px colorful layered icons + balanced flex spacing) */
+.ps-bar{--fg:#1d1d1f;--mfg:rgba(29,29,31,.65);--ps-surf:#fff;--ps-bd:rgba(15,23,41,.08);--ps-sep:rgba(15,23,41,.08);--ps-ped-a:#5b6472;--ps-ped-b:#272b33;--ps-pole-a:#9aa2b1;--ps-pole-b:#636b78;--ps-sh:rgba(15,23,41,.10);position:relative;width:772px;height:128px;padding:0 36px;border-radius:20px;background:var(--ps-surf);box-shadow:var(--preview-shadow);display:flex;align-items:center;justify-content:space-between;font-family:var(--font);color:var(--fg);text-align:left}
+.ps-bar::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px var(--ps-bd)}
+[data-theme=dark] .cov .kp:not(.is-b) .ps-bar{--fg:#fff;--mfg:rgba(255,255,255,.65);--ps-surf:#222225;--ps-bd:rgba(255,255,255,.09);--ps-sep:rgba(255,255,255,.10);--ps-ped-a:#eef2f7;--ps-ped-b:#9ba3b2;--ps-pole-a:#c4cbd6;--ps-pole-b:#7f8794;--ps-sh:rgba(0,0,0,.35)}
+.ps-bar *{box-sizing:border-box}
+.ps-bar .ps-item{display:flex;align-items:center;gap:16px}
+.ps-bar .ps-ic{flex:none;width:56px;height:56px;display:grid;place-items:center}
+.ps-bar .ps-ic svg{width:56px;height:56px;display:block}
+.ps-bar .ps-tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ps-bar .ps-v{font-weight:600;font-size:32px;line-height:38px;font-variant-numeric:tabular-nums;color:var(--fg);white-space:nowrap}
+.ps-bar .ps-v small{font-weight:500;font-size:22px;color:var(--mfg);margin-left:4px}
+.ps-bar .ps-l{font-weight:500;font-size:20px;line-height:26px;color:var(--mfg);white-space:nowrap}
+.ps-bar .ps-sep{flex:none;width:1.5px;height:48px;border-radius:999px;background:var(--ps-sep)}
 .pl .hd{justify-content:space-between}.pl .ic{display:flex;gap:20px}
 .pl .inf{display:flex;flex-direction:column;gap:12px}.pl .nm{display:flex;flex-direction:column;gap:4px}
 .pl .tags{display:flex;gap:12px}.pl .tags i{font-style:normal;height:38px;min-width:80px;padding:0 16px;display:flex;align-items:center;justify-content:center;border-radius:999px;background:var(--muted);color:var(--mfg);font-size:20px;line-height:28px}
@@ -711,10 +802,10 @@ footer{margin-top:160px;padding:20px 0 48px;display:flex;justify-content:space-b
 .is-b .b1 .pl svg{width:24px;height:24px}
 .cstage .cs{background:transparent}
 .hero3 .handle span{width:28px;height:28px;margin:-14px 0 0 -14px}
-.seg4{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:10px;corner-shape:superellipse(1.6);background:color-mix(in srgb,var(--ink) 6%,transparent)}
-.seg4 button{position:relative;z-index:1;height:28px;min-width:64px;padding:0 14px;border-radius:6px;font-size:13px;color:var(--t2);transition:color .2s}
+.seg4{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:9px;corner-shape:superellipse(1.6);background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.seg4 button{position:relative;z-index:1;height:28px;min-width:60px;padding:0 12px;border-radius:6px;font-size:13px;line-height:1;display:inline-flex;align-items:center;justify-content:center;color:var(--t2);transition:color .2s}
 .seg4 button.on{color:var(--ink)}
-.seg4 .ind{position:absolute;top:4px;left:4px;height:calc(100% - 8px);border-radius:6px;corner-shape:superellipse(1.6);background:var(--panel);box-shadow:0 1px 2px rgba(0,0,0,.06),0 0 0 .5px rgba(0,0,0,.06);transition:transform .45s var(--out),width .45s var(--out)}
+.seg4 .ind{position:absolute;top:3px;left:3px;height:calc(100% - 6px);border-radius:6px;corner-shape:superellipse(1.6);background:var(--panel);box-shadow:0 1px 2px rgba(0,0,0,.06),0 0 0 .5px rgba(0,0,0,.06);transition:transform .45s var(--out),width .45s var(--out)}
 .art{flex:1;min-height:0;display:flex;flex-direction:column;padding:12px 0 0}
 .art h2{font-family:var(--display);font-size:18px;line-height:26px;font-weight:600;letter-spacing:-.005em}
 .art .lede{margin:6px 0 0;font-size:14px;line-height:22px;color:var(--t2)}
@@ -725,7 +816,7 @@ footer{margin-top:160px;padding:20px 0 48px;display:flex;justify-content:space-b
 .dp span{display:block;font-size:12px;line-height:16px;color:var(--t3)}
 .dp p{margin:4px 0 0;font-size:15px;line-height:22px;color:var(--ink)}
 .bv[data-for=b] .chg{margin-bottom:20px}
-.dname{display:flex;align-items:center;gap:8px;font-size:15px;line-height:22px;font-weight:600;color:var(--ink)}
+.dname{display:inline-flex;align-items:baseline;gap:8px;font-size:15px;line-height:22px;font-weight:600;color:var(--ink)}
 .dname i{font-style:normal;font:400 13px/22px var(--font);color:var(--t3);font-variant-numeric:tabular-nums}
 .lede+.kv{margin-top:16px}
 .kv{margin:0;padding:12px 20px;border-radius:12px;corner-shape:superellipse(1.6);background:var(--stage)}
@@ -855,8 +946,12 @@ body.lock{overflow:hidden}
 .dn-bloom.is-light{background:radial-gradient(circle,rgba(29,29,31,.11) 0%,rgba(29,29,31,.07) 52%,rgba(29,29,31,0) 74%)}
 [data-theme=dark] .dn-bloom.is-light{background:radial-gradient(circle,rgba(255,255,255,.16) 0%,rgba(255,255,255,.09) 52%,rgba(255,255,255,0) 74%)}
 .dn-wash-host{position:relative;overflow:hidden;isolation:isolate}
+.dn-wash-host.dn-washing::after{opacity:0!important;transition:none!important}
+.dn-wash-host.dn-washing-self{box-shadow:none!important;transition:none!important}
 .dn-wash-layer{position:absolute;inset:0;z-index:-1;border-radius:inherit;overflow:hidden;pointer-events:none}
-.dn-wash-dot{position:absolute;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%) scale(0);will-change:transform}
+.dn-wash-fill{position:absolute;inset:0;border-radius:inherit;pointer-events:none;will-change:clip-path}
+.dn-wash-ring{position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;will-change:clip-path}
+.dn-wash-ring-old{position:absolute;inset:0;z-index:2;border-radius:inherit;pointer-events:none}
 /* Detail-only interactive tactility */
 .sheet2 .cs.a .rs .opt{cursor:pointer;transition:transform .38s var(--sp-rel)}
 .sheet2 .cs.a .rs .opt:active{transform:scale(.988);transition-duration:.10s;transition-timing-function:var(--ease)}
@@ -1000,8 +1095,8 @@ details.it-panel:not([open]) .it-chevron img{transform:rotate(-90deg)}
 const TOTAL=100;
 const CDESC={All:'Before/after fixes for AI-made car screens, one rule at a time.',Layout:'Canvas, splits and where things sit on a wide screen.',Hierarchy:'What gets read first in a one-second glance.',Controls:'Targets a moving hand can actually hit.',Color:'Contrast for day, night and glare.',Type:'Sizes and weights read at arm’s length.',Icons:'Shapes that read without labels.',Motion:'Movement that informs, never distracts.',States:'Loading, empty, error and disabled, in the car.','Voice & AI':'Say it once; the screen answers with the right amount.',Screens:'Full screens, put together.'};
 /* sidebar: what's published, by where it lives in the car; the rest is announced as coming soon */
-const CHAPTERS=['Navigation','Settings','Voice & AI','Driving assist','Media'],SOON=['Climate'];
-const CAT_OF={nav:'Navigation',inf:'Settings',veh:'Settings',voice:'Voice & AI',adas:'Driving assist',med:'Media'};
+const CHAPTERS=['Navigation','Settings','Voice & AI','Driving assist','Media','Climate'],SOON=[];
+const CAT_OF={nav:'Navigation',inf:'Settings',veh:'Settings',voice:'Voice & AI',adas:'Driving assist',med:'Media',cli:'Climate'};
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const pad=n=>String(n).padStart(3,'0');
 const ARROW_L='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>';
@@ -1455,7 +1550,7 @@ J:{W:1080,H:560,cv:{W:984,top:0},fullStage:true,name:'Multi-stop itinerary',cove
   wrong:[['Header divider','A rule separates the destination count from the route.'],['Blue markers throughout','The origin and both destinations use blue markers.'],['Blue-tinted edit button','The footer action introduces another blue surface.']],
   notes:[['Space under the title','The header and timeline are separated by spacing.'],['Markers by stop type','Green origin, numbered waypoint, hollow segment and red arrival.'],['Secondary edit button','The existing secondary button keeps the focus on the itinerary.']],
   html:(_,cover)=>itinerary(cover),before:()=>ITINERARY_BEFORE},
-N:{W:1100,H:618,cv:{W:760,top:1,topPadding:80},cw:512,name:'Dial pad',cover:1,ask:'Design a phone dial pad for a car screen, 512 × 582 px, light theme. Content, exactly: the number “186” with a delete button beside it, the keys 1–9, *, 0 and #, and a call button. Nothing else.',wrong:[['Digits at 32 px','Small for a glance at arm’s length.'],['A full-width pill','The call key stretches across, radius 36.'],['Radius 18 keys','Rounder than the library’s 12.']],notes:[['Keys 160 × 86','White keys, 16 apart, rows 12 apart.'],['Digits at 40 px','The number above at 48, centred.'],['A filled phone','The library’s filled phone on a green key.']],
+N:{W:1320,H:742,cv:{W:760,top:1,topPadding:80},cw:512,name:'Dial pad',cover:1,ask:'Design a phone dial pad for a car screen, 512 × 582 px, light theme. Content, exactly: the number “186” with a delete button beside it, the keys 1–9, *, 0 and #, and a call button. Nothing else.',wrong:[['Digits at 32 px','Small for a glance at arm’s length.'],['A full-width pill','The call key stretches across, radius 36.'],['Radius 18 keys','Rounder than the library’s 12.']],notes:[['Keys 160 × 86','White keys, 16 apart, rows 12 apart.'],['Digits at 40 px','The number above at 48, centred.'],['A filled phone','The library’s filled phone on a green key.']],
   html:()=>`<div class="st dial"><div class="dp-n"><span class="dp-value">186</span><span class="dp-x"><svg width="72" height="72" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.1966 16H33.1397C34.72 16 36 17.3018 36 18.9091V29.0909C36 30.6982 34.72 32 33.1397 32H20.1966C19.6389 32 19.1526 31.7964 18.7593 31.3964L12.3593 24.8873C11.8802 24.4 11.8802 23.6 12.3593 23.1127L18.7593 16.6036C19.1526 16.2036 19.6389 16 20.1966 16Z"/><path d="M23 21L29 27M29 21L23 27"/></svg></span></div><div class="dp-k"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>*</i><i>0</i><i>#</i></div><span class="dp-c">${IC.phone}</span></div>`,
   before:()=>`<div class="dp-root">
 <style>
@@ -2567,7 +2662,6 @@ CB:{W:980,H:550,name:'Call banner',cover:1,
         <span class="cb-st" data-lbl="active">On call</span>
       </span>
     </div>
-    <span class="cb-grab" aria-hidden="true"></span>
   </div>`,
   before:()=>`<div class="cb-b0" role="region" aria-label="Call banner">
   <style>
@@ -2600,7 +2694,7 @@ SC:{W:960,H:540,name:'Scheduled charging',cover:1,
     </div>
     <div class="sc-ft">
       <div class="sc-days"><button class="sc-d on" type="button" aria-label="Monday">M</button><button class="sc-d on" type="button" aria-label="Tuesday">T</button><button class="sc-d on" type="button" aria-label="Wednesday">W</button><button class="sc-d on" type="button" aria-label="Thursday">T</button><button class="sc-d on" type="button" aria-label="Friday">F</button><button class="sc-d" type="button" aria-label="Saturday">S</button><button class="sc-d" type="button" aria-label="Sunday">S</button></div>
-      <button class="sc-edit" type="button" aria-label="Edit schedule"><svg width="28" height="28" viewBox="10 10 28 28" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M24 13.5H16C15.2044 13.5 14.4413 13.8161 13.8787 14.3787C13.3161 14.9413 13 15.7044 13 16.5V32.5C13 33.2956 13.3161 34.0587 13.8787 34.6213C14.4413 35.1839 15.2044 35.5 16 35.5H32C32.7956 35.5 33.5587 35.1839 34.1213 34.6213C34.6839 34.0587 35 33.2956 35 32.5V24.5"/><path d="M35.5 13L23.5 25"/></svg></button>
+      <button class="sc-edit" type="button" aria-label="Edit schedule"><svg width="36" height="36" viewBox="8 8 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M23.5 13H17A4 4 0 0 0 13 17V31A4 4 0 0 0 17 35H31A4 4 0 0 0 35 31V24.5"/><path d="M35.5 12.5L23.5 24.5"/></svg></button>
     </div>
   </div>`,
   before:()=>`<div class="sc-b" role="region" aria-label="Scheduled charging">
@@ -2660,6 +2754,175 @@ DB:{W:960,H:540,name:'Display brightness',cover:1,
   <div class="db-b-tabs"><span class="on">Auto</span><span>Day</span><span>Night</span></div>
   <div class="db-b-row"><label>Level</label><div class="db-b-bar"><i></i></div><span class="db-b-v">30%</span></div>
 </div>`},
+FS:{W:960,H:540,name:'Fan speed',cover:1,
+  ask:'Design a single-capsule floating fan speed bar for a car climate screen, 774 × 116 px, light theme. No title text or nested boxes. Left static Dashline fan icon, middle interactive 7-step recessed capsule slider set to 3, right heavy tabular numeral 3.',
+  wrong:[['Card box & heading','Adding a card box and title wastes vertical space on a climate overlay.'],['Thin 4 px slider','Tiny circular handle and cramped tick numbers are hard to grab while driving.'],['Duplicate icon labels','Repeating fan icons with OFF/MAX text on both ends creates false button affordances.']],
+  notes:[['One 774 × 116 pill','Single full-radius capsule aligns icon, 0–6 stepped slider and live value in one clean axis.'],['60 px stepped track','Recessed capsule track with 72 × 48 px white pill thumb, 7 dots at 70 px pitch, and grey off state at 0.'],['Balanced ink weight','44 px filled Dashline fan icon on the left pairs optically with a 40 px SemiBold numeral on the right.']],
+  html:()=>{const fan=`<svg viewBox="9.5 9.5 29 29" fill="none" aria-hidden="true"><path d="M24.932 20.262C25.502 18.42 25.657 17.576 25.76 15.837C25.914 13.67 24.978 11.231 22.123 10.299C18.645 9.211 15.428 11.497 14.807 14.871C14.342 17.622 15.277 19.179 17.042 19.177C18.807 19.176 20.286 19.876 20.925 21.028C21.466 22.31 21.594 23.477 20.262 23.068C18.42 22.498 17.576 22.343 15.837 22.24C13.67 22.086 11.231 23.022 10.299 25.877C9.21099 29.355 11.497 32.572 14.871 33.193C17.622 33.658 19.179 32.723 19.177 30.958C19.176 29.193 19.876 27.714 21.028 27.075C22.31 26.534 23.477 26.406 23.068 27.738C22.498 29.58 22.343 30.424 22.24 32.163C22.086 34.33 23.022 36.769 25.877 37.701C29.355 38.789 32.572 36.503 33.193 33.129C33.658 30.378 32.723 28.821 30.958 28.823C29.193 28.824 27.714 28.124 27.075 26.972C26.534 25.69 26.406 24.523 27.738 24.932C29.58 25.502 30.424 25.657 32.163 25.76C34.33 25.914 36.769 24.978 37.701 22.123C38.789 18.645 36.503 15.428 33.129 14.807C30.378 14.342 28.821 15.277 28.823 17.042C28.824 18.807 28.124 20.286 26.972 20.925C25.69 21.466 24.523 21.594 24.932 20.262Z" fill="currentColor"/></svg>`;
+    const dots=[0,1,2,3,4,5,6].map(i=>`<i class="fs-dot${i<3?' on':''}${i===3?' cur':''}" style="left:${42+i*70}px"></i>`).join('');
+    return `<div class="fs-bar" role="region" aria-label="Fan speed" data-lvl="3">
+    <div class="fs-ic" aria-hidden="true">${fan}</div>
+    <div class="fs-sl" role="slider" tabindex="0" aria-label="Fan speed" aria-valuemin="0" aria-valuemax="6" aria-valuenow="3" aria-valuetext="Level 3">
+      <span class="fs-clip"><span class="fs-fill"></span><span class="fs-dots" aria-hidden="true">${dots}</span><span class="fs-th"></span></span>
+    </div>
+    <span class="fs-val" aria-live="polite">3</span>
+  </div>`},
+  before:()=>`<div class="fs-b" role="region" aria-label="Fan speed">
+  <style>
+    .fs-b{box-sizing:border-box;width:772px;height:212px;padding:24px;border-radius:14px;background:#fff;border:1px solid #e2e8f0;box-shadow:0 2px 10px rgba(15,23,42,.06);display:flex;flex-direction:column;justify-content:space-between;font-family:var(--font);color:#0f172a;text-align:left}
+    .fs-b *{box-sizing:border-box;margin:0}
+    .fs-b-hd{display:flex;align-items:baseline;justify-content:space-between}
+    .fs-b-t{font-size:18px;font-weight:700}
+    .fs-b-s{font-size:13px;color:#64748b;margin-top:3px}
+    .fs-b-badge{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:#eff6ff;color:#2563eb}
+    .fs-b-sl{display:flex;flex-direction:column;gap:8px}
+    .fs-b-bar{height:4px;border-radius:99px;background:#e2e8f0;position:relative}
+    .fs-b-bar i{display:block;width:43%;height:100%;background:#2563eb;border-radius:99px;position:relative}
+    .fs-b-bar i::after{content:"";position:absolute;right:-7px;top:-5px;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid #2563eb}
+    .fs-b-ticks{display:flex;justify-content:space-between;font-size:11px;color:#94a3b8}
+    .fs-b-act{display:flex;gap:10px}
+    .fs-b-act span{height:34px;padding:0 16px;border-radius:8px;border:1px solid #cbd5e1;display:inline-flex;align-items:center;font-size:13px;color:#475569}
+    .fs-b-act span.on{background:#eff6ff;border-color:#2563eb;color:#1d4ed8;font-weight:600}
+  </style>
+  <div class="fs-b-hd"><div><p class="fs-b-t">Fan Speed Control</p><p class="fs-b-s">Adjust cabin airflow intensity</p></div><span class="fs-b-badge">Level 3 / 7</span></div>
+  <div class="fs-b-sl"><div class="fs-b-bar"><i></i></div><div class="fs-b-ticks"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div></div>
+  <div class="fs-b-act"><span>Turn Off</span><span class="on">Manual</span><span>Max Cool</span></div>
+</div>`},
+AS:{W:960,H:540,name:'Airflow scale',cover:1,
+  ask:'Design a horizontal tick-ruler fan speed bar for a car climate dock, 774 × 116 px, light theme. No title text. Left 44 px Dashline fan icon, middle 25-tick 3-tier precision ruler scale (0–6 with taller major & endcap marks, brighter passed ticks, and a tall vertical pill needle set to 3), right 40 px SemiBold tabular numeral 3.',
+  wrong:[['Tiny 4 px range bar','A thin web slider gives zero visual scale feedback while scrubbing blindly.'],['Cluttered +/- chrome','Adding stepper buttons and badges crowds a compact climate bar.'],['Weak numeric readout','Small 13 px level badges are unreadable at arm’s length on a moving road.']],
+  notes:[['25-tick 3-tier ruler','44 px endcaps, 36 px major ticks every 4 marks, and 26 px minor ticks at clean 21 px pitch (0–6).'],['Tactile wave needle','10 × 68 px vertical pill parts nearby ticks and lifts adjacent hairlines in a smooth wave while dragging.'],['40 px SemiBold numeral','Halden SemiBold readout on the right matches the optical mass of the 44 px Dashline fan on the left.']],
+  html:()=>{const fan=`<svg viewBox="9.5 9.5 29 29" fill="none" aria-hidden="true"><path d="M24.932 20.262C25.502 18.42 25.657 17.576 25.76 15.837C25.914 13.67 24.978 11.231 22.123 10.299C18.645 9.211 15.428 11.497 14.807 14.871C14.342 17.622 15.277 19.179 17.042 19.177C18.807 19.176 20.286 19.876 20.925 21.028C21.466 22.31 21.594 23.477 20.262 23.068C18.42 22.498 17.576 22.343 15.837 22.24C13.67 22.086 11.231 23.022 10.299 25.877C9.21099 29.355 11.497 32.572 14.871 33.193C17.622 33.658 19.179 32.723 19.177 30.958C19.176 29.193 19.876 27.714 21.028 27.075C22.31 26.534 23.477 26.406 23.068 27.738C22.498 29.58 22.343 30.424 22.24 32.163C22.086 34.33 23.022 36.769 25.877 37.701C29.355 38.789 32.572 36.503 33.193 33.129C33.658 30.378 32.723 28.821 30.958 28.823C29.193 28.824 27.714 28.124 27.075 26.972C26.534 25.69 26.406 24.523 27.738 24.932C29.58 25.502 30.424 25.657 32.163 25.76C34.33 25.914 36.769 24.978 37.701 22.123C38.789 18.645 36.503 15.428 33.129 14.807C30.378 14.342 28.821 15.277 28.823 17.042C28.824 18.807 28.124 20.286 26.972 20.925C25.69 21.466 24.523 21.594 24.932 20.262Z" fill="currentColor"/></svg>`;
+    const tks=Array.from({length:25},(_,i)=>{const x=i*21,isEnd=i===0||i===24,isMaj=!isEnd&&i%4===0,isOn=x<252,d=Math.abs(x-252),op=d<=13?0:1,sy=d<=13?.55:1+(d<=72?0.16*Math.exp(-Math.pow((d-26)/28,2)):0);return `<i class="as-tk${isEnd?' end':isMaj?' maj':''}${isOn?' on':''}" style="left:${x}px;--op:${op};--sy:${sy.toFixed(3)}"></i>`}).join('');
+    return `<div class="as-bar" role="region" aria-label="Airflow scale" data-lvl="3">
+    <span class="as-fill" aria-hidden="true"></span>
+    <div class="as-ic" aria-hidden="true">${fan}</div>
+    <div class="as-sl" role="slider" tabindex="0" aria-label="Fan speed" aria-valuemin="0" aria-valuemax="6" aria-valuenow="3" aria-valuetext="Level 3">
+      <span class="as-tks" aria-hidden="true">${tks}</span>
+      <span class="as-nd"></span>
+    </div>
+    <span class="as-val" aria-live="polite" aria-label="3"><span class="as-vp"><span class="as-reel" style="--lvl:3" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></span></span></span>
+  </div>`},
+  before:()=>`<div class="as-b" role="region" aria-label="Airflow scale">
+  <style>
+    .as-b{box-sizing:border-box;width:774px;height:116px;padding:0 24px;border-radius:14px;background:#fff;border:1px solid #e2e8f0;box-shadow:0 2px 10px rgba(15,23,42,.06);display:flex;align-items:center;gap:14px;font-family:var(--font);color:#0f172a}
+    .as-b *{box-sizing:border-box;margin:0}
+    .as-b-lbl{font-size:14px;font-weight:600;color:#475569;white-space:nowrap}
+    .as-b-btn{width:32px;height:32px;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;display:grid;place-items:center;font-size:16px;color:#334155}
+    .as-b-bar{flex:1;height:4px;border-radius:99px;background:#e2e8f0;position:relative}
+    .as-b-bar i{display:block;width:57%;height:100%;background:#2563eb;border-radius:99px;position:relative}
+    .as-b-bar i::after{content:"";position:absolute;right:-7px;top:-5px;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid #2563eb}
+    .as-b-v{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:#eff6ff;color:#2563eb;white-space:nowrap}
+  </style>
+  <span class="as-b-lbl">Fan Speed</span>
+  <span class="as-b-btn">−</span>
+  <div class="as-b-bar"><i></i></div>
+  <span class="as-b-btn">+</span>
+  <span class="as-b-v">Speed 4</span>
+</div>`},
+MR:{W:1445,H:810,cv:{W:760,top:1},cw:660,name:'Memory parking',cover:1,
+  ask:'Design a memory parking saved-route panel for a car screen, 660 × 648 px, light theme. Header with close, title and edit icon; list of 3 saved routes (Park out / Park in, top selected) with simplified route thumbnails; full-width New route primary button at the bottom.',
+  wrong:[['Boxed chrome & dividers','Outlined Close/Edit boxes, count badges and row dividers crowd a tall panel.'],['Spaghetti route maps','Complex multi-turn doodles hide where each parking route starts and ends.'],['Cluttered footer controls','Dark non-token bar, extra + icon and dangling ? circle break panel balance.']],
+  notes:[['Bare matched-weight icons','3.0 px stroke Close × and unclipped Dashline Edit icon balance the 32/44 panel title.'],['32 → 28 → 24 hierarchy','Clear descending type ladder with left-anchored upward Dashline arrows across 3 route shapes.'],['Full-width 68 px CTA','Clean #007AFF “New route” button in 28/40 matches the library’s primary panel action.']],
+  html:()=>{
+    const u='mr'+(window._mrU=(window._mrU||0)+1);
+    const arrowPath=`M22.762 11.8Q24 8.95 25.238 11.8L34.868 33.969Q36.25 37.15 33.081 35.74L24.483 31.915Q24 31.7 23.517 31.915L14.919 35.74Q11.75 37.15 13.132 33.969Z`;
+    const pinPath=(x,y)=>`M${x} ${y-16.5}C${x-5.1} ${y-16.5} ${x-9.3} ${y-12.5} ${x-9.3} ${y-7.5}C${x-9.3} ${y-1.1} ${x} ${y+6.2} ${x} ${y+6.2}C${x} ${y+6.2} ${x+9.3} ${y-1.1} ${x+9.3} ${y-7.5}C${x+9.3} ${y-12.5} ${x+5.1} ${y-16.5} ${x} ${y-16.5}ZM${x} ${y-10.7}A3.1 3.1 0 1 0 ${x} ${y-4.5}A3.1 3.1 0 1 0 ${x} ${y-10.7}Z`;
+    const pinOuter=(x,y)=>`M${x} ${y-16.5}C${x-5.1} ${y-16.5} ${x-9.3} ${y-12.5} ${x-9.3} ${y-7.5}C${x-9.3} ${y-1.1} ${x} ${y+6.2} ${x} ${y+6.2}C${x} ${y+6.2} ${x+9.3} ${y-1.1} ${x+9.3} ${y-7.5}C${x+9.3} ${y-12.5} ${x+5.1} ${y-16.5} ${x} ${y-16.5}Z`;
+    const mkRoute=(id,d,ax,ay,px,py)=>`<svg viewBox="0 0 124 96" fill="none" aria-hidden="true"><defs><mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="124" height="96"><rect width="124" height="96" fill="#fff"/><g transform="translate(${ax} ${ay}) scale(0.72) translate(-24 -23.4)"><path d="${arrowPath}" fill="#000" stroke="#000" stroke-width="10.5" stroke-linejoin="round"/></g><path d="${pinOuter(px,py)}" fill="#000" stroke="#000" stroke-width="7.6" stroke-linejoin="round"/></mask></defs><path d="${d}" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" mask="url(#${id})"/><g transform="translate(${ax} ${ay}) scale(0.72) translate(-24 -23.4)"><path fill="currentColor" d="${arrowPath}"/></g><path fill="currentColor" fill-rule="evenodd" d="${pinPath(px,py)}"/></svg>`;
+    const rt1=mkRoute(u+'a','M30 70V54Q30 45 39 45H85Q94 45 94 36V30',30,72,94,30);
+    const rt2=mkRoute(u+'b','M30 70V35Q30 26 39 26H92',30,72,94,31);
+    const rt3=mkRoute(u+'c','M30 70V33Q30 24 39 24H85Q94 24 94 33V62',30,72,94,65);
+    const icX=`<svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M8.5 8.5L25.5 25.5M25.5 8.5L8.5 25.5"/></svg>`;
+    const icEdit=`<svg width="36" height="36" viewBox="8 8 32 32" fill="none" stroke="currentColor" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round"><path d="M23.5 13H17A4 4 0 0 0 13 17V31A4 4 0 0 0 17 35H31A4 4 0 0 0 35 31V24.5"/><path d="M35.5 12.5L23.5 24.5"/></svg>`;
+    return `<div class="mr-card" role="region" aria-label="Memory parking">
+    <div class="mr-hd">
+      <div class="mr-hdl"><button class="mr-close" type="button" aria-label="Close">${icX}</button><p class="mr-ht">Memory parking</p></div>
+      <button class="mr-edit" type="button" aria-label="Edit routes">${icEdit}</button>
+    </div>
+    <div class="mr-list" role="listbox" aria-label="Saved parking routes">
+      <button class="mr-row on" type="button" role="option" aria-selected="true">
+        <div class="mr-info"><div class="mr-top"><p class="mr-name">Home Garage</p><span class="mr-tag">Park out</span></div><p class="mr-addr">Level B2 · Bay 14</p></div>
+        <span class="mr-map">${rt1}</span>
+      </button>
+      <button class="mr-row" type="button" role="option" aria-selected="false">
+        <div class="mr-info"><div class="mr-top"><p class="mr-name">Work Tower</p><span class="mr-tag">Park in</span></div><p class="mr-addr">Level B1 · Gate A</p></div>
+        <span class="mr-map">${rt2}</span>
+      </button>
+      <button class="mr-row" type="button" role="option" aria-selected="false">
+        <div class="mr-info"><div class="mr-top"><p class="mr-name">Bayview Mall</p><span class="mr-tag">Park in</span></div><p class="mr-addr">North Lot · B1</p></div>
+        <span class="mr-map">${rt3}</span>
+      </button>
+    </div>
+    <div class="mr-ft">
+      <button class="mr-new" type="button">New route</button>
+    </div>
+  </div>`},
+  before:()=>`<div class="mr-b" role="region" aria-label="Memory parking">
+  <style>
+    .mr-b{box-sizing:border-box;width:660px;height:648px;padding:22px;border-radius:14px;background:#fff;border:1px solid #e2e8f0;box-shadow:0 2px 10px rgba(15,23,42,.06);display:flex;flex-direction:column;gap:14px;font-family:var(--font);color:#0f172a;text-align:left}
+    .mr-b *{box-sizing:border-box;margin:0}
+    .mr-b-hd{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid #e2e8f0}
+    .mr-b-hdl{display:flex;align-items:center;gap:10px}
+    .mr-b-x{width:32px;height:32px;border-radius:8px;border:1px solid #cbd5e1;display:grid;place-items:center;font-size:15px;color:#475569}
+    .mr-b-hd b{font-size:17px;font-weight:700}
+    .mr-b-bdg{width:24px;height:24px;border-radius:999px;background:#fef3c7;color:#b45309;font-size:12px;font-weight:700;display:grid;place-items:center}
+    .mr-b-ed{padding:6px 14px;border-radius:8px;border:1px solid #cbd5e1;font-size:13px;color:#334155}
+    .mr-b-ls{flex:1;display:flex;flex-direction:column;gap:12px;justify-content:center}
+    .mr-b-r{padding:16px 18px;border-radius:10px;border:1px solid #e2e8f0;display:flex;align-items:center;gap:14px}
+    .mr-b-r.on{background:#eff6ff;border:2px solid #2563eb}
+    .mr-b-mid{flex:1;min-width:0}
+    .mr-b-top{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+    .mr-b-tag{padding:2px 8px;border-radius:6px;background:#475569;color:#fff;font-size:11px;font-weight:600}
+    .mr-b-t{font-size:16px;font-weight:600}
+    .mr-b-ok{font-size:11px;font-weight:600;color:#15803d;background:#dcfce7;padding:2px 7px;border-radius:999px}
+    .mr-b-a{font-size:13px;color:#64748b;line-height:1.4}
+    .mr-b-ft{display:flex;align-items:center;gap:10px;padding-top:12px;border-top:1px solid #e2e8f0}
+    .mr-b-btn{flex:1;height:44px;border-radius:10px;background:#334155;color:#fff;font-size:14px;font-weight:600;display:grid;place-items:center}
+    .mr-b-q{width:40px;height:40px;border-radius:999px;border:1.5px solid #94a3b8;color:#475569;display:grid;place-items:center;font-size:16px;font-weight:600}
+  </style>
+  <div class="mr-b-hd"><div class="mr-b-hdl"><span class="mr-b-x">✕</span><b>Saved Routes</b><span class="mr-b-bdg">3</span></div><span class="mr-b-ed">Edit</span></div>
+  <div class="mr-b-ls">
+    <div class="mr-b-r on"><div class="mr-b-mid"><div class="mr-b-top"><span class="mr-b-tag">Park Out</span><span class="mr-b-t">Poly Plaza Garage</span><span class="mr-b-ok">● Located</span></div><p class="mr-b-a">1119 Yinggang E Rd, Qingpu · B2, Bay 14</p></div><svg width="64" height="58" viewBox="0 0 60 56" fill="none"><path d="M34 10H48V24L40 34H24L18 30L12 36L16 48" stroke="#2563eb" stroke-width="2.5"/></svg></div>
+    <div class="mr-b-r"><div class="mr-b-mid"><div class="mr-b-top"><span class="mr-b-tag">Park In</span><span class="mr-b-t">Poly Plaza Garage</span><span class="mr-b-ok">● Located</span></div><p class="mr-b-a">1119 Yinggang E Rd, Qingpu · B1, Gate A</p></div><svg width="64" height="58" viewBox="0 0 60 56" fill="none"><path d="M34 10H48V24L40 34H24L18 30L12 36L16 48" stroke="#64748b" stroke-width="2.5"/></svg></div>
+    <div class="mr-b-r"><div class="mr-b-mid"><div class="mr-b-top"><span class="mr-b-tag">Park In</span><span class="mr-b-t">Midtown Tower</span></div><p class="mr-b-a">865 Market St · Level B1</p></div><svg width="64" height="58" viewBox="0 0 60 56" fill="none"><path d="M34 10H48V24L40 34H24L18 30L12 36L16 48" stroke="#64748b" stroke-width="2.5"/></svg></div>
+  </div>
+  <div class="mr-b-ft"><span class="mr-b-btn">+ Create New Memory Route</span><span class="mr-b-q">?</span></div>
+</div>`},
+PS:{W:960,H:540,name:'Parking summary',cover:1,
+  ask:'Design a floating memory parking summary toast banner for a car screen, 772 × 128 px, light theme. Three side-by-side metrics: 300 m distance with refined colorful finish flag icon, 5 pedestrians yielded with pedestrian safety-halo icon, and 5 speed bumps with amber-and-graphite speed bump icon.',
+  wrong:[['Cramped emoji KPI boxes','Wrapping each stat in bordered cards with tiny emojis shrinks numerals and adds visual noise.'],['Uneven column balance','Equal-width rigid grid slots crowd 300 m against dividers while leaving dead space elsewhere.'],['Redundant Dismiss button','Adding a web Dismiss button turns a passive auto-clearing toast into a driving distraction.']],
+  notes:[['One 772 × 128 toast','Single floating banner balances 3 metrics with natural flex rhythm and 1.5 × 48 px hairlines.'],['Refined 56 px color icons','Layered cobalt flag, emerald-halo walking pedestrian and warm amber-graphite speed bump read at a glance.'],['32 px tabular numerals','High-contrast values over 20/26 labels read in one glance with zero fake click states.']],
+  html:()=>{
+    const u='ps'+(window._psU=(window._psU||0)+1);
+    const icFlag=`<svg viewBox="0 0 56 56" fill="none" aria-hidden="true"><defs><linearGradient id="${u}fp" x1="13" y1="10" x2="13" y2="46" gradientUnits="userSpaceOnUse"><stop stop-color="var(--ps-pole-a)"/><stop offset="1" stop-color="var(--ps-pole-b)"/></linearGradient><linearGradient id="${u}fb" x1="16" y1="11" x2="45" y2="33" gradientUnits="userSpaceOnUse"><stop stop-color="#2997FF"/><stop offset="1" stop-color="#0066DB"/></linearGradient><clipPath id="${u}fc"><path d="M16 13C21.2 10.9 26.8 14.9 32.2 13C36.2 11.6 39.8 12.1 43.2 13.5C44.1 13.9 44.6 14.7 44.6 15.7V29.3C44.6 30.4 43.6 31.1 42.6 30.8C39.2 29.5 35.8 29.2 32.2 30.5C26.8 32.4 21.2 28.4 16 30.4V13Z"/></clipPath></defs><ellipse cx="14.5" cy="46.5" rx="6" ry="2" fill="var(--ps-sh)"/><path d="M16 13C21.2 10.9 26.8 14.9 32.2 13C36.2 11.6 39.8 12.1 43.2 13.5C44.1 13.9 44.6 14.7 44.6 15.7V29.3C44.6 30.4 43.6 31.1 42.6 30.8C39.2 29.5 35.8 29.2 32.2 30.5C26.8 32.4 21.2 28.4 16 30.4V13Z" fill="url(#${u}fb)"/><g clip-path="url(#${u}fc)"><rect x="16" y="11" width="7.2" height="6.5" fill="#fff" opacity=".92"/><rect x="30.4" y="11" width="7.2" height="6.5" fill="#fff" opacity=".92"/><rect x="23.2" y="17.5" width="7.2" height="6.5" fill="#fff" opacity=".92"/><rect x="37.6" y="17.5" width="7.2" height="6.5" fill="#fff" opacity=".92"/><rect x="16" y="24" width="7.2" height="7.5" fill="#fff" opacity=".92"/><rect x="30.4" y="24" width="7.2" height="7.5" fill="#fff" opacity=".92"/><path d="M16 13C21.2 10.9 26.8 14.9 32.2 13C36.2 11.6 39.8 12.1 43.2 13.5V16.8C39.8 15.4 36.2 15 32.2 16.4C26.8 18.3 21.2 14.3 16 16.4V13Z" fill="#fff" opacity=".18"/></g><rect x="12.5" y="10.5" width="3.6" height="35.5" rx="1.8" fill="url(#${u}fp)"/></svg>`;
+    const icPed=`<svg viewBox="0 0 56 56" fill="none" aria-hidden="true"><defs><radialGradient id="${u}pr" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#22C55E" stop-opacity=".40"/><stop offset="68%" stop-color="#22C55E" stop-opacity=".14"/><stop offset="100%" stop-color="#22C55E" stop-opacity="0"/></radialGradient><linearGradient id="${u}pg" x1="28" y1="9" x2="28" y2="44" gradientUnits="userSpaceOnUse"><stop stop-color="var(--ps-ped-a)"/><stop offset="1" stop-color="var(--ps-ped-b)"/></linearGradient></defs><ellipse cx="28" cy="44.5" rx="18" ry="6.2" fill="url(#${u}pr)"/><ellipse cx="28" cy="44.5" rx="12" ry="3.8" fill="#22C55E" opacity=".22"/><ellipse cx="28" cy="44.5" rx="12" ry="3.8" stroke="#16A34A" stroke-width="1.35" opacity=".55"/><circle cx="29.5" cy="13.5" r="4.2" fill="url(#${u}pg)"/><path d="M26.8 31.5L22.6 37.4L19.8 43.2" stroke="url(#${u}pg)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" opacity=".82"/><path d="M26.8 31.5L31.4 36.8L34.6 43.2" stroke="url(#${u}pg)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.8 29.2L23.4 23.6Q25.4 20.8 28.4 21.4L33.2 24.4L37.4 27.6" stroke="url(#${u}pg)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M28.4 21.4L26.8 31.5" stroke="url(#${u}pg)" stroke-width="6.4" stroke-linecap="round"/></svg>`;
+    const icBump=`<svg viewBox="0 0 56 56" fill="none" aria-hidden="true"><defs><linearGradient id="${u}ba" x1="9" y1="16" x2="47" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#FFC247"/><stop offset="1" stop-color="#E58E12"/></linearGradient><linearGradient id="${u}bd" x1="13" y1="16" x2="43" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#353942"/><stop offset="1" stop-color="#1A1D22"/></linearGradient><clipPath id="${u}bc"><rect x="9" y="16" width="38" height="24" rx="8"/></clipPath></defs><ellipse cx="28" cy="45.5" rx="17" ry="2.8" fill="var(--ps-sh)"/><rect x="9" y="16" width="38" height="24" rx="8" fill="url(#${u}ba)"/><g clip-path="url(#${u}bc)"><path d="M3 42L14 14H22L11 42H3Z" fill="url(#${u}bd)"/><path d="M20.5 42L31.5 14H39.5L28.5 42H20.5Z" fill="url(#${u}bd)"/><path d="M38 42L49 14H57L46 42H38Z" fill="url(#${u}bd)"/><rect x="9" y="16" width="38" height="7.5" fill="#fff" opacity=".18"/></g><rect x="9.75" y="16.75" width="36.5" height="22.5" rx="7.25" stroke="rgba(0,0,0,.10)" stroke-width="1.5"/></svg>`;
+    return `<div class="ps-bar" role="status" aria-label="Parking summary">
+    <div class="ps-item"><span class="ps-ic">${icFlag}</span><div class="ps-tx"><span class="ps-v">300<small>m</small></span><span class="ps-l">Distance</span></div></div>
+    <i class="ps-sep" aria-hidden="true"></i>
+    <div class="ps-item"><span class="ps-ic">${icPed}</span><div class="ps-tx"><span class="ps-v">5</span><span class="ps-l">Pedestrians</span></div></div>
+    <i class="ps-sep" aria-hidden="true"></i>
+    <div class="ps-item"><span class="ps-ic">${icBump}</span><div class="ps-tx"><span class="ps-v">5</span><span class="ps-l">Speed bumps</span></div></div>
+  </div>`},
+  before:()=>`<div class="ps-b" role="status" aria-label="Parking summary">
+  <style>
+    .ps-b{box-sizing:border-box;width:772px;height:128px;padding:16px 20px;border-radius:14px;background:#fff;border:1px solid #e2e8f0;box-shadow:0 2px 10px rgba(15,23,42,.06);display:grid;grid-template-columns:repeat(3,1fr) auto;gap:12px;align-items:center;font-family:var(--font);color:#0f172a;text-align:left}
+    .ps-b *{box-sizing:border-box;margin:0}
+    .ps-b-c{height:100%;padding:12px 14px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;display:flex;align-items:center;gap:10px}
+    .ps-b-i{width:36px;height:36px;border-radius:8px;display:grid;place-items:center;font-size:16px;flex:none}
+    .ps-b-i.b{background:#dbeafe;color:#2563eb}
+    .ps-b-i.g{background:#dcfce7;color:#16a34a}
+    .ps-b-i.y{background:#fef3c7;color:#d97706}
+    .ps-b-c b{display:block;font-size:16px;font-weight:700}
+    .ps-b-c span{display:block;font-size:12px;color:#64748b;margin-top:2px}
+    .ps-b-x{padding:8px 14px;border-radius:8px;border:1px solid #cbd5e1;font-size:13px;color:#475569;white-space:nowrap}
+  </style>
+  <div class="ps-b-c"><span class="ps-b-i b">🏁</span><div><b>300 m</b><span>Parking Distance</span></div></div>
+  <div class="ps-b-c"><span class="ps-b-i g">🚶</span><div><b>5</b><span>Pedestrians Yielded</span></div></div>
+  <div class="ps-b-c"><span class="ps-b-i y">⚠</span><div><b>5</b><span>Speed Bumps</span></div></div>
+  <span class="ps-b-x">Dismiss</span>
+</div>`},
 C:{W:640,H:360,name:'Climate control',notes:[['112 px value','The temperature reads at arm’s length; everything else steps back.'],['72 px targets','Minus and plus become full-width buttons on the bottom edge.'],['Quiet label','The label drops to a 22 px caption at 65%.'],['Radius 24','The card joins the same corner family as the other panels.']],html:()=>`<div class="c1" data-ga="radius 24" data-gb="radius 16"><small data-ga="22px" data-gb="13px">Temperature</small><div class="v" data-ga="112px" data-gb="40px">21.5°</div><div class="bt"><i>${I('minus',36)}</i><i>${I('plus',36)}</i></div></div>`},
 A:{W:640,H:220,name:'Settings row',notes:[['104 px row','A target you can hit while the road moves.'],['28 px label','Readable at arm’s length, not 30 cm.'],['88 × 52 switch','The thumb has room to land.'],['Radius 24','Same corner family as the panels.']],html:()=>`<div class="a1" data-ga="row 104" data-gb="row 44"><span data-ga="28px" data-gb="17px">Auto brightness</span><i class="sw" data-ga="88 × 52" data-gb="51 × 31"></i></div>`},
 B:{W:640,H:340,name:'Now playing',notes:[['232 px art','You know what is playing at a glance.'],['40 px title','The one line that matters leads.'],['104 × 88 play','The main action is a real button.'],['32 px rhythm','Prev, play and next sit on one even spacing.']],html:()=>`<div class="b1" data-ga="radius 28" data-gb="radius 12"><i class="ka" data-ga="232" data-gb="48"></i><span class="tt" data-ga="40px" data-gb="15px">Night Drive<small>Mira Okafor</small></span><span class="c"><span class="pv">${I('prev',40)}</span><span class="pl">${I('play',40)}</span><span class="nx2">${I('next',40)}</span></span></div>`}};
@@ -2705,17 +2968,44 @@ const DATA=[
 ['MP','Mini player'],
 ['CB','Call banner'],
 ['SC','Scheduled charging'],
-['DB','Display brightness']];
+['DB','Display brightness'],
+['FS','Fan speed'],
+['AS','Airflow scale'],
+['MR','Memory parking'],
+['PS','Parking summary']];
 const SYMPTOMS=['Phone habits','Too small','Too much','No hierarchy'];
 const TAGS=[['Too much','No hierarchy'],['Too much','No hierarchy'],['No hierarchy','Phone habits'],['Too small','Too much'],['Too much'],['Too small'],['Too small','Phone habits'],['Too small','Too much'],['Phone habits','No hierarchy'],['Too small','Too much'],['Too much','Phone habits'],['Phone habits','Too small']];
 /* where each component lives in the car; sets its cover background (docs/08-cover-backgrounds.md) */
-const CTX={1:'nav',2:'nav',3:'nav',4:'inf',5:'inf',6:'veh',7:'veh',8:'nav',9:'nav',10:'nav',11:'veh',12:'inf',13:'nav',14:'veh',15:'veh',16:'veh',17:'voice',18:'voice',19:'voice',20:'voice',21:'nav',22:'adas',23:'adas',24:'med',25:'inf',26:'veh',27:'veh'};
+const CTX={1:'nav',2:'nav',3:'nav',4:'inf',5:'inf',6:'veh',7:'veh',8:'nav',9:'nav',10:'nav',11:'veh',12:'inf',13:'nav',14:'veh',15:'veh',16:'veh',17:'voice',18:'voice',19:'voice',20:'voice',21:'nav',22:'adas',23:'adas',24:'med',25:'inf',26:'veh',27:'veh',28:'cli',29:'cli',30:'adas',31:'adas'};
 const ctxOf=n=>CTX[n]||'nav';
 const ENTRIES=Array.from({length:TOTAL},(_,i)=>{const d=DATA[i];return {n:i+1,cat:d?CAT_OF[CTX[i+1]]:null,s:d?.[0],title:d?.[1],sum:d?.[2],prin:d?.[3],cc:d?.[4]}});
 const ARCHIVED_ENTRIES=new Set([4]);
 const PUBLISHED_ENTRIES=ENTRIES.filter(e=>e.s&&!ARCHIVED_ENTRIES.has(e.n));
 const PUBLISHED=PUBLISHED_ENTRIES.length;
 const PROMPTS={
+PS:[`Design a floating memory parking summary toast banner for a car screen, 772 × 128 px, light theme. Three side-by-side metrics: 300 m distance with refined colorful finish flag icon, 5 pedestrians yielded with pedestrian safety-halo icon, and 5 speed bumps with amber-and-graphite speed bump icon.`,
+`Design a 772 × 128 px read-only floating memory parking summary toast banner for a car assisted-driving screen in Halden, light theme.
+Surface: white (#222225 in dark), radius 20, 1 px inside border at rgba(15,23,41,0.08), soft elevation shadow, 36 px side padding, zero dismiss buttons or interactive affordances.
+Layout: flex space-between with two quiet 1.5 × 48 px vertical hairlines (rgba(15,23,41,0.08) light, rgba(255,255,255,0.10) dark) so 300 m, 5 Pedestrians and 5 Speed bumps each get balanced optical breathing room.
+Each item pairs a bespoke 56 × 56 px layered color vector icon (cobalt-blue & pearl checkered waving finish flag, sculpted walking pedestrian over a soft emerald safety halo, warm amber & matte graphite striped rounded speed bump) with a 16 px gap and a tight 2-line metric stack: value in 32/38 SemiBold tabular figures (“300 m” with 22 px muted unit, “5”, “5”) over a 20/26 secondary label (“Distance”, “Pedestrians”, “Speed bumps”) at 65%.`],
+MR:[`Design a memory parking saved-route panel for a car screen, 660 × 648 px, light theme. Header with close, title and edit icon; list of 3 saved routes (Park out / Park in, top selected) with simplified route thumbnails; full-width New route primary button at the bottom.`,
+`Design a 660 × 648 px floating memory parking side panel for a car assisted-driving screen in Halden Medium, light theme, using the same typography and colour tokens as 002 Route selection.
+Panel: light floating glass (#FFFFFF at 92% on a cover; #232326 in dark), radius 20, 24 px padding on all sides, 20 px vertical section gaps, a 2 px inside border at rgba(29,29,31,0.05) and a soft elevation shadow. No horizontal divider lines.
+Header (52 px): left group pairs a bare 44 × 44 px Close button carrying a 34 px × icon (#1D1D1F, 3.0 px stroke matching 32/44 Halden Medium stem weight) and “Memory parking” in 32/44 (#1D1D1F), with no count badge; right side holds a matching bare 44 × 44 px Edit icon button (no background box, 34 px unclipped outline Dashline pencil-in-square icon in #1D1D1F).
+Route list (flex column, 8 px gaps): three spacious 140 px tall selectable rows (radius 16, 20 px vertical and 24/20 px side padding, 24 px horizontal gap). Top row selected with the neutral #EDEDEF fill (#2E2E32 in dark) and zero outline border, matching 002 Route selection. Left stack (8 px gap): short garage name leads flush-left in 28/38 (#1D1D1F, cleanly subordinate to the 32/44 panel title) followed after 12 px by a trailing 34 px full-pill mode tag (radius 999, 20/28 — solid #007AFF white with 2 px #409CFF inside rim “Park out” selected / rgba(29,29,31,0.08) with 65% text unselected), over a concise single-line bay subtitle in 24/32 at 65% rgba(29,29,31,0.65) (no “Located” badge). Rows: 1) Home Garage [Park out] · Level B2 · Bay 14; 2) Work Tower [Park in] · Level B1 · Gate A; 3) Bayview Mall [Park in] · North Lot · B1. Right route tile (124 × 96 px, radius 12): subtle rgba(29,29,31,0.05) backdrop (white on selected row) framing a minimal monochrome/blue 1–2 bend route vector (3.8 px stroke, #007AFF selected / neutral 38% unselected) starting consistently at the bottom-left (x 30, y 72) with an upward-pointing filled Dashline navigation pointer arrow in the same colour (all three left-anchored and pointing up; zero green) and ending at a filled destination pin on the right with a true ~3.8 px boolean cutout gap carved cleanly between the route stroke and both the arrow and pin (row 1: S-step up-right-up to top-right pin; row 2: tall L-arch up and right along the top to top-right pin; row 3: inverted-U arch up, right across the top, and down to right-side bay pin).
+Footer (68 px, 24 px air above): single full-width primary #007AFF “New route” button (radius 16, 2 px #409CFF inside rim, 28/40 white, no plus icon, no help icon).`],
+AS:[`Design a horizontal tick-ruler fan speed bar for a car climate dock, 774 × 116 px, light theme. No title text. Left 44 px Dashline fan icon, middle 25-tick 3-tier precision ruler scale (0–6 with taller major & endcap marks, brighter passed ticks, and a tall vertical pill needle set to 3), right 40 px SemiBold tabular numeral 3.`,
+`Design a 774 × 116 px horizontal tick-ruler fan speed bar for a car climate screen in Halden, light theme, with no title text and no stepper buttons.
+Container: radius 24 with superellipse smoothing, white surface (#222225 in dark), 1.5 px inside border at rgba(0,0,0,0.06), soft elevation shadow, 3-column layout (135 px / 504 px / 135 px).
+Left column: static full-bleed 44 px filled Dashline 4-blade fan icon (#1D1D1F light / #FFFFFF dark), centred.
+Middle scale (504 × 68 px, sole interactive control): a seamless full-height card-integrated tonal wash fills from the left edge of the 774 × 116 px container right up to the vertical needle (clipped to the outer radius 24 shell, subtle left-to-right gradient deepening cleanly toward the needle from transparent at the left edge through rgba(29,29,31,0.035) at 50% to rgba(29,29,31,0.115) at the needle in light; transparent through 4.5% to 14% white in dark, receding cleanly at 0) so the active left half separates naturally from the crisp white unpassed right half without any floating inner box; 25 vertical hairlines at exact 21 px pitch from x = 0 to 504 px (6 intervals for levels 0–6, with 3 quiet 2.5 × 26 px minor ticks between each 3 × 36 px major tick, and taller 3 × 44 px endcap ticks on x = 0 and 504 px); passed ticks covered by the wash soften subtly (11% minor / 26% major / 32% left endcap in light) so they sit quietly beneath the veil while unpassed ticks to the right stay crisp (16% minor / 42% major / 72% right endcap); ticks within 13 px of the needle part smoothly while adjacent ticks lift in a smooth Gaussian wave around the centred 10 × 68 px vertical capsule needle in solid #1D1D1F (#FFFFFF in dark) at level 3 (x = 252 px).
+Right column: single tabular numeral “3” in 40/44 Halden SemiBold (#1D1D1F light / #FFFFFF dark) to balance the 44 px solid fan icon, centred.`],
+FS:[`Design a single-capsule floating fan speed bar for a car climate screen, 774 × 116 px, light theme. No title text or nested boxes. Left 44 px static Dashline fan icon, middle interactive 0–6 recessed capsule slider set to 3 (turning neutral grey at 0), right 40 px SemiBold tabular numeral 3.`,
+`Design a single-capsule 774 × 116 px floating fan speed bar for a car screen in Halden, light theme, with no title text and no nested endpoint boxes.
+Container: one full-pill capsule (radius 999), white surface (#222225 in dark), 1.5 px inside border at rgba(0,0,0,0.06), soft elevation shadow, 3-column layout (135 px / 504 px / 135 px).
+Left column: static full-bleed 44 px filled Dashline 4-blade fan icon (#1D1D1F light / #FFFFFF dark), optically inset 14 px from the left pill endcap.
+Middle stepped capsule slider (504 × 60 px, full pill radius 999): the sole interactive control; recessed #EBEBEC track (white 10% in dark), 7 evenly spaced 8 × 8 px step dots at x = 42, 112, 182, 252, 322, 392, 462 px for levels 0–6; active #007AFF (#0A84FF in dark) capsule fill spanning 294 px for level 3 (switching to neutral grey #D2D2D5 / #3A3A3C when slid to 0) with a 72 × 48 px (1.5:1) solid white capsule thumb inset 6 px from the right cap and isotropic scale(.94) press feedback; dots inside the blue fill at white 28%, dots on the unfilled track at #71717A 22%.
+Right column: single tabular numeral “3” in 40/44 Halden SemiBold (#1D1D1F light / #FFFFFF dark), optically inset 14 px from the right pill endcap to balance the 44 px solid fan icon.`],
 DB:[`Design a display brightness settings card for a car screen, 772 × 316 px, light theme. Content: title “Display brightness”, 3-way mode selector (Auto, Day, Night), and a brightness slider set to 30.`,
 `Design a 772 × 316 px display brightness settings card for a car screen in Inter Medium, light theme.
 Card: white (#222225 in dark), radius 20, 32 px padding on all sides, 28 px vertical gaps, a 2 px inside border at rgba(15,23,41,0.1) and a soft 0 1 2 shadow at 5%. Use only two tonal layers: card surface plus one unified fill/secondary grey (#1D1D1F at 7% in light, #FFFFFF at 9% in dark).
@@ -2727,9 +3017,9 @@ SC:[`Design a scheduled charging card for a car settings screen, 772 × 320 px, 
 Card: white (#222225 in dark), radius 20, 28 px top/bottom and 32 px side padding, 24 px vertical gaps, a 2 px inside border at rgba(15,23,41,0.1) and a soft 0 1 2 shadow at 5%.
 Card Header (48 px): single clean line “Scheduled charging” in 28/40 (#1D1D1F) on the left (no redundant subtitle), paired with an 80 × 48 px pill switch (#007AFF on with 40 px white knob) on the right.
 Card Content (120 px): two equal side-by-side inset time tiles (16 px gap, radius 16, fill/secondary, 24 px horizontal padding) — left tile “Start” (20/28 at 65%) over “22:00” (48/56 tabular), right tile “End” over “07:00”.
-Card Footer (48 px): seven compact 52 × 44 px single-letter weekday chips (M T W T F S S, radius 12, 10 px gap) with active M–F filled in fill/secondary at 100% text and inactive S–S transparent at 42%, balanced on the far right by a matching 52 × 44 px tinted edit icon button (radius 12).`],
+Card Footer (48 px): seven compact 52 × 44 px single-letter weekday chips (M T W T F S S, radius 12, 10 px gap) with active M–F filled in fill/secondary at 100% text and inactive S–S transparent at 42%, balanced on the far right by a bare 52 × 44 px edit icon button (no background box, 36 px outline pencil-in-square icon with uniform rounded corners).`],
 CB:[`Design a floating phone call banner for a car screen that transitions from Incoming to Active call, 660–828 × 108 px, light theme. Content: circular action buttons, phone number +86 17713032268, live timer on active call, and call status.`,
-`Design an animated floating phone call banner for a car screen in Inter Medium, light theme, 108 px tall, radius 20, floating glass surface (#FFFFFF at 92% or 65% with 12 px blur; #222225 in dark), 1 px inside border, soft elevation shadow, and a centred 48 × 4 px bottom grabber pill.
+`Design an animated floating phone call banner for a car screen in Inter Medium, light theme, 108 px tall, radius 20, floating glass surface (#FFFFFF at 92% or 65% with 12 px blur; #222225 in dark), 1 px inside border, and soft elevation shadow, with all content vertically centred inside the 108 px bar (no bottom grabber bar).
 Incoming state (660 px wide): space-between layout with 20 px left and 28 px right padding. Left group (20 px gap): two 64 × 64 px circular buttons 16 px apart — teal-green Answer (#14A085 with subtle pulsing ring) and red Decline (#D9362B), each dead-centering a 32–36 px filled white library handset icon — followed by “+86 17713032268” in 28/40 tabular figures. Right group (20 px gap, locked flush right): a 2 × 32 px hairline divider and “Incoming” in 24/32 teal-green (#14A085).
 Active state (morphs smoothly with a 580 ms spring to 828 px wide): Answer scales down smoothly out of its slot while two 64 × 64 px neutral circular controls (#1D1D1F at 8%, Mute mic-off and Audio phone-frame icons) bloom in beside red End; live ticking tabular timer starting from “00:00” in 24/32 at 65% glides in right of the number; right-locked status crossfades smoothly to “On call”.`],
 MP:[`Design a compact floating media player card for a car screen, 560 × 248 px, light theme. Content: album art, track “HOME”, artist “Armand Amar · Gombodorj”, progress bar, lyrics toggle, previous, play, next, favorite, and an Apple Music source icon.`,
@@ -3001,41 +3291,50 @@ function dnAttachColorWash(el){
   el.classList.add('dn-wash-host');
   el.addEventListener('pointerdown',e=>{el._dnTap=dnPointerLocal(el,e)});
 }
-function dnTriggerColorWash(el,fromBg,toBg,duration=560){
+function dnTriggerColorWash(el,fromBg,toBg,duration=560,fromRing='',toRing='',selfShadow=false){
   if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   dnAttachColorWash(el);
-  let layer=el.querySelector(':scope > .dn-wash-layer');
-  if(!layer){layer=document.createElement('span');layer.className='dn-wash-layer';layer.setAttribute('aria-hidden','true');el.prepend(layer)}
   const w=el.offsetWidth,h=el.offsetHeight;
   const tap=el._dnTap||{x:w/2,y:h/2};
-  const d=(Math.hypot(Math.max(tap.x,w-tap.x),Math.max(tap.y,h-tap.y))+6)*2;
-  const prevAnim=el._dnWashActive;
-  const prevDot=el._dnWashDot;
-  if(!prevAnim){
-    layer.style.backgroundColor=fromBg;
-  }else{
-    prevAnim.pause();
-    if(prevDot&&prevDot.isConnected){
-      const fade=prevDot.animate([{opacity:1},{opacity:.88,offset:.22},{opacity:0}],{duration:Math.min(300,Math.round(duration*.55)),easing:'ease-out',fill:'forwards'});
-      fade.onfinish=()=>prevDot.remove();
-    }
+  const r=Math.hypot(Math.max(tap.x,w-tap.x),Math.max(tap.y,h-tap.y))+8;
+  const cx=tap.x.toFixed(1)+'px',cy=tap.y.toFixed(1)+'px',rmax=r.toFixed(1)+'px';
+  const prev=el._dnWashActive;
+  if(prev){prev.forEach(a=>a.cancel());el._dnWashActive=null}
+  let layer=el.querySelector(':scope > .dn-wash-layer');
+  if(!layer){layer=document.createElement('span');layer.className='dn-wash-layer';layer.setAttribute('aria-hidden','true');el.prepend(layer)}
+  layer.style.backgroundColor=fromBg;
+  layer.innerHTML='';
+  const fill=document.createElement('span');
+  fill.className='dn-wash-fill';
+  fill.style.backgroundColor=toBg;
+  layer.appendChild(fill);
+  const hasRing=Boolean((fromRing&&fromRing!=='none')||(toRing&&toRing!=='none'));
+  let rOld=el.querySelector(':scope > .dn-wash-ring-old');
+  let rNew=el.querySelector(':scope > .dn-wash-ring');
+  const anims=[];
+  const kf=[{clipPath:`circle(0px at ${cx} ${cy})`},{clipPath:`circle(${rmax} at ${cx} ${cy})`}];
+  const opts={duration,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'};
+  const aFill=fill.animate(kf,opts);
+  anims.push(aFill);
+  if(hasRing){
+    el.classList.add(selfShadow?'dn-washing-self':'dn-washing');
+    if(!rOld){rOld=document.createElement('span');rOld.className='dn-wash-ring-old';rOld.setAttribute('aria-hidden','true');el.appendChild(rOld)}
+    if(!rNew){rNew=document.createElement('span');rNew.className='dn-wash-ring';rNew.setAttribute('aria-hidden','true');el.appendChild(rNew)}
+    rOld.style.boxShadow=fromRing||'none';
+    rNew.style.boxShadow=toRing||'none';
+    const aRing=rNew.animate(kf,opts);
+    aRing.startTime=aFill.startTime;
+    anims.push(aRing);
   }
-  const dot=document.createElement('span');
-  dot.className='dn-wash-dot';
-  dot.style.cssText=`left:${tap.x.toFixed(1)}px;top:${tap.y.toFixed(1)}px;width:${d.toFixed(1)}px;height:${d.toFixed(1)}px;background:${toBg}`;
-  layer.appendChild(dot);
-  const anim=dot.animate([
-    {transform:'translate(-50%,-50%) scale(0)'},
-    {transform:'translate(-50%,-50%) scale(1)'}
-  ],{duration,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});
-  el._dnWashActive=anim;
-  el._dnWashDot=dot;
-  anim.onfinish=()=>{
-    if(el._dnWashActive!==anim)return;
+  el._dnWashActive=anims;
+  aFill.onfinish=()=>{
+    if(el._dnWashActive!==anims)return;
     el._dnWashActive=null;
-    el._dnWashDot=null;
+    el.classList.remove('dn-washing','dn-washing-self');
     layer.style.backgroundColor='';
     layer.innerHTML='';
+    if(rOld)rOld.remove();
+    if(rNew)rNew.remove();
   };
 }
 window.dnAttachTouchBloom=dnAttachTouchBloom;
@@ -3198,7 +3497,7 @@ function springDialog(fromCard,toCard,fromArt,toArt,restCard,restArt,fromSurface
   /* The sheet leaves room for the toggle where present. Ride the lift on the same spring
      (surface alpha: 0 at the cover, 1 in the sheet) so it doesn't snap when the flight lands. */
   const cstage=$('.cstage',stage),stageLift=parseFloat(getComputedStyle(cstage).getPropertyValue('--lift'));
-  const lift=lensSpring(cstage,from,to,v=>({transform:`translate(-50%,calc(-50% - ${(Number.isFinite(stageLift)?stageLift:26)*Math.max(0,v[7])}px))`}));
+  const lift=lensSpring(cstage,from,to,v=>({transform:`translate(-50%,calc(-50% - ${(Number.isFinite(stageLift)?stageLift:0)*Math.max(0,v[7])}px))`}));
   const cover=coverPose(stage,from,to),start=document.timeline.currentTime;
   surface.startTime=start;artwork.startTime=start;lift.startTime=start;if(cover)cover.startTime=start;
   return surface;
@@ -3214,8 +3513,8 @@ function copyButton(kind){
     </span>Copy
   </button>`;
 }
-const TESTED={T:97,R:96,P:98,U:99,O:97,L:99,D:98,K:99,S:95,W:95,N:96,J:96,PM:99,DM:98,EU:97,VU:99,VT:97,VA:99,VP:99,NS:98,DA:98,HO:98,MP:98,CB:98,SC:99,DB:99};
-const TESTED_BY={R:'Gemini 4 Neon',O:'Gemini 4 Neon',D:'Gemini 4 Neon',W:'Gemini 4 Neon',J:'Gemini 4 Neon',EU:'Gemini 4 Neon',NS:'Gemini 4 Neon',DA:'Gemini 4 Neon',HO:'Gemini 4 Neon',MP:'Gemini 4 Neon',CB:'Gemini 4 Neon',SC:'Gemini 4 Neon',DB:'Gemini 4 Neon'};
+const TESTED={T:97,R:96,P:98,U:99,O:97,L:99,D:98,K:99,S:95,W:95,N:96,J:96,PM:99,DM:98,EU:97,VU:99,VT:97,VA:99,VP:99,NS:98,DA:98,HO:98,MP:98,CB:98,SC:99,DB:99,FS:99,AS:99,MR:98,PS:97};
+const TESTED_BY={R:'Gemini 4 Neon',O:'Gemini 4 Neon',D:'Gemini 4 Neon',W:'Gemini 4 Neon',J:'Gemini 4 Neon',EU:'Gemini 4 Neon',NS:'Gemini 4 Neon',DA:'Gemini 4 Neon',HO:'Gemini 4 Neon',MP:'Gemini 4 Neon',CB:'Gemini 4 Neon',SC:'Gemini 4 Neon',DB:'Gemini 4 Neon',FS:'Gemini 4 Neon',AS:'Gemini 4 Neon',MR:'Gemini 4 Neon',PS:'Gemini 4 Neon'};
 function sheetHTML(n){
   const e=ENTRIES[n-1],C=CMP[e.s],afterOnly=C.afterOnly;
   const [p0,p1]=C.prompt?[C.ask||'',C.prompt]:prompts(e);
@@ -3224,16 +3523,11 @@ function sheetHTML(n){
   const stageCrop=fullStage?0:40*stageWidth/640;
   const lead=t=>{const m=t.match(/^(.+?[.:])\s(.*)$/);return m?`<b>${m[1]}</b> ${m[2]}`:t};
   return `<div class="sci">
-    <div class="dtop"><span class="dname">${CMP[e.s].name||e.title}<i class="mono">${pad(e.n)}</i></span><span class="act">
-      
-      </span></div>
+    <div class="dtop"><span class="dname">${CMP[e.s].name||e.title}<i class="mono">${pad(e.n)}</i></span><span class="act">${afterOnly?'':`<div class="seg4" id="seg4"><span class="ind"></span><button data-v="b">Before</button><button class="on" data-v="a">After</button></div>`}</span></div>
     <div class="ecard"><div class="hero3${C.cover?" cov":""}${fullStage?" full-stage":""}${C.vehicle&&!C.before?" vehicle-stage":""}" data-ctx="${ctxOf(e.n)}">
-      <div class="cstage" id="cstage" data-v="a" style="aspect-ratio:${stageWidth}/${(stageHeight-stageCrop).toFixed(1)}">
+      <div class="cstage" id="cstage" data-v="a" style="aspect-ratio:${stageWidth}/${(stageHeight-stageCrop).toFixed(1)};--stage-ar:${(stageWidth/(stageHeight-stageCrop)).toFixed(4)}">
         ${cmp(e.s,'a')}${afterOnly?'':cmp(e.s,'b')}
       </div>
-      ${afterOnly?'':`<div class="htools">
-<div class="seg4" id="seg4"><span class="ind"></span><button data-v="b">Before</button><button class="on" data-v="a">After</button></div>
-      </div>`}
     </div>
     <article class="art" data-v="a">
       ${afterOnly?'':`<div class="cmpt" id="cmpt">
@@ -3473,16 +3767,20 @@ function wireSheet(){
       c.onclick=()=>{
         const was=c.classList.contains('on');
         const prevBg=was?getComputedStyle(c).backgroundColor:cardBg();
+        const prevRing=getComputedStyle(c).boxShadow;
         chips.forEach(x=>{
           if(x!==c&&x.classList.contains('on')){
             const xPrev=getComputedStyle(x).backgroundColor;
+            const xPrevRing=getComputedStyle(x).boxShadow;
             x.classList.remove('on');
-            dnTriggerColorWash(x,xPrev,cardBg(),460);
+            const xNextRing=getComputedStyle(x).boxShadow;
+            dnTriggerColorWash(x,xPrev,cardBg(),460,xPrevRing,xNextRing,true);
           }
         });
         c.classList.toggle('on',!was);
         const nextBg=!was?getComputedStyle(c).backgroundColor:cardBg();
-        dnTriggerColorWash(c,prevBg,nextBg,was?460:520);
+        const nextRing=getComputedStyle(c).boxShadow;
+        dnTriggerColorWash(c,prevBg,nextBg,was?460:520,prevRing,nextRing,true);
       };
     });
     $$('.btn',plCard).forEach(b=>dnAttachTouchBloom(b,!b.classList.contains('p')));
@@ -3509,9 +3807,11 @@ function wireSheet(){
     dnAttachColorWash(tb);
     tb.onclick=()=>{
       const prevBg=getComputedStyle(tb).backgroundColor;
+      const prevRing=getComputedStyle(tb,'::after').boxShadow;
       const on=tb.classList.toggle('is-open');
       const nextBg=getComputedStyle(tb).backgroundColor;
-      dnTriggerColorWash(tb,prevBg,nextBg,on?580:520);
+      const nextRing=getComputedStyle(tb,'::after').boxShadow;
+      dnTriggerColorWash(tb,prevBg,nextBg,on?580:520,prevRing,nextRing);
     };
   });
   // 008 dialog & 009 keyboard touch bloom
@@ -3703,21 +4003,20 @@ function wireSheet(){
       });
       if(s==='active'){sec=0;setTimer(0,false)}
     };
-    bAns.onclick=()=>{pausedUntil=Date.now()+9000;setSt('active',bAns)};
+    bAns.onclick=()=>{pausedUntil=Date.now()+60000;setSt('active',bAns)};
     bEnd.onclick=()=>{
-      pausedUntil=Date.now()+9000;
-      if(cb.dataset.st==='active'){step=0;setSt('incoming',bEnd)}
+      pausedUntil=Date.now()+60000;
+      pulseTap(bEnd);
     };
-    bMute.onclick=()=>{pausedUntil=Date.now()+9000;bMute.classList.toggle('on')};
-    bDev.onclick=()=>{pausedUntil=Date.now()+9000;bDev.classList.toggle('on')};
+    bMute.onclick=()=>{pausedUntil=Date.now()+60000;bMute.classList.toggle('on')};
+    bDev.onclick=()=>{pausedUntil=Date.now()+60000;bDev.classList.toggle('on')};
     const iv=setInterval(()=>{
       if(!cb.isConnected){clearInterval(iv);return}
       if(cb.closest('[data-closing]'))return;
-      if(cb.dataset.st==='active'){sec++;setTimer(sec,true)}
+      if(cb.dataset.st==='active'){sec++;setTimer(sec,true);return}
       if(RM.matches||Date.now()<pausedUntil)return;
       step++;
       if(step===3){pulseTap(bAns);setTimeout(()=>{if(cb.isConnected&&Date.now()>=pausedUntil)setSt('active')},140)}
-      else if(step===9){step=0;pulseTap(bEnd);setTimeout(()=>{if(cb.isConnected&&Date.now()>=pausedUntil)setSt('incoming')},140)}
     },1000);
   }
   // 026 scheduled charging: DriveScene deformation switch + touch bloom weekdays & edit (Start/End tiles are static readouts)
@@ -3763,6 +4062,133 @@ function wireSheet(){
       const stopDrag=()=>{drag=false;sl.classList.remove('is-drag')};
       sl.onpointerup=stopDrag;sl.onpointercancel=stopDrag;
     }
+  }
+  // 028 fan speed: single-capsule bar — slider-only interaction across 0–6 (grey fill at 0, blue 1–6, isotropic press scale)
+  const fs=$('.cs.a .fs-bar',st);
+  if(fs){
+    const sl=$('.fs-sl',fs),vl=$('.fs-val',fs),dots=$$('.fs-dot',fs);
+    let lvl=Number(fs.dataset.lvl||3);
+    const apply=(n)=>{
+      n=Math.max(0,Math.min(6,Math.round(n)));
+      lvl=n;
+      fs.dataset.lvl=String(n);
+      if(vl)vl.textContent=String(n);
+      if(sl){
+        sl.classList.toggle('is-zero',n===0);
+        sl.style.setProperty('--fw',(84+n*70)+'px');
+        sl.setAttribute('aria-valuenow',String(n));
+        sl.setAttribute('aria-valuetext',n===0?'Off':`Level ${n}`);
+      }
+      dots.forEach((d,i)=>{
+        d.classList.toggle('on',n>0&&i<n);
+        d.classList.toggle('cur',i===n);
+      });
+    };
+    if(sl){
+      const pick=e=>{
+        const r=sl.getBoundingClientRect();
+        const x=(e.clientX-r.left)*(504/r.width);
+        const idx=Math.max(0,Math.min(6,Math.round((x-42)/70)));
+        apply(idx);
+      };
+      let drag=false;
+      sl.onpointerdown=e=>{drag=true;sl.classList.add('is-drag');sl.setPointerCapture(e.pointerId);pick(e)};
+      sl.onpointermove=e=>{if(drag)pick(e)};
+      const stopDrag=()=>{drag=false;sl.classList.remove('is-drag')};
+      sl.onpointerup=stopDrag;sl.onpointercancel=stopDrag;
+      sl.onkeydown=e=>{
+        if(e.key==='ArrowRight'||e.key==='ArrowUp'){e.preventDefault();apply(lvl+1)}
+        else if(e.key==='ArrowLeft'||e.key==='ArrowDown'){e.preventDefault();apply(lvl-1)}
+        else if(e.key==='Home'){e.preventDefault();apply(0)}
+        else if(e.key==='End'){e.preventDefault();apply(6)}
+      };
+    }
+  }
+  // 029 airflow scale: 25-tick (0–6) 3-tier precision ruler with Gaussian proximity wave drag, micro-detent numeral pulse, and spring snap
+  const as=$('.cs.a .as-bar',st);
+  if(as){
+    const sl=$('.as-sl',as),vl=$('.as-val',as),tks=$$('.as-tk',as);
+    let lvl=Number(as.dataset.lvl||3),dragging=false;
+    const pulseVal=()=>{
+      if(!vl||RM.matches)return;
+      vl.getAnimations().forEach(a=>a.cancel());
+      vl.animate([{transform:'scale(1)'},{transform:'scale(1.13)',offset:.32},{transform:'scale(1)'}],{duration:260,easing:'cubic-bezier(.22,1.12,.36,1)'});
+    };
+    const renderPos=(x,n,activeDrag)=>{
+      x=Math.max(0,Math.min(504,x));
+      as.style.setProperty('--nx',x.toFixed(1)+'px');
+      if(sl)sl.style.setProperty('--nx',x.toFixed(1)+'px');
+      const amp=activeDrag?0.48:0.16;
+      const spread=activeDrag?32:26;
+      tks.forEach((tk,i)=>{
+        const tx=i*21,d=Math.abs(tx-x);
+        tk.classList.toggle('on',tx<x);
+        if(d<=13){
+          tk.style.setProperty('--op','0');
+          tk.style.setProperty('--sy','0.55');
+        }else{
+          const wave=d<=88?amp*Math.exp(-Math.pow((d-26)/spread,2)):0;
+          tk.style.setProperty('--op',activeDrag&&d<=68?String(Math.min(1,0.78+wave*0.5)):'1');
+          tk.style.setProperty('--sy',(1+wave).toFixed(3));
+        }
+      });
+      if(n!==undefined){
+        const next=Math.max(0,Math.min(6,Math.round(n)));
+        const prevLvl=lvl;
+        const changed=next!==lvl;
+        lvl=next;
+        as.dataset.lvl=String(lvl);
+        as.classList.toggle('is-zero',lvl===0);
+        if(vl){
+          vl.setAttribute('aria-label',String(lvl));
+          const reel=$('.as-reel',vl);
+          if(reel)reel.style.setProperty('--lvl',String(lvl));
+        }
+        if(sl){
+          sl.setAttribute('aria-valuenow',String(lvl));
+          sl.setAttribute('aria-valuetext',lvl===0?'Off':`Level ${lvl}`);
+        }
+      }
+    };
+    const snapLevel=n=>{
+      n=Math.max(0,Math.min(6,Math.round(n)));
+      renderPos(n*84,n,false);
+    };
+    if(sl){
+      const scrub=e=>{
+        const r=sl.getBoundingClientRect();
+        const x=Math.max(0,Math.min(504,(e.clientX-r.left)*(504/r.width)));
+        const n=Math.max(0,Math.min(6,Math.round(x/84)));
+        renderPos(x,n,dragging);
+      };
+      sl.onpointerdown=e=>{dragging=true;as.classList.add('is-drag');sl.classList.add('is-drag');sl.setPointerCapture(e.pointerId);scrub(e)};
+      sl.onpointermove=e=>{if(dragging)scrub(e)};
+      const stopDrag=()=>{if(!dragging)return;dragging=false;as.classList.remove('is-drag');sl.classList.remove('is-drag');snapLevel(lvl)};
+      sl.onpointerup=stopDrag;sl.onpointercancel=stopDrag;
+      sl.onkeydown=e=>{
+        if(e.key==='ArrowRight'||e.key==='ArrowUp'){e.preventDefault();snapLevel(lvl+1)}
+        else if(e.key==='ArrowLeft'||e.key==='ArrowDown'){e.preventDefault();snapLevel(lvl-1)}
+        else if(e.key==='Home'){e.preventDefault();snapLevel(0)}
+        else if(e.key==='End'){e.preventDefault();snapLevel(6)}
+      };
+    }
+  }
+  // 030 memory parking: vertical DriveScene spring sliding selection indicator across route list + Mode A bloom on header/footer actions
+  const mr=$('.cs.a .mr-card',st);
+  if(mr){
+    const list=$('.mr-list',mr),rows=$$('.mr-row',mr);
+    const initRow=rows.find(r=>r.classList.contains('on'))||rows[0];
+    if(list&&initRow)requestAnimationFrame(()=>dnMorphSegment(list,initRow,'mr-ind',true,'y'));
+    rows.forEach(r=>{
+      r.onclick=()=>{
+        if(r.classList.contains('on'))return;
+        rows.forEach(x=>{const on=x===r;x.classList.toggle('on',on);x.setAttribute('aria-selected',String(on))});
+        if(list)dnMorphSegment(list,r,'mr-ind',false,'y');
+      };
+    });
+    $$('.mr-close,.mr-edit,.mr-help',mr).forEach(b=>dnAttachTouchBloom(b,true));
+    const mrNew=$('.mr-new',mr);
+    if(mrNew)dnAttachTouchBloom(mrNew,false);
   }
   $$('[data-copy]').forEach(b=>b.onclick=ev=>{ev.preventDefault();ev.stopPropagation();copyPrompt(b,b.dataset.copy==='svg'?CMP[ENTRIES[curN-1].s].svg:$('.ptxt').textContent)});
   $$('.pclamp').forEach(c=>{const f=()=>c.classList.toggle('end',c.scrollTop+c.clientHeight>=c.scrollHeight-2);c.addEventListener('scroll',f,{passive:true});new ResizeObserver(f).observe(c)});

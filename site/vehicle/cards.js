@@ -446,10 +446,12 @@ function wireVehiclePreview(stage) {
     }
     if (button.hasAttribute('data-vehicle-mode')) {
       const prevBg = getComputedStyle(button).backgroundColor;
+      const prevRing = getComputedStyle(button, '::after').boxShadow;
       const on = button.getAttribute('aria-pressed') !== 'true';
       button.setAttribute('aria-pressed', String(on));
       const nextBg = getComputedStyle(button).backgroundColor;
-      if (window.dnTriggerColorWash) window.dnTriggerColorWash(button, prevBg, nextBg, on ? 580 : 540);
+      const nextRing = getComputedStyle(button, '::after').boxShadow;
+      if (window.dnTriggerColorWash) window.dnTriggerColorWash(button, prevBg, nextBg, on ? 580 : 540, prevRing, nextRing);
       const st = button.querySelector('.vehicle-mode-state');
       if (window.dnBlurSwap) window.dnBlurSwap(st, on ? 'ON' : 'OFF', on ? 1 : -1);
       else st.textContent = on ? 'ON' : 'OFF';

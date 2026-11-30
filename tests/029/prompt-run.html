@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=960, initial-scale=1" />
+  <title>Fan Speed Tick-Ruler Bar</title>
+  <style>
+    @font-face {
+      font-family: "Halden";
+      src: url("http://127.0.0.1:4173/assets/fonts/halden/Halden-SemiBold.woff2") format("woff2");
+      font-weight: 600;
+      font-style: normal;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 960px;
+      height: 260px;
+      overflow: hidden;
+      background: #ececee;
+      display: grid;
+      place-items: center;
+      font-family: "Halden", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .fan-bar {
+      position: relative;
+      width: 774px;
+      height: 116px;
+      border-radius: 24px;
+      corner-shape: superellipse(1.5);
+      background: #ffffff;
+      box-shadow:
+        0 18px 42px rgba(15, 23, 41, 0.10),
+        0 4px 12px rgba(15, 23, 41, 0.06);
+      display: grid;
+      grid-template-columns: 135px 504px 135px;
+      align-items: center;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* 1.5 px inside border above the card-integrated wash */
+    .fan-bar::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      corner-shape: inherit;
+      box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, 0.06);
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* Seamless full-height card-integrated tonal wash */
+    .tonal-wash {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 387px; /* 135px left col + 252px (level 3) */
+      background: linear-gradient(
+        90deg,
+        rgba(29, 29, 31, 0) 0%,
+        rgba(29, 29, 31, 0.035) 50%,
+        rgba(29, 29, 31, 0.115) 100%
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .col-icon,
+    .col-scale,
+    .col-value {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .fan-icon {
+      width: 44px;
+      height: 44px;
+      display: block;
+      color: #1D1D1F;
+    }
+
+    .scale-control {
+      position: relative;
+      width: 504px;
+      height: 68px;
+      cursor: ew-resize;
+      touch-action: none;
+      outline: none;
+    }
+
+    .scale-svg {
+      position: absolute;
+      top: 0;
+      left: -8px;
+      width: 520px;
+      height: 68px;
+      overflow: visible;
+      display: block;
+    }
+
+    .speed-value {
+      font-family: "Halden", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 600;
+      font-size: 40px;
+      line-height: 44px;
+      color: #1D1D1F;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="fan-bar" role="group" aria-label="Fan speed">
+    <div class="tonal-wash" id="tonalWash" aria-hidden="true"></div>
+
+    <!-- Left column (135 px): static full-bleed 44 px filled 4-blade fan icon -->
+    <div class="col-icon" aria-hidden="true">
+      <svg class="fan-icon" viewBox="0 0 44 44" width="44" height="44" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(22 22)">
+          <path fill-rule="evenodd" d="
+            M -3.2 -3.2
+            C -6.2 -9.8, -4.8 -21.5, 3.6 -21.3
+            C 11.2 -21.1, 14.0 -14.3, 9.6 -10.5
+            C 6.5 -7.8, 4.3 -5.6, 3.2 -3.2
+            C 9.8 -6.2, 21.5 -4.8, 21.3 3.6
+            C 21.1 11.2, 14.3 14.0, 10.5 9.6
+            C 7.8 6.5, 5.6 4.3, 3.2 3.2
+            C 6.2 9.8, 4.8 21.5, -3.6 21.3
+            C -11.2 21.1, -14.0 14.3, -9.6 10.5
+            C -6.5 7.8, -4.3 5.6, -3.2 3.2
+            C -9.8 6.2, -21.5 4.8, -21.3 -3.6
+            C -21.1 -11.2, -14.3 -14.0, -10.5 -9.6
+            C -7.8 -6.5, -5.6 -4.3, -3.2 -3.2
+            Z
+            M 2.4 0
+            A 2.4 2.4 0 1 0 -2.4 0
+            A 2.4 2.4 0 1 0 2.4 0
+            Z
+          " />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Middle column (504 px): 504 x 68 px tick-ruler scale -->
+    <div class="col-scale">
+      <div
+        class="scale-control"
+        id="scaleControl"
+        role="slider"
+        tabindex="0"
+        aria-label="Fan speed level"
+        aria-valuemin="0"
+        aria-valuemax="6"
+        aria-valuenow="3"
+      >
+        <svg class="scale-svg" id="scaleSvg" viewBox="-8 0 520 68" width="520" height="68" xmlns="http://www.w3.org/2000/svg">
+          <g id="ticksLayer"></g>
+          <rect id="needle" x="247" y="0" width="10" height="68" rx="5" ry="5" fill="#1D1D1F" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Right column (135 px): single tabular numeral -->
+    <div class="col-value">
+      <span class="speed-value" id="speedValue">3</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      const LEFT_COL = 135;
+      const SCALE_WIDTH = 504;
+      const SCALE_HEIGHT = 68;
+      const CENTER_Y = SCALE_HEIGHT / 2;
+      const TICK_COUNT = 25;
+      const PITCH = 21;
+      const PART_RADIUS = 13;
+      const WAVE_SIGMA = 36;
+      const WAVE_MAX_LIFT = 18;
+      const NEEDLE_WIDTH = 10;
+
+      const tonalWash = document.getElementById("tonalWash");
+      const scaleControl = document.getElementById("scaleControl");
+      const ticksLayer = document.getElementById("ticksLayer");
+      const needle = document.getElementById("needle");
+      const speedValue = document.getElementById("speedValue");
+
+      const ticks = [];
+      for (let i = 0; i < TICK_COUNT; i++) {
+        const isLeftEndcap = i === 0;
+        const isRightEndcap = i === TICK_COUNT - 1;
+        const isEndcap = isLeftEndcap || isRightEndcap;
+        const isMajor = !isEndcap && i % 4 === 0;
+
+        const baseX = i * PITCH;
+        const width = isEndcap || isMajor ? 3 : 2.5;
+        const baseHeight = isEndcap ? 44 : isMajor ? 36 : 26;
+
+        const rect = document.createElementNS(SVG_NS, "rect");
+        rect.setAttribute("width", String(width));
+        rect.setAttribute("rx", String(width / 2));
+        rect.setAttribute("ry", String(width / 2));
+        rect.setAttribute("fill", "#1D1D1F");
+        ticksLayer.appendChild(rect);
+
+        ticks.push({
+          index: i,
+          baseX,
+          width,
+          baseHeight,
+          isLeftEndcap,
+          isRightEndcap,
+          isMajor,
+          el: rect
+        });
+      }
+
+      let currentX = 3 * 4 * PITCH; // Level 3 -> x = 252 px
+
+      function render(needleX) {
+        const clampedX = Math.max(0, Math.min(SCALE_WIDTH, needleX));
+        currentX = clampedX;
+
+        const level = Math.round(clampedX / (4 * PITCH));
+        speedValue.textContent = String(level);
+        scaleControl.setAttribute("aria-valuenow", String(level));
+
+        // Seamless card-integrated tonal wash from container left edge to needle; recedes cleanly at 0
+        const washRatio = clampedX / SCALE_WIDTH;
+        const washWidth = clampedX <= 0.5 ? 0 : LEFT_COL + clampedX;
+        tonalWash.style.width = `${washWidth}px`;
+        tonalWash.style.opacity = washRatio <= 0 ? "0" : String(Math.min(1, clampedX / 42));
+
+        // Vertical capsule needle (10 x 68 px)
+        needle.setAttribute("x", (clampedX - NEEDLE_WIDTH / 2).toFixed(2));
+
+        // Update 25 vertical ticks
+        for (const t of ticks) {
+          const dx = t.baseX - clampedX;
+          const absDx = Math.abs(dx);
+
+          // Passed vs unpassed opacity in light mode
+          const isPassed = t.baseX < clampedX;
+          let baseAlpha;
+          if (isPassed) {
+            baseAlpha = t.isLeftEndcap ? 0.32 : t.isMajor ? 0.26 : 0.11;
+          } else {
+            baseAlpha = t.isRightEndcap ? 0.72 : t.isMajor ? 0.42 : 0.16;
+          }
+
+          // Smooth parting for ticks within 13 px of needle
+          let partVisibility = 1;
+          let partOffset = 0;
+          if (absDx < PART_RADIUS) {
+            const p = absDx / PART_RADIUS; // 0 at needle, 1 at edge of parting zone
+            const smooth = p * p * (3 - 2 * p);
+            partVisibility = smooth;
+            partOffset = (dx >= 0 ? 1 : -1) * (1 - smooth) * 4;
+          }
+
+          // Smooth Gaussian wave height lift around the needle
+          const gaussian = Math.exp(-(dx * dx) / (2 * WAVE_SIGMA * WAVE_SIGMA));
+          const height = Math.min(SCALE_HEIGHT - 8, t.baseHeight + WAVE_MAX_LIFT * gaussian);
+
+          const x = t.baseX + partOffset - t.width / 2;
+          const y = CENTER_Y - height / 2;
+
+          t.el.setAttribute("x", x.toFixed(2));
+          t.el.setAttribute("y", y.toFixed(2));
+          t.el.setAttribute("height", height.toFixed(2));
+          t.el.setAttribute("fill-opacity", (baseAlpha * partVisibility).toFixed(4));
+        }
+      }
+
+      // Initial exact still frame at level 3 (x = 252 px)
+      render(252);
+
+      // Interactive pointer & keyboard support
+      let dragging = false;
+
+      function updateFromPointer(e) {
+        const rect = scaleControl.getBoundingClientRect();
+        render(e.clientX - rect.left);
+      }
+
+      scaleControl.addEventListener("pointerdown", (e) => {
+        dragging = true;
+        scaleControl.setPointerCapture(e.pointerId);
+        updateFromPointer(e);
+      });
+
+      scaleControl.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        updateFromPointer(e);
+      });
+
+      scaleControl.addEventListener("pointerup", (e) => {
+        if (!dragging) return;
+        dragging = false;
+        const snappedLevel = Math.round(currentX / (4 * PITCH));
+        render(snappedLevel * 4 * PITCH);
+      });
+
+      scaleControl.addEventListener("pointercancel", () => {
+        dragging = false;
+      });
+
+      scaleControl.addEventListener("keydown", (e) => {
+        const level = Math.round(currentX / (4 * PITCH));
+        if (e.key === "ArrowRight" || e.key === "ArrowUp") {
+          e.preventDefault();
+          render(Math.min(6, level + 1) * 4 * PITCH);
+        } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
+          e.preventDefault();
+          render(Math.max(0, level - 1) * 4 * PITCH);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

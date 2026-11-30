@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=760, initial-scale=1.0">
+<title>Memory parking</title>
+<style>
+  @font-face {
+    font-family: "Halden";
+    src: url("http://127.0.0.1:4173/assets/fonts/halden/Halden-Medium.woff2") format("woff2");
+    font-weight: 500;
+    font-style: normal;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 760px;
+    height: 760px;
+    overflow: hidden;
+    background: #ececee;
+    display: grid;
+    place-items: center;
+    font-family: "Halden", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 500;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: #1D1D1F;
+  }
+
+  button {
+    font-family: "Halden", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 500;
+    border: none;
+    background: transparent;
+    padding: 0;
+    margin: 0;
+    color: inherit;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  .panel {
+    width: 660px;
+    height: 648px;
+    padding: 24px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    box-shadow:
+      inset 0 0 0 2px rgba(29, 29, 31, 0.05),
+      0 18px 42px rgba(15, 23, 41, 0.10),
+      0 4px 12px rgba(15, 23, 41, 0.06);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Header: 52px */
+  .header {
+    height: 52px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .icon-btn {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    color: #1D1D1F;
+  }
+
+  .panel-title {
+    margin: 0;
+    font-size: 32px;
+    line-height: 44px;
+    font-weight: 500;
+    color: #1D1D1F;
+    letter-spacing: -0.005em;
+  }
+
+  /* Route list: 20px below header, 3 * 140px + 2 * 8px = 436px */
+  .route-list {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .route-row {
+    width: 100%;
+    height: 140px;
+    border-radius: 16px;
+    padding: 20px 20px 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    background: transparent;
+    text-align: left;
+  }
+
+  .route-row.is-selected {
+    background: #EDEDEF;
+  }
+
+  .row-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .row-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .garage-name {
+    font-size: 28px;
+    line-height: 38px;
+    font-weight: 500;
+    color: #1D1D1F;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mode-pill {
+    height: 34px;
+    padding: 0 14px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 500;
+    white-space: nowrap;
+    flex-shrink: 0;
+    background: rgba(29, 29, 31, 0.08);
+    color: rgba(29, 29, 31, 0.65);
+  }
+
+  .route-row.is-selected .mode-pill {
+    background: #007AFF;
+    color: #FFFFFF;
+    box-shadow: inset 0 0 0 2px #409CFF;
+  }
+
+  .bay-subtitle {
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 500;
+    color: rgba(29, 29, 31, 0.65);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Route tile: 124 x 96, radius 12 */
+  .route-tile {
+    width: 124px;
+    height: 96px;
+    border-radius: 12px;
+    flex-shrink: 0;
+    background: rgba(29, 29, 31, 0.05);
+    display: block;
+    overflow: hidden;
+  }
+
+  .route-row.is-selected .route-tile {
+    background: #FFFFFF;
+  }
+
+  .route-tile svg {
+    display: block;
+    width: 124px;
+    height: 96px;
+  }
+
+  /* Footer: 68px, 24px air above */
+  .footer {
+    margin-top: 24px;
+    height: 68px;
+    flex-shrink: 0;
+  }
+
+  .primary-btn {
+    width: 100%;
+    height: 68px;
+    border-radius: 16px;
+    background: #007AFF;
+    box-shadow: inset 0 0 0 2px #409CFF;
+    color: #FFFFFF;
+    font-size: 28px;
+    line-height: 40px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+</style>
+</head>
+<body>
+  <section class="panel" aria-label="Memory parking">
+    <header class="header">
+      <div class="header-left">
+        <button class="icon-btn" type="button" aria-label="Close">
+          <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+            <path d="M8 8L26 26M26 8L8 26" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <h1 class="panel-title">Memory parking</h1>
+      </div>
+      <button class="icon-btn" type="button" aria-label="Edit routes">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path d="M17.5 8H10C7.79086 8 6 9.79086 6 12V26C6 28.2091 7.79086 30 10 30H24C26.2091 30 28 28.2091 28 26V18.5" stroke="#1D1D1F" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M14 22L15 17L25.5 6.5C26.6046 5.39543 28.3954 5.39543 29.5 6.5C30.6046 7.60457 30.6046 9.39543 29.5 10.5L19 21L14 22Z" stroke="#1D1D1F" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </header>
+
+    <div class="route-list" role="listbox" aria-label="Saved parking routes">
+      <!-- Row 1: Selected — S-step up-right-up to top-right pin -->
+      <div class="route-row is-selected" role="option" aria-selected="true">
+        <div class="row-info">
+          <div class="row-heading">
+            <span class="garage-name">Home Garage</span>
+            <span class="mode-pill">Park out</span>
+          </div>
+          <div class="bay-subtitle">Level B2 · Bay 14</div>
+        </div>
+        <div class="route-tile" aria-hidden="true">
+          <svg viewBox="0 0 124 96" fill="none">
+            <defs>
+              <mask id="cutout-row-1" maskUnits="userSpaceOnUse" x="0" y="0" width="124" height="96">
+                <rect x="0" y="0" width="124" height="96" fill="#FFFFFF"/>
+                <!-- Start arrow boolean cutout (+3.8px outward via 7.6px stroke) -->
+                <path d="M30 62.6C30.5 62.6 30.9 62.9 31.1 63.4L37.3 77.6C37.7 78.5 36.8 79.4 35.9 79.0L30.6 76.5C30.2 76.3 29.8 76.3 29.4 76.5L24.1 79.0C23.2 79.4 22.3 78.5 22.7 77.6L28.9 63.4C29.1 62.9 29.5 62.6 30 62.6Z" fill="#000000" stroke="#000000" stroke-width="7.6" stroke-linejoin="round"/>
+                <!-- Destination pin outer silhouette boolean cutout (+3.8px outward) -->
+                <g transform="translate(92, 31.5)">
+                  <path d="M0 -20.3C4.31 -20.3 7.8 -16.81 7.8 -12.5C7.8 -7.8 2.6 -2.2 0.7 -0.35C0.32 0.02 -0.32 0.02 -0.7 -0.35C-2.6 -2.2 -7.8 -7.8 -7.8 -12.5C-7.8 -16.81 -4.31 -20.3 0 -20.3Z" fill="#000000" stroke="#000000" stroke-width="7.6" stroke-linejoin="round"/>
+                </g>
+              </mask>
+            </defs>
+            <!-- S-step route vector: up -> right -> up -->
+            <path d="M30 72V54C30 50.134 33.134 47 37 47H85C88.866 47 92 43.866 92 40V31.5" stroke="#007AFF" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" mask="url(#cutout-row-1)"/>
+            <!-- Upward-pointing navigation arrow at (30, 72) -->
+            <path d="M30 62.6C30.5 62.6 30.9 62.9 31.1 63.4L37.3 77.6C37.7 78.5 36.8 79.4 35.9 79.0L30.6 76.5C30.2 76.3 29.8 76.3 29.4 76.5L24.1 79.0C23.2 79.4 22.3 78.5 22.7 77.6L28.9 63.4C29.1 62.9 29.5 62.6 30 62.6Z" fill="#007AFF"/>
+            <!-- Filled destination pin with hollow center at top-right -->
+            <g transform="translate(92, 31.5)">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M0 -20.3C4.31 -20.3 7.8 -16.81 7.8 -12.5C7.8 -7.8 2.6 -2.2 0.7 -0.35C0.32 0.02 -0.32 0.02 -0.7 -0.35C-2.6 -2.2 -7.8 -7.8 -7.8 -12.5C-7.8 -16.81 -4.31 -20.3 0 -20.3ZM0 -15.4A2.9 2.9 0 1 0 0 -9.6A2.9 2.9 0 1 0 0 -15.4Z" fill="#007AFF"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Row 2: Unselected — Tall L-arch up and right along the top to top-right pin -->
+      <div class="route-row" role="option" aria-selected="false">
+        <div class="row-info">
+          <div class="row-heading">
+            <span class="garage-name">Work Tower</span>
+            <span class="mode-pill">Park in</span>
+          </div>
+          <div class="bay-subtitle">Level B1 · Gate A</div>
+        </div>
+        <div class="route-tile" aria-hidden="true">
+          <svg viewBox="0 0 124 96" fill="none">
+            <defs>
+              <mask id="cutout-row-2" maskUnits="userSpaceOnUse" x="0" y="0" width="124" height="96">
+                <rect x="0" y="0" width="124" height="96" fill="#FFFFFF"/>
+                <path d="M30 62.6C30.5 62.6 30.9 62.9 31.1 63.4L37.3 77.6C37.7 78.5 36.8 79.4 35.9 79.0L30.6 76.5C30.2 76.3 29.8 76.3 29.4 76.5L24.1 79.0C23.2 79.4 22.3 78.5 22.7 77.6L28.9 63.4C29.1 62.9 29.5 62.6 30 62.6Z" fill="#000000" stroke="#000000" stroke-width="7.6" stroke-linejoin="round"/>
+                <g transform="translate(93, 35)">
+                  <path d="M0 -20.3C4.31 -20.3 7.8 -16.81 7.8 -12.5C7.8 -7.8 2.6 -2.2 0.7 -0.35C0.32 0.02 -0.32 0.02 -0.7 -0.35C-2.6 -2.2 -7.8 -7.8 -7.8 -12.5C-7.8 -16.81 -4.31 -20.3 0 -20.3Z" fill="#000000" stroke="#000000" stroke-width="7.6" stroke-linejoin="round"/>
+                </g>
+              </mask>
+            </defs>
+            <g opacity="0.38">
+              <!-- Tall L-arch route vector: up -> right along top -->
+              <path d="M30 72V34C30 28.477 34.477 24 40 24H93" stroke="#1D1D1F" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" mask="url(#cutout-row-2)"/>
+              <!-- Upward-pointing navigation arrow at (30, 72) -->
+              <path d="M30 62.6C30.5 62.6 30.9 62.9 31.1 63.4L37.3 77.6C37.7 78.5 36.8 79.4 35.9 79.0L30.6 76.5C30.2 76.3 29.8 76.3 29.4 76.5L24.1 79.0C23.2 79.4 22.3 78.5 22.7 77.6L28.9 63.4C29.1 62.9 29.5 62.6 30 62.6Z" fill="#1D1D1F"/>
+              <!-- Filled destination pin at top-right -->
+              <g transform="translate(93, 35)">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M0 -20.3C4.31 -20.3 7.8 -16.81 7.8 -12.5C7.8 -7.8 2.6 -2.2 0.7 -0.35C0.32 0.02 -0.32 0.02 -0.7 -0.35C-2.6 -2.2 -7.8 -7.8 -7.8 -12.5C-7.8 -16.81 -4.31 -20.3 0 -20.3ZM0 -15.4A2.9 2.9 0 1 0 0 -9.6A2.9 2.9 0 1 0 0 -15.4Z" fill="#1D1D1F"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Row 3: Unselected — Inverted-U arch up, right across top, down to right-side bay pin -->
+      <div class="route-row" role="option" aria-selected="false">
+        <div class="row-info">
+          <div class="row-heading">
+            <span class="garage-name">Bayview Mall</span>
+            <span class="mode-pill">Park in</span>
+          </div>
+          <div class="bay-subtitle">North Lot · B1</div>
+        </div>
+        <div class="route-tile" aria-hidden="true">
+          <svg viewBox="0 0 124 96" fill="none">
+            <defs>
+              <mask id="cutout-row-3" maskUnits="userSpaceOnUse" x="0" y="0" width="124" height="96">
+                <rect x="0" y="0" width="124" height="96" fill="#FFFFFF"/>
+                <path d="M30 62.6C30.5 62.6 30.9 62.9 31.1 63.4L37.3 77.6C37.7 78.5 36.8 79.4 35.9 79.0L30.6 76.5C30.2 76.3 29.8 76.3 29.4 76.5L24.1 79.0C23.2 79.4 22.3 78.5 22.7 77.6L28.9 63.4C29.1 62.9 29.5 62.6 30 62.6Z" fill="#000000" stroke="#000000" stroke-width="7.6" stroke-linejoin="round"/>
+                <g transform="translate(93, 76)">
+                  <path d="M0 -20.3C4.31 -20.3 7.8 -16.81 7.8 -12.5C7.8 -7.8 2.6 -2.2 0.7 -0.35C0.32 0.02 -0.32 0.02 -0.7 -0.35C-2.6 -2.2 -7.8 -7.8 -7.8 -12.5C-7.8 -16.81 -4.31 -20.3 0 -20.3Z" fill="#000000" stroke="#000000" stroke-width="7.6" stroke-linejoin="round"/>
+                </g>
+              </mask>
+            </defs>
+            <g opacity="0.38">
+              <!-- Inverted-U arch route vector: up -> right across top -> down -->
+              <path d="M30 72V32C30 26.477 34.477 22 40 22H83C88.523 22 93 26.477 93 32V64" stroke="#1D1D1F" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" mask="url(#cutout-row-3)"/>
+              <!-- Upward-pointing navigation arrow at (30, 72) -->
+              <path d="M30 62.6C30.5 62.6 30.9 62.9 31.1 63.4L37.3 77.6C37.7 78.5 36.8 79.4 35.9 79.0L30.6 76.5C30.2 76.3 29.8 76.3 29.4 76.5L24.1 79.0C23.2 79.4 22.3 78.5 22.7 77.6L28.9 63.4C29.1 62.9 29.5 62.6 30 62.6Z" fill="#1D1D1F"/>
+              <!-- Filled destination pin at right-side bay -->
+              <g transform="translate(93, 76)">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M0 -20.3C4.31 -20.3 7.8 -16.81 7.8 -12.5C7.8 -7.8 2.6 -2.2 0.7 -0.35C0.32 0.02 -0.32 0.02 -0.7 -0.35C-2.6 -2.2 -7.8 -7.8 -7.8 -12.5C-7.8 -16.81 -4.31 -20.3 0 -20.3ZM0 -15.4A2.9 2.9 0 1 0 0 -9.6A2.9 2.9 0 1 0 0 -15.4Z" fill="#1D1D1F"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <button class="primary-btn" type="button">New route</button>
+    </footer>
+  </section>
+</body>
+</html>
