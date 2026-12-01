@@ -19,8 +19,6 @@
   isolation: isolate;
   background: var(--vo-fill);
   box-shadow: inset 0 0 0 1px var(--vo-edge), var(--vo-shadow);
-  -webkit-backdrop-filter: blur(40px);
-  backdrop-filter: blur(40px);
   color: var(--vo-ink);
   font-family: var(--font, "Halden"), "Halden", sans-serif;
   font-weight: 500;
@@ -37,7 +35,6 @@
 /* ambient glow: an ellipse 41 px down, 18 px wider than the pill, blurred and clipped by it.
    Built from five overlapping slices of the same gradient so it can rise and fall like a voice level. */
 .vo-glow {
-  will-change: transform;
   position: absolute;
   z-index: -1;
   left: -11px;
@@ -49,6 +46,7 @@
   opacity: var(--vo-glow-o, .30);
   transition: opacity .6s ease;
 }
+.vo-pill[data-live] .vo-glow { will-change: transform; }
 :root[data-theme=dark] .vo-glow { top: 41px; height: 56px; opacity: var(--vo-glow-o-dark, .45); }
 .vo-glow i {
   position: absolute;
@@ -77,7 +75,8 @@
 .vo-pill[data-live] .vo-glow i:nth-child(5) { transform: scaleY(var(--g5, 1)); }
 
 /* orb halo: the orb acts as a coloured light source casting a clean luminous bloom onto the pill behind it (pure hue in light mode so no dark-rim grey mud appears) */
-.vo-halo { will-change: transform, opacity; position: absolute; z-index: -1; left: -14px; top: -14px; width: 100px; height: 100px; border-radius: 50%; opacity: .52; filter: blur(18px); pointer-events: none; background: radial-gradient(circle at 46% 52%, rgba(64, 206, 255, .72) 0%, rgba(10, 132, 255, .42) 38%, rgba(94, 92, 230, .16) 62%, transparent 78%); }
+.vo-halo { position: absolute; z-index: -1; left: -14px; top: -14px; width: 100px; height: 100px; border-radius: 50%; opacity: .52; filter: blur(18px); pointer-events: none; background: radial-gradient(circle at 46% 52%, rgba(64, 206, 255, .72) 0%, rgba(10, 132, 255, .42) 38%, rgba(94, 92, 230, .16) 62%, transparent 78%); }
+.vo-pill[data-live] .vo-halo { will-change: transform, opacity; }
 .vo-pill[data-kind=ask] .vo-halo { background: radial-gradient(circle at 46% 52%, rgba(158, 124, 255, .72) 0%, rgba(129, 71, 238, .42) 38%, rgba(196, 132, 252, .16) 62%, transparent 78%); }
 .vo-halo img { width: 100%; height: 100%; display: none; border-radius: 50%; }
 :root[data-theme=dark] .vo-halo { opacity: .28; background: none; z-index: -2; }
@@ -177,7 +176,8 @@
 /* ---------- words ---------- */
 /* extra bleed padding (cancelled by negative margin) lets the incoming word blur fade softly without a hard vertical clip */
 .vo-text { position: relative; display: block; flex: none; height: 32px; box-sizing: content-box; padding: 14px 18px 14px 10px; margin: -14px -18px -14px -10px; overflow: hidden; white-space: nowrap; }
-.vo-line { position: relative; display: inline-block; white-space: nowrap; will-change: transform, filter; }
+.vo-line { position: relative; display: inline-block; white-space: nowrap; }
+.vo-pill[data-live] .vo-line { will-change: transform, filter; }
 .vo-pill[data-kind=user] .vo-line { opacity: .7; }
 .vo-line b { font-weight: inherit; display: inline-block; animation: vo-word .9s cubic-bezier(.25, .6, .2, 1) both; }
 /* each word arrives with a short motion blur instead of popping in */
