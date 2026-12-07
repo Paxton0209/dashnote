@@ -87,7 +87,7 @@
 
 /* ---------- orb ---------- */
 /* clip-path keeps a true circle even while the inner layers move (border-radius + transformed children leaves corners) */
-.vo-orb { position: relative; flex: none; width: 48px; height: 48px; border-radius: 50%; overflow: hidden; isolation: isolate; }
+.vo-orb { position: relative; z-index: 2; flex: none; width: 48px; height: 48px; border-radius: 50%; overflow: hidden; isolation: isolate; }
 .vo-orb > img { clip-path: circle(24px at 50% 50%); }
 /* subtle tinted contact shadow beneath the blue/violet orbs to ground them physically on the light pill */
 .vo-pill[data-kind=reply] .vo-orb { box-shadow: 0 3px 7px -2px rgba(10, 44, 118, .20), 0 1px 2px rgba(10, 30, 82, .10); }
@@ -174,25 +174,27 @@
 :root[data-theme=dark] .vo-orb.is-thinking img { filter: brightness(1.45); }
 
 /* ---------- words ---------- */
-/* extra bleed padding (cancelled by negative margin) lets the incoming word blur fade softly without a hard vertical clip */
-.vo-text { position: relative; display: block; flex: none; height: 32px; box-sizing: content-box; padding: 14px 18px 14px 10px; margin: -14px -18px -14px -10px; overflow: hidden; white-space: nowrap; }
+/* full-height bleed padding (cancelled by negative margin) + feathered horizontal mask on live pills
+   so incoming/outgoing word blur fades softly without ever hitting a hard vertical or horizontal clip */
+.vo-text { position: relative; display: block; flex: none; height: 32px; box-sizing: content-box; padding: 20px 26px 20px 12px; margin: -20px -26px -20px -12px; overflow: hidden; white-space: nowrap; }
+.vo-pill[data-live] .vo-text { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 24px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 24px), transparent 100%); }
 .vo-line { position: relative; display: inline-block; white-space: nowrap; }
 .vo-pill[data-live] .vo-line { will-change: transform, filter; }
 .vo-pill[data-kind=user] .vo-line { opacity: .7; }
 .vo-line b { font-weight: inherit; display: inline-block; animation: vo-word .9s cubic-bezier(.25, .6, .2, 1) both; }
 /* each word arrives with a short motion blur instead of popping in */
-/* words condense in place: no horizontal hop, just opacity and a blur that settles */
-@keyframes vo-word { from { opacity: 0; filter: blur(10px); } 40% { opacity: .7; } to { opacity: 1; filter: blur(0); } }
+/* words condense in place: no horizontal hop, just opacity and a blur that settles (8 px fits cleanly inside the 20 px vertical bleed) */
+@keyframes vo-word { from { opacity: 0; filter: blur(8px); } 40% { opacity: .7; } to { opacity: 1; filter: blur(0); } }
 /* thinking hand-over: the outgoing line is a ghost on top; incoming words rise 6 px out of a blur */
-.vo-ghost { position: absolute; left: 10px; top: 14px; pointer-events: none; }
+.vo-ghost { position: absolute; left: 12px; top: 20px; pointer-events: none; }
 .vo-line b.vo-still { animation: none; }
 /* the first word of a new line arrives with the fold, quick and soft */
 .vo-line b.vo-first { animation: vo-first .4s cubic-bezier(.2, .7, .2, 1) both; }
-@keyframes vo-first { from { opacity: .45; filter: blur(5px); } to { opacity: 1; filter: blur(0); } }
+@keyframes vo-first { from { opacity: 0; filter: blur(5px); } to { opacity: 1; filter: blur(0); } }
 /* written in: a wider, softer-edged light mask sweeps left to right across the incoming status */
 .vo-line.vo-write { -webkit-mask-image: linear-gradient(90deg, #000 28%, transparent 72%); mask-image: linear-gradient(90deg, #000 28%, transparent 72%); -webkit-mask-size: 280% 100%; mask-size: 280% 100%; -webkit-mask-position: 0 0; mask-position: 0 0; }
 /* scrolling: the 448 px window fades 10% at both edges, as in the Figma mask */
-.vo-text.is-scroll { -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.vo-pill[data-live] .vo-text.is-scroll, .vo-text.is-scroll { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 48px, #000 calc(100% - 48px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 48px, #000 calc(100% - 48px), transparent 100%); }
 .vo-pill[data-kind=thinking] .vo-line {
   color: transparent;
   background: linear-gradient(90deg, #2e9bea, rgb(31 143 232 / .9) 25%, #007aff 60%, rgb(88 86 214 / .9) 78%, #af52de) 0 0 / 100% 100%;

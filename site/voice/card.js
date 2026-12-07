@@ -134,7 +134,7 @@ async function voPlay(pill) {
   const runs = voRuns(VO_SCRIPTS[pill.dataset.script]);
   const alive = () => pill.isConnected && !pill.closest('[data-closing]');
   const E = voEngine(pill);
-  const fade = (to, ms) => line.animate([{ opacity: to ? 0 : 1, filter: `blur(${to ? 10 : 0}px)` }, { opacity: to, filter: `blur(${to ? 0 : 10}px)` }], { duration: ms, easing: to ? 'cubic-bezier(.2, .6, .2, 1)' : 'cubic-bezier(.4, 0, 1, 1)', fill: 'forwards' });
+  const fade = (to, ms) => line.animate([{ opacity: to ? 0 : 1, filter: `blur(${to ? 8 : 0}px)` }, { opacity: to, filter: `blur(${to ? 0 : 8}px)` }], { duration: ms, easing: to ? 'cubic-bezier(.2, .6, .2, 1)' : 'cubic-bezier(.22, .61, .36, 1)', fill: 'forwards' });
   let firstThink = true;
   while (alive()) {
     for (const r of runs) {
@@ -150,12 +150,15 @@ async function voPlay(pill) {
       firstThink = false;
       /* thinking → thinking: words hand over in place (see below); everything else fades the old line first */
       const handover = r[0][0] === 'thinking' && pill.dataset.kind === 'thinking' && line.textContent.trim();
-      /* a streamed line that follows another: the old words lift away as a ghost while the pill folds to the new first word (never empty) */
+      /* a streamed line that follows another: dissolve the old words in place first so the shrinking box never slices through opaque blurred text */
       const crossfold = !handover && r[0][2] && !r[0][5] && line.textContent.trim();
       if (crossfold) {
+        const ghostOp = parseFloat(getComputedStyle(line).opacity) || 1;
         const ghost = line.cloneNode(true); ghost.classList.add('vo-ghost'); box.appendChild(ghost);
-        ghost.animate([{ opacity: 1, filter: 'blur(0)' }, { opacity: 0, filter: 'blur(10px)' }], { duration: 360, easing: 'cubic-bezier(.4, 0, 1, 1)', fill: 'forwards' }).finished.then(() => ghost.remove(), () => ghost.remove());
+        line.textContent = '';
         line.classList.remove('vo-write');
+        ghost.animate([{ opacity: ghostOp, filter: 'blur(0)' }, { opacity: 0, filter: 'blur(8px)' }], { duration: 260, easing: 'cubic-bezier(.22, .61, .36, 1)', fill: 'forwards' }).finished.then(() => ghost.remove(), () => ghost.remove());
+        await voSleep(150);
       } else if (!handover) { await fade(0, 360).finished.catch(() => {}); line.classList.remove('vo-write'); }
       if (!alive()) return;
       voSetKind(pill, r[0][0]);
@@ -207,7 +210,7 @@ async function voPlay(pill) {
       const enter = r[0][5] === 'enter';
       if (enter) {                                       /* proactive entrance: fold to the first word, a soft ping, then speak on */
         const first = r[0][1].split(' ')[0];
-        line.getAnimations().forEach(a => a.cancel()); line.style.opacity = 1; line.style.filter = '';
+        line.getAnimations().forEach(a => a.cancel()); line.style.opacity = ''; line.style.filter = '';
         line.innerHTML = `<b class="vo-still">${first}</b>`;
         E.wT = Math.ceil(line.scrollWidth) + 2; await voSleep(520); if (!alive()) return;
         pill.querySelector('.vo-orb').animate([{ scale: 1 }, { scale: 1.1 }, { scale: 1 }], { duration: 640, easing: 'cubic-bezier(.3, 0, .2, 1)' });
@@ -220,7 +223,7 @@ async function voPlay(pill) {
       r.forEach(([, text, gap, hold], si) => { text.split(' ').forEach(w => { words.push(w); times.push(t); gaps.push(gap); t += gap; }); t += (si < r.length - 1 ? hold : 0); });
       line.innerHTML = words.map((w, i) => i === 0 ? `<b class="vo-${enter ? 'still' : 'first'}">${w}</b>` : `<b style="animation-delay:${times[i]}ms">${w}</b>`).join(' ');
       line.style.transform = 'translateX(0px)'; E.x = 0; E.vx = 0;
-      line.getAnimations().forEach(a => a.cancel()); line.style.opacity = 1; line.style.filter = '';
+      line.getAnimations().forEach(a => a.cancel()); line.style.opacity = ''; line.style.filter = '';
       const rights = [...line.children].map(b => b.offsetLeft + b.offsetWidth + 2);
       E.speak(words.map((w, i) => ({ w, at: times[i], dur: gaps[i] })), /\?$/.test(words[words.length - 1]));
       const start = performance.now();
@@ -246,7 +249,7 @@ function voReset(pill) {
     voSetKind(pill, first);
     box.getAnimations().concat(line.getAnimations()).forEach(a => a.cancel()); line.style.filter = ''; ['--lv','--rot','--g1','--g2','--g3','--g4','--g5'].forEach(v => pill.style.removeProperty(v));
     box.style.width = ''; box.classList.remove('is-scroll');
-    line.style.transform = 'none'; line.textContent = pill.dataset.text; line.style.opacity = 1;
+    line.style.transform = 'none'; line.textContent = pill.dataset.text; line.style.opacity = '';
   }, 120);
 }
 new MutationObserver(ms => { for (const m of ms) if (m.target.hasAttribute && m.target.hasAttribute('data-closing')) m.target.querySelectorAll('.vo-pill[data-live]').forEach(voReset); })
