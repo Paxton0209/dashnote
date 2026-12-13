@@ -29,6 +29,22 @@ function parkingMethod(cover) {
   </div>`;
 }
 
+// Use the source SVG paths with currentColor. Only the idle state is translucent.
+const modePaths = {
+  snow: 'M27.6757 8.16667V47.8333M44.8513 18.0833L10.5 37.9167M44.8513 37.9167L10.5 18.0833M21.8423 12.6L27.6757 18.6667L33.509 12.6M38.0963 15.2483L35.7583 23.3333L43.9297 25.3517M43.9297 30.6483L35.7583 32.6667L38.0963 40.7517M33.509 43.4L27.6757 37.3333L21.8423 43.4M17.255 40.7517L19.593 32.6667L11.4217 30.6483M11.4217 25.3517L19.593 23.3333L17.255 15.2483',
+  wet: 'M19.8333 15.4583C14 21.875 10.5 27.125 10.5 32.375C10.5 37.0417 13.65 41.125 18.0833 42.2917M33.8333 11.9583C40.8333 18.9583 45.5 25.9583 45.5 32.375C45.5 38.7917 40.25 44.0417 33.8333 44.0417C27.4167 44.0417 22.1667 38.7917 22.1667 32.375C22.1667 26.5417 26.25 19.5417 33.8333 11.9583Z',
+  sand: 'M22.5 45V16.5C22.5 13.4624 24.9624 11 28 11C31.0376 11 33.5 13.4624 33.5 16.5V45M22.5 34.5H19.5C16.4624 34.5 14 32.0376 14 29V25M33.5 29H36.5C39.5376 29 42 26.5376 42 23.5V19.5M13 45H43',
+  range: 'M10.5 37.3333C10.5 20.5 25.5 18 36.6 11.2C37.4 10.7 38.3 11 38.6 11.9C40.4 17.6 41.1 21.2 37.9167 25.0833M31.15 22.5167C24.2667 28.2333 17.6167 34.7667 15.75 42.9333C19.4833 44.3333 23.6833 43.4583 27.4167 42M33.8333 38.5H46.6667M40.25 32.0833V44.9167',
+};
+const modeGlyph = name => `<svg class="vehicle-art" width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+  <path d="${modePaths[name]}" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`;
+const modeInfo = `<svg class="vehicle-art" width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+  <circle cx="24" cy="24" r="12" stroke="currentColor" stroke-width="2"/>
+  <circle cx="24" cy="17.84" r="1.242" fill="currentColor"/>
+  <path d="M24 22.06v7.76" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+</svg>`;
+
 function driveModes(cover) {
   const modes = [['Snow', 'snow'], ['Wet', 'wet'], ['Sand', 'sand'], ['Range saver', 'range']];
   const tile = cover ? 'div' : 'button';
@@ -36,10 +52,10 @@ function driveModes(cover) {
     ${modes.map(([label, icon]) => `
     <${tile} class="vehicle-surface vehicle-mode" ${cover ? '' : `type="button" data-vehicle-mode aria-label="${label}" aria-pressed="false"`}>
       <span class="vehicle-mode-top">
-        ${vehicleThemedImage(icon, 56, 56)}
+        ${modeGlyph(icon)}
         <span class="vehicle-mode-state">OFF</span>
       </span>
-      <span class="vehicle-mode-label">${label}${vehicleThemedImage('mode-info', 48, 48)}</span>
+      <span class="vehicle-mode-label">${label}${modeInfo}</span>
     </${tile}>`).join('')}
   </div>`;
 }
@@ -430,9 +446,19 @@ function wireVehiclePreview(stage) {
   if (window.dnAttachTouchBloom) {
     preview.querySelectorAll('.vehicle-actions span').forEach(el => window.dnAttachTouchBloom(el, !el.classList.contains('vehicle-primary')));
   }
-  if (window.dnAttachColorWash) {
-    preview.querySelectorAll('button.vehicle-mode').forEach(el => window.dnAttachColorWash(el));
-  }
+  preview.querySelectorAll('button.vehicle-mode').forEach(tile => {
+    const label = tile.getAttribute('aria-label');
+    const wrap = document.createElement('div');
+    wrap.className = 'vehicle-mode-wrap';
+    tile.replaceWith(wrap);
+    wrap.append(tile);
+    window.dnWireTile(tile);
+    // The info hit area must not toggle the driving mode.
+    const info = document.createElement('div');
+    info.className = 'vehicle-mode-info';
+    info.innerHTML = `<span aria-hidden="true">${label}</span><button type="button" aria-label="About ${label}"></button>`;
+    wrap.append(info);
+  });
 
   preview.addEventListener('click', event => {
     const button = event.target.closest('button');
@@ -443,18 +469,6 @@ function wireVehiclePreview(stage) {
         choice.setAttribute('aria-pressed', String(choice === button));
       }
       button.closest('.vehicle-segment')?._place?.(button);
-    }
-    if (button.hasAttribute('data-vehicle-mode')) {
-      const prevBg = getComputedStyle(button).backgroundColor;
-      const prevRing = getComputedStyle(button, '::after').boxShadow;
-      const on = button.getAttribute('aria-pressed') !== 'true';
-      button.setAttribute('aria-pressed', String(on));
-      const nextBg = getComputedStyle(button).backgroundColor;
-      const nextRing = getComputedStyle(button, '::after').boxShadow;
-      if (window.dnTriggerColorWash) window.dnTriggerColorWash(button, prevBg, nextBg, on ? 580 : 540, prevRing, nextRing);
-      const st = button.querySelector('.vehicle-mode-state');
-      if (window.dnBlurSwap) window.dnBlurSwap(st, on ? 'ON' : 'OFF', on ? 1 : -1);
-      else st.textContent = on ? 'ON' : 'OFF';
     }
     if (button.hasAttribute('data-eu-range')) {
       const is100 = button.dataset.euRange === '100';

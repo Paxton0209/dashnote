@@ -536,6 +536,7 @@ h1,h2,h3,h4,p{margin:0;font-weight:inherit}
 .nv.cb .cb-div{flex:none;width:2px;height:32px;background:var(--cb-div)}
 .nv.cb .cb-st-w{position:relative;flex:none;width:108px;height:34px;overflow:hidden}
 .nv.cb .cb-st{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:500;font-size:24px;line-height:32px;color:var(--cb-ok);white-space:nowrap;opacity:0;filter:blur(2.5px);pointer-events:none;transition:opacity .28s var(--out),filter .28s var(--out)}
+.nv.cb .cb-st[data-lbl=ended]{color:var(--mfg)}
 .nv.cb .cb-st.is-cur{opacity:1;filter:blur(0)}
 .nv.cb .cb-st.is-prev{opacity:0;filter:blur(2.5px)}
 /* 026 scheduled charging (decluttered HeroUI v3 card anatomy) */
@@ -973,18 +974,28 @@ body.lock{overflow:hidden}
 .dn-ch{display:inline-block}
 .dn-ch.dn-in{animation:dnDigitBlur .28s var(--out) both}
 @keyframes dnDigitBlur{0%{opacity:0;filter:blur(2.6px);transform:translateY(calc(var(--dir,1) * .12em)) scale(.95)}100%{opacity:1;filter:blur(0);transform:none}}
-/* Two-mode radial ripple: (1) calm neutral wash for stateless buttons, (2) target-color/default-color radial wash for stateful tiles & chips */
-.dn-bloom-host{position:relative;overflow:hidden}
-.dn-bloom{position:absolute;border-radius:50%;pointer-events:none;z-index:2;transform:translate(-50%,-50%) scale(.08);background:radial-gradient(circle,rgba(255,255,255,.32) 0%,rgba(255,255,255,.16) 52%,rgba(255,255,255,0) 74%)}
-.dn-bloom.is-light{background:radial-gradient(circle,rgba(29,29,31,.11) 0%,rgba(29,29,31,.07) 52%,rgba(29,29,31,0) 74%)}
-[data-theme=dark] .dn-bloom.is-light{background:radial-gradient(circle,rgba(255,255,255,.16) 0%,rgba(255,255,255,.09) 52%,rgba(255,255,255,0) 74%)}
-.dn-wash-host{position:relative;overflow:hidden;isolation:isolate}
-.dn-wash-host.dn-wash-probe,.dn-wash-host.dn-wash-probe::after{transition:none!important}
-.dn-wash-host.dn-washing,.dn-wash-host.dn-washing-self{background-color:transparent!important}
-.dn-wash-host.dn-washing::after{opacity:0!important;transition:none!important}
-.dn-wash-host.dn-washing-self{box-shadow:none!important;transition:none!important}
-.dn-wash-layer{position:absolute;inset:0;z-index:-1;border-radius:inherit;overflow:hidden;pointer-events:none}
-.dn-wash-fill{position:absolute;inset:0;border-radius:inherit;pointer-events:none;will-change:clip-path}
+/* Momentary actions get one press layer. Stateful tiles reveal their actual next surface. */
+.dn-bloom-host{position:relative;overflow:hidden;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.dn-bloom{position:absolute;inset:0;pointer-events:none;z-index:3;border-radius:inherit;background:#fff;opacity:0;transition:opacity 250ms linear}
+.dn-bloom.is-light{background:var(--fg,var(--vehicle-text,#1d1d1f))}
+.dn-bloom.pressed{opacity:.10;transition-duration:90ms}
+.sheet2 .cs.a .dn-bloom-host:active{transform:none!important}
+.sheet2 .cs.a .dn-bloom-host:disabled{cursor:default}
+.sheet2 .cs.a :is(.ns-acts svg,.sr-a svg,.pl .ic>svg,.back){cursor:pointer;transition:opacity .14s}
+.sheet2 .cs.a :is(.ns-acts svg,.sr-a svg,.pl .ic>svg,.back):active{opacity:.45;transition:none}
+.sheet2 .cs.a :is(.dg-x,.ib){border-radius:50%}
+.sheet2 .cs.a :is(.ns-in,.ns-it,.it-header){border-radius:12px}
+.dn-tile{position:relative;overflow:visible;isolation:isolate;user-select:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* Composite opaque states before antialiasing the shared rounded perimeter. */
+.dn-stack{
+  display:grid;pointer-events:none;margin:-3px;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Crect width='100%25' height='100%25' rx='20'/%3E%3C/svg%3E") center/calc(100% - 6px) calc(100% - 6px) no-repeat;
+}
+/* Bleed past the outer clip so rounding cannot expose the old face at fractional preview scales. */
+.dn-face{grid-area:1/1;position:relative;pointer-events:none;padding:3px}
+.dn-face::after{content:"";position:absolute;inset:3px;border-radius:20px;box-shadow:inset 0 0 0 var(--tile-stroke,2px) var(--tile-edge,var(--edge))}
+.dn-face.on::after{--tile-edge:var(--pri-e)}
+
 /* Detail-only interactive tactility */
 .sheet2 .cs.a .rs .opt{cursor:pointer;transition:transform .38s var(--sp-rel)}
 .sheet2 .cs.a .rs .opt:active{transform:scale(.988);transition-duration:.10s;transition-timing-function:var(--ease)}
@@ -1001,12 +1012,13 @@ body.lock{overflow:hidden}
 .sheet2 .cs.a .pl .sub i:active{transform:scale(.95);transition-duration:.10s;transition-timing-function:var(--ease)}
 .sheet2 .cs.a .pl .sub i.on{background:var(--fg);color:var(--bg,#fff);box-shadow:none}
 [data-theme=dark] .sheet2 .cs.a .pl .sub i.on{background:#fff;color:#141416}
-/* 006 opening tiles: radial primary-blue wash on activate, default-surface wash on deactivate */
-.sheet2 .cs.a .st .tb{position:relative;cursor:pointer;box-shadow:var(--preview-shadow);transition:transform .4s var(--sp-rel),color .28s var(--out),box-shadow .34s var(--out)}
-.sheet2 .cs.a .st .tb::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;box-shadow:inset 0 0 0 2px var(--edge),inset 0 1px 0 var(--hl)}
-.sheet2 .cs.a .st .tb:active{transform:scale(.97);transition-duration:.10s;transition-timing-function:var(--ease)}
-.sheet2 .cs.a .st .tb.is-open{background:var(--pri);color:#fff;box-shadow:var(--preview-shadow)}
-.sheet2 .cs.a .st .tb.is-open::after{box-shadow:inset 0 0 0 2px var(--pri-e)}
+/* 006: the same circle reveals the surface, inner stroke and content. */
+.sheet2 .cs.a .st .tb.dn-tile{display:grid;padding:0;gap:0;align-items:stretch;justify-content:stretch;box-shadow:var(--preview-shadow)}
+.tb .dn-face{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;background:var(--card);color:var(--fg)}
+.tb .dn-face.on{background:var(--pri);color:var(--on)}
+.sheet2 .cs.a :is(.pl .sub i,.sc-card .sc-d){transition:background-color .16s cubic-bezier(.2,0,0,1),color .16s cubic-bezier(.2,0,0,1)}
+.sheet2 .cs.a :is(.pl .sub i,.sc-card .sc-d):active{transform:none}
+@media(prefers-reduced-motion:reduce){.dn-bloom,.sheet2 .cs.a :is(.pl .sub i,.sc-card .sc-d){transition:none}}
 /* 005 & 007 switches: DriveScene spring + deformation thumb */
 .sheet2 .cs.a .st .rw:has(.sw){cursor:pointer}
 .sheet2 .cs.a .st .sw{cursor:pointer;transition:background-color .26s var(--out),transform .38s var(--sp-rel)}
@@ -1019,7 +1031,7 @@ body.lock{overflow:hidden}
 /* 012 dial pad: pointer-origin bloom + calm single-char entry/delete */
 .sheet2 .cs.a .st.dial .dp-k i,.sheet2 .cs.a .st.dial .dp-c,.sheet2 .cs.a .st.dial .dp-x{cursor:pointer;transition:transform .36s var(--sp-rel),background-color .2s ease}
 .sheet2 .cs.a .st.dial .dp-k i:active,.sheet2 .cs.a .st.dial .dp-c:active{transform:scale(.94);transition-duration:.08s;transition-timing-function:var(--ease)}
-.sheet2 .cs.a .st.dial .dp-k i:active{background:color-mix(in srgb,var(--key) 86%,var(--fg))}
+
 .sheet2 .cs.a .st.dial .dp-x{border-radius:14px}
 .sheet2 .cs.a .st.dial .dp-x:active{transform:scale(.9);transition-duration:.09s;transition-timing-function:var(--ease)}
 .sheet2 .cs.a .st.dial .dp-ch{display:inline-block}
@@ -1114,7 +1126,7 @@ details.it-panel:not([open]) .it-chevron img{transform:rotate(-90deg)}
 .it-meta{flex:none;color:var(--mfg);font-size:24px;line-height:32px;font-variant-numeric:tabular-nums}
 .it-panel .it-edit{width:100%;font:inherit}
 </style>
-<link rel="stylesheet" href="vehicle/cards.css">
+<link rel="stylesheet" href="vehicle/cards.css?v=tile2">
 <link rel="stylesheet" href="voice/card.css">
 </head>
 <body>
@@ -1122,7 +1134,7 @@ details.it-panel:not([open]) .it-chevron img{transform:rotate(-90deg)}
 <div class="tip" id="tip"></div>
 <div class="toast" id="toast"></div>
 
-<script src="vehicle/cards.js"></script>
+<script src="vehicle/cards.js?v=tile2"></script>
 <script src="voice/before.js"></script>
 <script src="voice/card.js"></script>
 <script>
@@ -2694,6 +2706,7 @@ CB:{W:980,H:550,name:'Call banner',cover:1,
       <span class="cb-st-w" aria-live="polite">
         <span class="cb-st is-cur" data-lbl="incoming">Incoming</span>
         <span class="cb-st" data-lbl="active">On call</span>
+        <span class="cb-st" data-lbl="ended">Ended</span>
       </span>
     </div>
   </div>`,
@@ -2760,7 +2773,7 @@ DB:{W:960,H:540,name:'Display brightness',cover:1,
     <div class="db-seg" role="group" aria-label="Display mode"><button class="on" type="button">Auto</button><button type="button">Day</button><button type="button">Night</button></div>
     <div class="db-srow">
       <span class="db-slbl">Brightness</span>
-      <div class="db-sl" role="slider" aria-label="Brightness" aria-valuemin="0" aria-valuemax="100" aria-valuenow="30">
+      <div class="db-sl" role="slider" tabindex="0" aria-label="Brightness" aria-valuemin="0" aria-valuemax="100" aria-valuenow="30">
         <span class="db-sf"></span>
         <span class="db-th"></span>
         <span class="db-sr"></span>
@@ -3310,79 +3323,124 @@ function dnAttachTouchBloom(el,lightSurface=false){
   if(!el||el.dataset.dnBloom)return;
   el.dataset.dnBloom='1';
   el.classList.add('dn-bloom-host');
+  const ink=document.createElement('span');
+  ink.className='dn-bloom'+(lightSurface?' is-light':'');
+  ink.setAttribute('aria-hidden','true');
+  let grow,release,pointer,start;
+  function press(e){
+    if(el.disabled||e.target.closest('.dn-bloom-host')!==el||e.button!==0||!e.isPrimary)return;
+    clearTimeout(release);
+    pointer=e.pointerId;
+    start=performance.now();
+    grow?.cancel();
+    if(!ink.isConnected){
+      el.append(ink);
+      ink.getBoundingClientRect();
+    }
+    ink.classList.add('pressed');
+    if(!RM.matches)grow=dnExpand(ink,el,dnPointerLocal(el,e),450);
+  }
+  function end(e){
+    if(pointer!==e.pointerId)return;
+    pointer=null;
+    release=setTimeout(()=>ink.classList.remove('pressed'),Math.max(0,180-(performance.now()-start)));
+  }
+  el.addEventListener('pointerdown',press);
+  for(const type of ['pointerup','pointerleave','pointercancel','lostpointercapture'])el.addEventListener(type,end);
+}
+function dnCircle(layer,host,{x,y},overscan=1){
+  const w=host.offsetWidth,h=host.offsetHeight;
+  const radius=Math.ceil(Math.hypot(Math.max(x,w-x),Math.max(y,h-y)))+6;
+  // Account for paint outside the rounded mask at fractional display scales.
+  const at=' at '+(x-layer.offsetLeft)+'px '+(y-layer.offsetTop)+'px)';
+  return ['circle(0px'+at,'circle('+radius*overscan+'px'+at];
+}
+function dnExpand(layer,host,point,duration){
+  return layer.animate({clipPath:dnCircle(layer,host,point)},
+    {duration,easing:'cubic-bezier(.2,0,0,1)',fill:'both'});
+}
+// One clip for the stroke, fill, icons and label. Never queue an input behind
+// a previous sweep or leave a clipped snapshot behind the next one.
+function dnWireTile(el){
+  if(el.classList.contains('dn-tile'))return;
+  el.classList.add('dn-tile');
+  if(!el.hasAttribute('aria-label'))el.setAttribute('aria-label',el.textContent.trim());
+  el.setAttribute('aria-pressed','false');
+  const base=document.createElement('span');
+  base.className='dn-face';
+  base.setAttribute('aria-hidden','true');
+  base.append(...el.childNodes);
+  const stack=document.createElement('span');
+  stack.className='dn-stack';
+  stack.append(base);
+  el.append(stack);
+  const selected=base.cloneNode(true);
+  selected.classList.add('on');
+  const status=selected.querySelector('.vehicle-mode-state');
+  if(status)status.textContent='ON';
+
+  const overscan=1.12;
+  let wave=null,point=null,target=base,fullClip;
+  function settle(){
+    wave?.cancel();
+    wave=null;
+    const other=target===base?selected:base;
+    other.remove();
+    if(!target.parentNode)stack.append(target);
+  }
+  function play(face,frames,duration,easing){
+    const current=face.animate(frames,{duration,easing,fill:'both'});
+    wave=current;
+    current.onfinish=()=>{if(wave===current)settle()};
+  }
+  function reveal(origin){
+    if(RM.matches){settle();return}
+    if(wave){
+      const face=stack.lastElementChild;
+      const undo=face!==target;
+      const progress=wave.effect.getComputedTiming().progress;
+      const covered=undo && progress*overscan>=1;
+      const style=getComputedStyle(face);
+      const clipPath=style.clipPath,opacity=Number(style.opacity);
+      wave.cancel();
+      wave=null;
+      if(undo && !progress && opacity===1){
+        settle();
+        return;
+      }
+      if(!covered){
+        // A rapid undo already has its destination underneath. Fade the partial
+        // face in place, without shrinking it or flashing the rest of the tile.
+        if(undo){
+          play(face,[{clipPath,opacity},{clipPath,opacity:0}],85,'linear');
+        }else{
+          play(face,[{clipPath,opacity},{clipPath:fullClip,opacity:1}],160,'cubic-bezier(.2,0,0,1)');
+        }
+        return;
+      }
+      stack.firstElementChild.remove();
+    }
+    stack.append(target);
+    // Carry the slowest part of the easing past the visible corners.
+    const [start,end]=dnCircle(target,el,origin,overscan);
+    fullClip=end;
+    play(target,[{clipPath:start},{clipPath:end}],260,'cubic-bezier(.2,0,0,1)');
+  }
   el.addEventListener('pointerdown',e=>{
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-    const {x,y}=dnPointerLocal(el,e);
-    const w=el.offsetWidth,h=el.offsetHeight;
-    const d=Math.hypot(Math.max(x,w-x),Math.max(y,h-y))*2.15;
-    const sp=document.createElement('span');
-    sp.className='dn-bloom'+(lightSurface?' is-light':'');
-    sp.style.cssText=`left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${d.toFixed(1)}px;height:${d.toFixed(1)}px`;
-    el.appendChild(sp);
-    sp.animate([
-      {transform:'translate(-50%,-50%) scale(.08)',opacity:.95},
-      {transform:'translate(-50%,-50%) scale(.78)',opacity:.72,offset:.45},
-      {transform:'translate(-50%,-50%) scale(1.05)',opacity:0}
-    ],{duration:640,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'}).onfinish=()=>sp.remove();
+    if(e.isPrimary&&e.button===0)point=dnPointerLocal(el,e);
+  });
+  el.addEventListener('click',e=>{
+    const on=target===base;
+    target=on?selected:base;
+    el.setAttribute('aria-pressed',String(on));
+    const origin=e.detail&&point?point:{x:el.offsetWidth/2,y:el.offsetHeight/2};
+    point=null;
+    reveal(origin);
+    SFX.toggle(on);
   });
 }
-/* Mode 2 — Stateful target-color / default-color radial color wash for toggling tiles & chips */
-function dnAttachColorWash(el){
-  if(!el||el.dataset.dnWash)return;
-  el.dataset.dnWash='1';
-  el.classList.add('dn-wash-host');
-  el.addEventListener('pointerdown',e=>{el._dnTap=dnPointerLocal(el,e)});
-}
-function dnTriggerColorWash(el,fromBg,toBg,duration=560,fromRing='',toRing='',selfShadow=false){
-  if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  dnAttachColorWash(el);
-  const w=el.offsetWidth,h=el.offsetHeight;
-  const tap=el._dnTap||{x:w/2,y:h/2};
-  const r=Math.hypot(Math.max(tap.x,w-tap.x),Math.max(tap.y,h-tap.y))+8;
-  const cx=tap.x.toFixed(1)+'px',cy=tap.y.toFixed(1)+'px',rmax=r.toFixed(1)+'px';
-  const prev=el._dnWashActive;
-  if(prev){prev.forEach(a=>a.cancel());el._dnWashActive=null}
-  let layer=el.querySelector(':scope > .dn-wash-layer');
-  if(!layer){layer=document.createElement('span');layer.className='dn-wash-layer';layer.setAttribute('aria-hidden','true');el.prepend(layer)}
-  layer.style.backgroundColor=fromBg;
-  layer.style.boxShadow='';
-  layer.innerHTML='';
-  const fill=document.createElement('span');
-  fill.className='dn-wash-fill';
-  fill.style.backgroundColor=toBg;
-  layer.appendChild(fill);
-  const hasRing=Boolean((fromRing&&fromRing!=='none')||(toRing&&toRing!=='none'));
-  const anims=[];
-  const opts={duration,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'};
-  let aFill;
-  if(hasRing){
-    el.classList.add(selfShadow?'dn-washing-self':'dn-washing');
-    layer.style.boxShadow=fromRing||'none';
-    fill.style.boxShadow=toRing||'none';
-    const kf=[{clipPath:`circle(0px at ${cx} ${cy})`},{clipPath:`circle(${rmax} at ${cx} ${cy})`}];
-    aFill=fill.animate(kf,opts);
-    anims.push(aFill);
-  }else{
-    const d=(r*2).toFixed(1)+'px';
-    fill.style.cssText=`position:absolute;left:${cx};top:${cy};width:${d};height:${d};border-radius:50%;background:${toBg};pointer-events:none;will-change:transform;transform:translate(-50%,-50%) scale(0)`;
-    aFill=fill.animate([{transform:'translate(-50%,-50%) scale(0)'},{transform:'translate(-50%,-50%) scale(1)'}],opts);
-    anims.push(aFill);
-  }
-  el._dnWashActive=anims;
-  const finish=()=>{
-    if(el._dnWashActive!==anims)return;
-    el._dnWashActive=null;
-    el.classList.remove('dn-washing','dn-washing-self');
-    layer.style.backgroundColor='';
-    layer.style.boxShadow='';
-    layer.innerHTML='';
-  };
-  aFill.onfinish=finish;
-  setTimeout(finish,duration+140);
-}
 window.dnAttachTouchBloom=dnAttachTouchBloom;
-window.dnAttachColorWash=dnAttachColorWash;
-window.dnTriggerColorWash=dnTriggerColorWash;
+window.dnWireTile=dnWireTile;
 
 function seg(el,onChange){
   const place=(b,anim)=>b&&dnMorphSegment(el,b,'ind',!anim);
@@ -4006,26 +4064,12 @@ function wireSheet(){
       };
     }
     const chips=$$('.sub i',plCard);
-    const cardBg=()=>getComputedStyle(plCard).backgroundColor;
     chips.forEach(c=>{
-      dnAttachColorWash(c);
+      c.setAttribute('role','button');
+      c.setAttribute('aria-pressed',String(c.classList.contains('on')));
       c.onclick=()=>{
-        const was=c.classList.contains('on');
-        const prevBg=was?getComputedStyle(c).backgroundColor:cardBg();
-        const prevRing=getComputedStyle(c).boxShadow;
-        chips.forEach(x=>{
-          if(x!==c&&x.classList.contains('on')){
-            const xPrev=getComputedStyle(x).backgroundColor;
-            const xPrevRing=getComputedStyle(x).boxShadow;
-            x.classList.remove('on');
-            const xNextRing=getComputedStyle(x).boxShadow;
-            dnTriggerColorWash(x,xPrev,cardBg(),460,xPrevRing,xNextRing,true);
-          }
-        });
-        c.classList.toggle('on',!was);
-        const nextBg=!was?getComputedStyle(c).backgroundColor:cardBg();
-        const nextRing=getComputedStyle(c).boxShadow;
-        dnTriggerColorWash(c,prevBg,nextBg,was?460:520,prevRing,nextRing,true);
+        const on=!c.classList.contains('on');
+        chips.forEach(x=>x.setAttribute('aria-pressed',String(x.classList.toggle('on',x===c&&on))));
       };
     });
     $$('.btn',plCard).forEach(b=>dnAttachTouchBloom(b,!b.classList.contains('p')));
@@ -4040,26 +4084,30 @@ function wireSheet(){
     const onInit=!sw.classList.contains('off');
     knob.style.transform=`translateX(${onInit?travel:0}px)`;
     const state={anim:null,seq:null,shapePhase:0};
+    rw.setAttribute('role','switch');rw.setAttribute('aria-checked',String(onInit));
     rw.onclick=()=>{
       const off=sw.classList.toggle('off');
+      rw.setAttribute('aria-checked',String(!off));
       SFX.toggle(!off);
       dnAnimateToggleKnob(knob,off?0:travel,state);
     };
   });
   const lkSeg=$('.cs.a .st .locks-card .seg',st);
   if(lkSeg)attachSlidingSeg(lkSeg,'i','on');
-  // 006 opening tiles: stateful radial color-wash (blue wave on open, default card surface wave on close)
+  // 006 and 015 share the same stateful reveal.
   $$('.cs.a .st .tb',st).forEach(tb=>{
-    dnAttachColorWash(tb);
-    tb.onclick=()=>{
-      const prevBg=getComputedStyle(tb).backgroundColor;
-      const prevRing=getComputedStyle(tb,'::after').boxShadow;
-      const on=tb.classList.toggle('is-open');
-      SFX.toggle(on);
-      const nextBg=getComputedStyle(tb).backgroundColor;
-      const nextRing=getComputedStyle(tb,'::after').boxShadow;
-      dnTriggerColorWash(tb,prevBg,nextBg,on?580:520,prevRing,nextRing);
+    tb.setAttribute('role','button');
+    tb.tabIndex=0;
+    tb.onkeydown=e=>{
+      if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)tb.click()}
     };
+    dnWireTile(tb);
+  });
+  $$('.cs.a :is(.dg-x,.rw:has(.cv),.rw:has(.ib),.rw .ib,.ns-in,.ns-it,.it-header)',st)
+    .forEach(el=>dnAttachTouchBloom(el,true));
+  $$('.cs.a :is(.pl .sub i,.rw[role=switch])',st).forEach(el=>{
+    el.tabIndex=0;
+    el.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)el.click()}};
   });
   // 008 dialog & 009 keyboard touch bloom
   $$('.cs.a .st.dg .dg-a i',st).forEach(b=>dnAttachTouchBloom(b,!b.classList.contains('dg-p')));
@@ -4109,36 +4157,38 @@ function wireSheet(){
   if(itPanel){
     const summary=$('summary.it-header',itPanel),body=$('.it-body',itPanel);
     if(summary&&body){
-      let itAnims=[];
+      // Keep the details content mounted while closing. A second click reverses
+      // the same timeline from the visible frame, even before open changes.
+      let motion=null;
+      const finish=expanded=>{
+        itPanel.open=expanded;
+        itPanel.classList.remove('is-collapsing');
+        itPanel.style.overflow='';
+        motion?.forEach(a=>a.cancel());
+        motion=null;
+      };
       summary.onclick=ev=>{
         ev.preventDefault();
-        if(RM.matches){itPanel.open=!itPanel.open;return}
-        itAnims.forEach(a=>a.cancel());itAnims=[];
-        const startH=itPanel.offsetHeight;
-        if(itPanel.open){
-          const endH=summary.offsetHeight+48;
-          itPanel.classList.add('is-collapsing');
-          itPanel.style.overflow='hidden';
-          const aH=itPanel.animate([{height:startH+'px'},{height:endH+'px'}],{duration:340,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'});
-          const aB=body.animate([{opacity:1,filter:'blur(0px)',transform:'translateY(0)'},{opacity:0,filter:'blur(5px)',transform:'translateY(-14px)'}],{duration:220,easing:'cubic-bezier(.32,0,.67,1)',fill:'both'});
-          itAnims=[aH,aB];
-          aH.onfinish=()=>{
-            if(!itPanel.isConnected)return;
-            itPanel.open=false;itPanel.classList.remove('is-collapsing');itPanel.style.overflow='';
-            aH.cancel();aB.cancel();itAnims=[];
-          };
-        }else{
-          itPanel.open=true;
-          const endH=itPanel.scrollHeight;
-          itPanel.style.overflow='hidden';
-          const aH=itPanel.animate([{height:startH+'px'},{height:endH+'px'}],{duration:360,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'});
-          const aB=body.animate([{opacity:0,filter:'blur(5px)',transform:'translateY(-12px)'},{opacity:1,filter:'blur(0px)',transform:'translateY(0)'}],{duration:280,delay:50,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'});
-          itAnims=[aH,aB];
-          aH.onfinish=()=>{
-            if(!itPanel.isConnected)return;
-            itPanel.style.overflow='';aH.cancel();aB.cancel();itAnims=[];
-          };
+        const expand=!itPanel.open||itPanel.classList.contains('is-collapsing');
+        if(RM.matches){finish(expand);return}
+        itPanel.classList.toggle('is-collapsing',!expand);
+        if(motion){
+          motion.forEach(a=>a.reverse());
+          return;
         }
+        itPanel.open=true;
+        const collapsed=summary.offsetHeight+48,expanded=itPanel.offsetHeight;
+        itPanel.style.overflow='hidden';
+        const timing={duration:340,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'};
+        const height=[{height:collapsed+'px'},{height:expanded+'px'}];
+        const content=[{opacity:0,filter:'blur(5px)',transform:'translateY(-12px)'},{opacity:1,filter:'blur(0px)',transform:'translateY(0)'}];
+        if(!expand){height.reverse();content.reverse()}
+        const resize=itPanel.animate(height,timing);
+        motion=[resize,body.animate(content,timing)];
+        resize.onfinish=()=>{
+          if(motion?.[0]===resize && resize.playState==='finished')
+            finish(!itPanel.classList.contains('is-collapsing'));
+        };
       };
       const editBtn=$('.it-edit',itPanel);
       if(editBtn)dnAttachTouchBloom(editBtn,true);
@@ -4322,6 +4372,9 @@ function wireSheet(){
       curSt=s;
       cb.dataset.st=s;
       sAns.classList.toggle('hide',s!=='incoming');
+      bAns.disabled=s!=='incoming';
+      bEnd.disabled=s==='ended';
+      bMute.disabled=bDev.disabled=s!=='active';
       sMute.classList.toggle('hide',s!=='active');
       sDev.classList.toggle('hide',s!=='active');
       if(s!=='active'){bMute.classList.remove('on');bDev.classList.remove('on')}
@@ -4330,22 +4383,32 @@ function wireSheet(){
         el.classList.toggle('is-cur',k===s);
         el.classList.toggle('is-prev',k===prev&&k!==s);
       });
-      if(s==='active'){sec=0;setTimer(0,false)}
+      if(s==='active'){sec=0;setTimer(0,false)}else{
+        bMute.setAttribute('aria-pressed','false');
+        bDev.setAttribute('aria-pressed','false');
+      }
     };
     bAns.onclick=()=>{pausedUntil=Date.now()+60000;setSt('active',bAns)};
     bEnd.onclick=()=>{
       pausedUntil=Date.now()+60000;
-      pulseTap(bEnd);
+      setSt('ended',bEnd);
+      setTimeout(()=>{if(cb.isConnected&&curSt==='ended')setSt('incoming')},1400);
     };
-    bMute.onclick=()=>{pausedUntil=Date.now()+60000;bMute.classList.toggle('on')};
-    bDev.onclick=()=>{pausedUntil=Date.now()+60000;bDev.classList.toggle('on')};
+    for(const b of [bMute,bDev]){
+      b.disabled=true;
+      b.setAttribute('aria-pressed','false');
+      b.onclick=()=>{
+        pausedUntil=Date.now()+60000;
+        b.setAttribute('aria-pressed',String(b.classList.toggle('on')));
+      };
+    }
     const iv=setInterval(()=>{
       if(!cb.isConnected){clearInterval(iv);return}
       if(cb.closest('[data-closing]'))return;
       if(cb.dataset.st==='active'){sec++;setTimer(sec,true);return}
       if(RM.matches||Date.now()<pausedUntil)return;
       step++;
-      if(step===3){pulseTap(bAns);setTimeout(()=>{if(cb.isConnected&&Date.now()>=pausedUntil)setSt('active')},140)}
+      if(step===3){pulseTap(bAns);setTimeout(()=>{if(cb.isConnected&&curSt==='incoming'&&Date.now()>=pausedUntil)setSt('active')},140)}
     },1000);
   }
   // 026 scheduled charging: DriveScene deformation switch + touch bloom weekdays & edit (Start/End tiles are static readouts)
@@ -4356,19 +4419,16 @@ function wireSheet(){
     if(sw&&knob)sw.onclick=()=>{
       const off=sc.classList.toggle('is-off');
       sw.setAttribute('aria-pressed',String(!off));
+      $$('.sc-ft button',sc).forEach(b=>b.disabled=off);
       SFX.toggle(!off);
       dnAnimateToggleKnob(knob,off?0:32,scSwState);
     };
     $$('.sc-d',sc).forEach(d=>{
-      dnAttachColorWash(d);
+      d.setAttribute('aria-pressed',String(d.classList.contains('on')));
       d.onclick=()=>{
-        const bg=getComputedStyle(sc).backgroundColor;
-        const was=d.classList.contains('on');
-        const prevBg=was?getComputedStyle(d).backgroundColor:bg;
-        d.classList.toggle('on',!was);
-        SFX.touch(was?.88:1.06,.9);
-        const nextBg=!was?getComputedStyle(d).backgroundColor:bg;
-        dnTriggerColorWash(d,prevBg,nextBg,was?220:260);
+        const on=d.classList.toggle('on');
+        d.setAttribute('aria-pressed',String(on));
+        SFX.touch(on?1.06:.88,.9);
       };
     });
     const scEdit=$('.sc-edit',sc);
@@ -4406,6 +4466,12 @@ function wireSheet(){
     };
     if(segWrap)attachSlidingSeg(segWrap,'button','on');
     if(sl){
+      sl.onkeydown=e=>{
+        const levels={ArrowRight:curP+1,ArrowUp:curP+1,ArrowLeft:curP-1,ArrowDown:curP-1,Home:0,End:100};
+        if(!Object.hasOwn(levels,e.key))return;
+        e.preventDefault();
+        setLevel(Math.max(0,Math.min(100,levels[e.key])));
+      };
       const upd=e=>{
         const r=sl.getBoundingClientRect(),raw=(e.clientX-r.left)/r.width*100;
         const p=Math.max(0,Math.min(100,Math.round(raw)));
@@ -4741,7 +4807,7 @@ function go(n){
   route();
 }
 addEventListener('keydown',e=>{
-  if(!curN||lensState!=='open')return;
+  if(e.defaultPrevented||!curN||lensState!=='open')return;
   if(e.key==='Escape'){closeByKey=true;if(urlEntry())go();else closeInsp();return}
   if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
   const index=PUBLISHED_ENTRIES.findIndex(entry=>entry.n===curN);

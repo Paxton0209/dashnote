@@ -1,0 +1,118 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Dashnote tile interaction regression</title>
+<!-- Serve the repository root over HTTP, then open /tests/tile-ripple.html. -->
+<pre id="log">Running…</pre>
+<iframe width="1140" height="900" title="Preview"></iframe>
+<script type="module">
+const frame = document.querySelector('iframe');
+const log = document.querySelector('#log');
+const tick = () => new Promise(resolve => requestAnimationFrame(resolve));
+const assert = (ok, message) => { if (!ok) throw Error(message); };
+let samples = 0;
+async function run(page, count) {
+  await new Promise(resolve => {
+    frame.onload = resolve;
+    frame.src = '../site/?' + page;
+  });
+  const view = frame.contentWindow;
+  const tiles = [...frame.contentDocument.querySelectorAll('#cstage .cs.a .dn-tile')];
+  assert(tiles.length === count, page + ' tile count');
+  const expected = new Map(tiles.map(tile => [tile, false]));
+  const previousRadii = new WeakMap();
+  const interruptions = new WeakSet();
+  const previousAlpha = new WeakMap();
+  function tap(tile, x, y) {
+    const stack = tile.querySelector('.dn-stack');
+    const prior = stack.getAnimations({subtree:true})[0];
+    const r = tile.getBoundingClientRect();
+    const init = { bubbles: true, isPrimary: true, pointerId: 1, button: 0, detail: 1,
+      clientX: r.left + x*r.width, clientY: r.top + y*r.height };
+    for (const type of ['pointerdown','pointerup','click'])
+      tile.dispatchEvent(new view.PointerEvent(type, init));
+    const running = stack.getAnimations({subtree:true});
+    assert(!prior || !running.includes(prior), 'Tap queued behind an old ripple');
+    assert(running.every(a => a.effect.getTiming().duration <= 260), 'Long ripple tail');
+    if (prior && running.length) interruptions.add(running[0]);
+    expected.set(tile, !expected.get(tile));
+    check(tile);
+  }
+  function check(tile, settled = false) {
+    samples++;
+    const name = tile.getAttribute('aria-label');
+    const faces = [...tile.querySelectorAll('.dn-face')];
+    const clipped = faces.filter(el => view.getComputedStyle(el).clipPath !== 'none');
+    assert(faces.length <= 2 && clipped.length <= 1, name + ' overlapping rings');
+    assert(tile.getAttribute('aria-pressed') === String(expected.get(tile)), name + ' lost tap');
+    if (settled) {
+      assert(faces.length === 1 && !clipped.length, name + ' stale face');
+      assert(faces[0].classList.contains('on') === expected.get(tile), name + ' stale state');
+    }
+    for (const face of faces) {
+      const css = view.getComputedStyle(face);
+      assert(css.backgroundColor.startsWith('rgb('), name + ' translucent fill');
+      const motion = face.getAnimations()[0];
+      if (!interruptions.has(motion) || motion.effect.getTiming().duration > 160) {
+        assert(css.opacity === '1', name + ' normal click changed opacity');
+      } else {
+        const opacity = Number(css.opacity);
+        const before = previousAlpha.get(motion) ?? opacity;
+        const undo = face.classList.contains('on') !== expected.get(tile);
+        assert(face === clipped[0] && faces.length === 2, name + ' faded base');
+        assert(undo ? opacity <= before : opacity >= before, name + ' opacity bounce');
+        if (undo) assert(motion.effect.getTiming().duration <= 85, name + ' slow cancellation');
+        previousAlpha.set(motion, opacity);
+      }
+      const ring = view.getComputedStyle(face, '::after');
+      assert(ring.boxShadow.includes('inset') && ring.transitionDuration === '0s', name + ' stroke');
+      if (face.classList.contains('on') && page === '015') {
+        const icons = face.querySelectorAll('svg.vehicle-art');
+        assert(icons.length === 2, name + ' missing glyph');
+        for (const icon of icons) {
+          assert(view.getComputedStyle(icon).opacity === '1', name + ' translucent glyph');
+          for (const part of icon.querySelectorAll('circle,path')) {
+            const style = view.getComputedStyle(part);
+            const paint = style.stroke === 'none' ? style.fill : style.stroke;
+            assert(paint === css.color && style.strokeOpacity === '1' && style.fillOpacity === '1',
+              name + ' icon should match the label');
+          }
+        }
+      }
+    }
+    if (!clipped.length) return;
+    const animation = clipped[0].getAnimations()[0];
+    assert(animation, name + ' frozen wave');
+    const radius = parseFloat(view.getComputedStyle(clipped[0]).clipPath.slice(7));
+    assert(radius >= (previousRadii.get(animation) || 0), name + ' shrinking wave');
+    previousRadii.set(animation, radius);
+  }
+  // Repeat at the same point (Range saver repro), then change origin and alternate tiles.
+  for (const [times, alternate] of [
+    [[0],false], [[0,95],false], [[0,185],false], [[0,55,105],false], [[0,30,65,99,123,145,204,310],true], [[0,405,411,424],true]
+  ]) {
+    const start = performance.now();
+    let i = 0;
+    do {
+      const elapsed = performance.now() - start;
+      while (i < times.length && elapsed >= times[i]) {
+        tiles.forEach((tile,j) => {
+          if (alternate && i % 3 === j) return;
+          tap(tile, alternate ? [0.04,0.96,0.35][i%3] : 0.5, alternate ? (i%2 ? 0.1 : 0.92) : 0.5);
+        });
+        i++;
+      }
+      for (const tile of tiles) check(tile);
+      await tick();
+    } while (performance.now() - start < times.at(-1) + 350);
+    for (const tile of tiles) check(tile, true);
+  }
+}
+try {
+  await run('015',4);
+  await run('006',3);
+  log.textContent = 'PASS · ' + samples + ' checks';
+} catch (error) {
+  log.textContent = 'FAIL · ' + error.message;
+  throw error;
+}
+</script>
