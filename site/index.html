@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dashnote</title>
+<link rel="preload" as="image" href="assets/album-home.jpg" fetchpriority="high">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -269,6 +270,7 @@ h1,h2,h3,h4,p{margin:0;font-weight:inherit}
 /* home: Route A — slim specimen sidebar (brand + spring chapter nav + 100-dot matrix) & uniform 16:9 gallery */
 .shell{display:grid;grid-template-columns:208px minmax(0,1fr);min-height:100vh;width:100%}
 .side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:28px 14px 24px 20px}
+.brand h1{font:inherit}
 .brand{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 8px;font-size:15px;line-height:20px;font-weight:500;color:var(--ink);flex:none;align-self:flex-start;transition:opacity .16s var(--ease)}
 .brand:hover{opacity:.72}
 .brand svg{display:block;width:20px;height:19px;flex:none}
@@ -1016,10 +1018,46 @@ body.lock{overflow:hidden}
 .sheet2 .cs.a .pl .ic .bm-reveal-new{-webkit-mask-image:radial-gradient(circle at var(--vx) var(--vy),#000 calc(var(--vr) - var(--vf)),transparent var(--vr));mask-image:radial-gradient(circle at var(--vx) var(--vy),#000 calc(var(--vr) - var(--vf)),transparent var(--vr))}
 .sheet2 .cs.a .pl .ic .bm-reveal-old{-webkit-mask-image:radial-gradient(circle at var(--vx) var(--vy),transparent calc(var(--vr) - var(--vf) - 1.5px),#000 calc(var(--vr) - var(--vf) - .5px));mask-image:radial-gradient(circle at var(--vx) var(--vy),transparent calc(var(--vr) - var(--vf) - 1.5px),#000 calc(var(--vr) - var(--vf) - .5px))}
 .sheet2 .cs.a .pl .ic .bm-reveal-old-soft{-webkit-mask-image:radial-gradient(circle at var(--vx) var(--vy),transparent calc(var(--vr) - var(--vf)),#000 var(--vr));mask-image:radial-gradient(circle at var(--vx) var(--vy),transparent calc(var(--vr) - var(--vf)),#000 var(--vr))}
+/* Enlarge the buttons in the scaled demo without resizing their visible faces. */
+.sheet2 .cs.a{--hit:max(48px, round(up, 24.25px / var(--k), 2px))}
+.sheet2 .cs.a :focus-visible{outline-width:max(2px, 2px / var(--k));outline-offset:2px}
+.sheet2 .cs.a .back{overflow:visible}
+.sheet2 .cs.a :is(.sr-a,.ns-acts,.pl .ic)>button{
+  display:flex;align-items:center;justify-content:center;
+  --icon:48px;--extra:max(0px, var(--hit) - var(--icon));
+  padding-block:calc(var(--extra) / 2);margin-block:calc(var(--extra) / -2)
+}
+.sheet2 .cs.a .pl .ic>button{position:relative;z-index:1;padding-block:0 var(--extra);margin-block:0 calc(-1 * var(--extra))}
+.sheet2 .cs.a .sr-a>button{--icon:68px}
+.sheet2 .cs.a :is(.sr-a,.ns-acts,.pl .ic)>button:first-child{padding-left:var(--extra);margin-left:calc(-1 * var(--extra))}
+.sheet2 .cs.a :is(.sr-a,.ns-acts,.pl .ic)>button:last-child{padding-right:var(--extra);margin-right:calc(-1 * var(--extra))}
+.sheet2 .cs.a .pl .sub button{position:relative;z-index:1;display:flex;flex:1 0 0;min-width:0;--extra:calc(var(--hit) - 44px)}
+.sheet2 .cs.a .pl .sub div:first-child button{padding-top:var(--extra);margin-top:calc(-1 * var(--extra))}
+.sheet2 .cs.a .pl .sub div:last-child button{padding-bottom:var(--extra);margin-bottom:calc(-1 * var(--extra))}
+/* Keep the original 62-unit pitch. Cap the shift so each letter stays in its own hit area. */
+.sheet2 .sc-days .sc-d{
+  --step:clamp(0px, var(--hit) - 62px, 5px);
+  --shift:calc(var(--day) * var(--step));
+  position:relative;left:var(--shift);width:calc(62px + var(--step));height:var(--hit);
+  margin-inline:calc(-5px - var(--step) / 2);background:none;display:grid;place-items:center
+}
+.sheet2 .sc-days .sc-d span{
+  position:relative;left:calc(-1 * var(--shift));pointer-events:none;
+  display:grid;place-items:center;width:52px;height:44px;border-radius:inherit
+}
+.sheet2 .sc-days .sc-d.on span{background:var(--sc-tile)}
+/* The icons start at y=109 on the original canvas. Keep the buttons below the
+   20px stage crop, with a gap before the first route when the preview is small. */
+.sheet2 .mr-card :is(.mr-close,.mr-edit){
+  --extra:calc(var(--hit) - 44px);--down:min(14px, var(--extra) / 2);
+  --up:clamp(0px, 109px - 20px / var(--k), var(--extra) - var(--down));
+  width:var(--hit);height:calc(44px + var(--up) + var(--down));margin-inline:calc(var(--extra) / -2);
+  padding-block:var(--up) var(--down);margin-block:calc(-1 * var(--up)) calc(-1 * var(--down))
+}
 .sheet2 .cs.a .pl .sub i{cursor:pointer;transition:color .3s ease,box-shadow .3s ease,transform .38s var(--sp-rel)}
 .sheet2 .cs.a .pl .sub i:active{transform:scale(.95);transition-duration:.10s;transition-timing-function:var(--ease)}
-.sheet2 .cs.a .pl .sub i.on{background:var(--fg);color:var(--bg,#fff);box-shadow:none}
-[data-theme=dark] .sheet2 .cs.a .pl .sub i.on{background:#fff;color:#141416}
+.sheet2 .cs.a .pl .sub button.on i{background:var(--fg);color:var(--bg,#fff);box-shadow:none}
+[data-theme=dark] .sheet2 .cs.a .pl .sub button.on i{background:#fff;color:#141416}
 /* 006: the same circle reveals the surface, inner stroke and content. */
 .sheet2 .cs.a .st .tb.dn-tile{display:grid;padding:0;gap:0;align-items:stretch;justify-content:stretch;box-shadow:var(--preview-shadow)}
 .tb .dn-face{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;background:var(--card);color:var(--fg)}
@@ -1043,6 +1081,16 @@ body.lock{overflow:hidden}
 .sheet2 .cs.a .st.dial .dp-x{border-radius:14px}
 .sheet2 .cs.a .st.dial .dp-x:active{transform:scale(.9);transition-duration:.09s;transition-timing-function:var(--ease)}
 .sheet2 .cs.a .st.dial .dp-ch{display:inline-block}
+/* Preserve key face spacing, expanding into the gaps and then away from the centre. */
+.sheet2 .kb-r button{
+  --step:clamp(0px, var(--hit) - 103px, 10px);
+  --shift:calc(var(--row) * var(--step));
+  --pad:clamp(0px, (var(--hit) - 104px) / 2, 6px);
+  display:flex;align-items:center;top:var(--shift);
+  height:calc(103px + var(--step));margin-block:calc(-6px - var(--step) / 2);
+  padding-inline:var(--pad);margin-inline:calc(-1 * var(--pad));overflow:visible
+}
+.sheet2 .kb-r button i{position:relative;top:calc(-1 * var(--shift));pointer-events:none}
 .sheet2 .cs.a .st.kb .kb-r i{cursor:pointer;transition:transform .34s var(--sp-rel)}
 .sheet2 .cs.a .st.kb .kb-r i:active{transform:scale(.94);transition-duration:.09s;transition-timing-function:var(--ease)}
 /* 013 itinerary: smooth expand/collapse chevron & blur content exit */
@@ -1138,7 +1186,7 @@ details.it-panel:not([open]) .it-chevron img{transform:rotate(-90deg)}
 <link rel="stylesheet" href="voice/card.css">
 </head>
 <body>
-<main id="app"></main>
+<div id="app"></div>
 <div class="tip" id="tip"></div>
 <div class="toast" id="toast"></div>
 
@@ -1714,7 +1762,7 @@ W:{W:1144,H:642,cv:{W:1072,top:0},name:'Tire pressure',cover:1,ask:'Design a tir
   <div class="p r b"><span class="v">2.6</span><span class="u">bar</span></div>
 </div></div>`},
 D:{W:960,H:538,cv:{W:900,top:0},name:'Confirm dialog',cover:1,ask:'Design a confirmation dialog for a car screen, 672 × 320 px, light theme. Content, exactly: a close button, the title “Dialog title”, the line “One or two lines that explain what happens next.”, and two actions, Confirm and Cancel. Nothing else.',wrong:[['Close in the corner','A left-aligned phone sheet.'],['Body at 24 px','The line under the title reads small.'],['80 px buttons','Taller and rounder than the library.']],notes:[['Close inset 20 px','The 68 px close target aligns with the header.'],['Title at 36/44','The 28/36 body starts 16 px below the header.'],['68 px buttons','The action row starts at y 216; buttons are 16 px apart.']],
-  html:()=>`<div class="st dg"><span class="dg-x">${IC.xClose}</span><p class="dg-t">Dialog title</p><p class="dg-b">One or two lines that explain what happens next.</p><div class="dg-a"><i class="dg-p">Confirm</i><i>Cancel</i></div></div>`,
+  html:()=>`<div class="st dg"><span class="dg-x" aria-label="Close dialog">${IC.xClose}</span><p class="dg-t">Dialog title</p><p class="dg-b">One or two lines that explain what happens next.</p><div class="dg-a"><i class="dg-p">Confirm</i><i>Cancel</i></div></div>`,
   before:()=>`<div class="cd-root" role="dialog" aria-modal="true" aria-labelledby="cd-title" aria-describedby="cd-desc">
   <style>
 
@@ -1829,7 +1877,7 @@ D:{W:960,H:538,cv:{W:900,top:0},name:'Confirm dialog',cover:1,ask:'Design a conf
   </div>
 </div>`},
 K:{W:1600,H:897,cv:{W:1260,top:0},name:'Search keyboard',cover:1,ask:'Design an on-screen keyboard for searching on a car navigation screen, 1180 × 432 px, light theme. Content, exactly: the QWERTY letters in three rows, Shift, Delete, a 123 key, comma, Space, full stop and a Search key. Nothing else.',wrong:[['A tinted panel','The grey leans blue.'],['Keys on fractions','A 20-column grid gives 104.5 px keys.'],['Space in 22 px grey','A third type size.']],notes:[['104 × 91 keys, 12 apart','Every key and gap is a whole pixel.'],['Wide keys line up','Shift, Delete and 123 are 162; the edges align.'],['Accent Search key','Search uses primary accent blue (#007AFF). Labels 28, words 24.']],
-  html:()=>`<div class="st kb"><div class="kb-r"><i>Q</i><i>W</i><i>E</i><i>R</i><i>T</i><i>Y</i><i>U</i><i>I</i><i>O</i><i>P</i></div><div class="kb-r"><i>A</i><i>S</i><i>D</i><i>F</i><i>G</i><i>H</i><i>J</i><i>K</i><i>L</i></div><div class="kb-r"><i class="kb-f kb-w">${IC.shift}</i><i>Z</i><i>X</i><i>C</i><i>V</i><i>B</i><i>N</i><i>M</i><i class="kb-f kb-w">${IC.bksp}</i></div><div class="kb-r"><i class="kb-f kb-n">123</i><i>,</i><i class="kb-sp">Space</i><i>.</i><i class="kb-go">Search</i></div></div>`,
+  html:()=>`<div class="st kb"><div class="kb-r"><i>Q</i><i>W</i><i>E</i><i>R</i><i>T</i><i>Y</i><i>U</i><i>I</i><i>O</i><i>P</i></div><div class="kb-r"><i>A</i><i>S</i><i>D</i><i>F</i><i>G</i><i>H</i><i>J</i><i>K</i><i>L</i></div><div class="kb-r"><i class="kb-f kb-w" aria-label="Shift">${IC.shift}</i><i>Z</i><i>X</i><i>C</i><i>V</i><i>B</i><i>N</i><i>M</i><i class="kb-f kb-w" aria-label="Backspace">${IC.bksp}</i></div><div class="kb-r"><i class="kb-f kb-n">123</i><i>,</i><i class="kb-sp">Space</i><i>.</i><i class="kb-go">Search</i></div></div>`,
   before:()=>`<div class="nav-kb" role="group" aria-label="Search keyboard">
   <style>
 
@@ -2217,6 +2265,8 @@ U:{W:1104,H:619,cv:{W:900,top:0},name:'Update settings',cover:1,ask:'Design an a
     .aus-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
     .aus-title{font-size:26px;line-height:32px;font-weight:500;letter-spacing:-.01em}
     .aus-sub{font-size:19px;line-height:26px;font-weight:400;color:#5F6670}
+    .aus-row[aria-checked=false] .aus-switch{background:#d5d9e0}
+    .aus-row[aria-checked=false] .aus-switch::after{right:auto;left:4px}
     .aus-switch{
       flex:none;width:76px;height:44px;border-radius:22px;
       background:#1A6BFF;position:relative;
@@ -2249,7 +2299,7 @@ U:{W:1104,H:619,cv:{W:900,top:0},name:'Update settings',cover:1,ask:'Design an a
   </button>
 </div>`},
 R:{W:1445,H:810,cv:{W:700,top:1},cw:560,name:'Route selection',cover:1,ask:'Design a route selection panel for a car navigation screen, offering three routes to the destination, 560 × 648 px, light theme.',wrong:[['A map inside the map','A 142 px route preview, while the real map sits right behind the panel.'],['Every route shouts','Coloured tags, traffic bars, radio buttons and arrival times on all three.'],['Time set in 26 px','The one number you compare is barely bigger than the metadata.']],notes:[['Time leads at 32 px','18, 21, 24 min. That is the comparison.'],['One word per difference','“No tolls”, “Fewer turns”. Only the top route carries a coloured tag.'],['Picked for you','The top route is preselected. Start route is one tap.']],
-  html:()=>`<div class="nv rs"><div class="hd"><span class="back">${IC.back}</span><b>Robo Base</b></div>${ROUTE('18 min','',1)}${ROUTE('21 min','No tolls')}${ROUTE('24 min','Fewer turns')}<div class="act"><span class="btn p">Start route</span><span class="btn s">Preferences</span></div></div>`,
+  html:()=>`<div class="nv rs"><div class="hd"><span class="back" aria-label="Back">${IC.back}</span><b>Robo Base</b></div>${ROUTE('18 min','',1)}${ROUTE('21 min','No tolls')}${ROUTE('24 min','Fewer turns')}<div class="act"><span class="btn p">Start route</span><span class="btn s">Preferences</span></div></div>`,
   before:()=>`<div class="rsp">
   <style>
     .rsp{
@@ -2409,7 +2459,7 @@ R:{W:1445,H:810,cv:{W:700,top:1},cw:560,name:'Route selection',cover:1,ask:'Desi
   </div>
 </div>`},
 P:{W:1512,H:848,cv:{W:700,top:1},cw:560,name:'Place details',cover:1,ask:'Design a place details panel for a car navigation screen, for a destination with charging, 560 × 678 px, light theme.',wrong:[['Reviews before the road','Stars, review count and a charger table come before how far it is.'],['Status in four colours','Green, amber and red pills, slot bars and a battery glyph.'],['Three button styles','A blue button with a shadow, plus two outlined squares.']],notes:[['The drive comes first','3.3 km, 12 min and arrival charge, in one box under the name.'],['Facts as quiet chips','Charger power and entrances are neutral chips. Only “Preferred” is blue.'],['One primary action','Directions spans the panel. Call and save sit as icons in the header.']],
-  html:()=>`<div class="nv pl"><div class="hd"><span class="back">${IC.back}</span><span class="ic">${IC.phone}${IC.bookmark}</span></div><div class="inf"><div class="nm"><b>Robo Base</b><span class="m">Yecheng Rd, Jiading</span></div><div class="tags"><i class="in">Preferred</i><i>PPA</i><i>120 kW</i></div></div><div class="rp"><span class="d">${IC.turn}3.3 km, 12 min</span><span class="m">Arrival 46%</span></div><div class="sub"><div><i>Parking</i><i>North gate</i><i>East gate</i></div><div><i>South gate</i><i>Entrance B</i><i>Drop-off</i></div></div><div class="hr">${IC.clock}<div><span>Open, 12:00–24:00</span><span class="m">Mon–Fri 08:00–22:00, Sat 08:00–22:00</span></div></div><div class="act"><span class="btn p">Directions</span></div></div>`,
+  html:()=>`<div class="nv pl"><div class="hd"><span class="back" aria-label="Back">${IC.back}</span><span class="ic">${IC.phone}${IC.bookmark}</span></div><div class="inf"><div class="nm"><b>Robo Base</b><span class="m">Yecheng Rd, Jiading</span></div><div class="tags"><i class="in">Preferred</i><i>PPA</i><i>120 kW</i></div></div><div class="rp"><span class="d">${IC.turn}3.3 km, 12 min</span><span class="m">Arrival 46%</span></div><div class="sub"><div><i>Parking</i><i>North gate</i><i>East gate</i></div><div><i>South gate</i><i>Entrance B</i><i>Drop-off</i></div></div><div class="hr">${IC.clock}<div><span>Open, 12:00–24:00</span><span class="m">Mon–Fri 08:00–22:00, Sat 08:00–22:00</span></div></div><div class="act"><span class="btn p">Directions</span></div></div>`,
   before:()=>`<div class="pd-root" role="dialog" aria-labelledby="pd-title">
 <style>
 .pd-root{--ink:#0F1720;--ink2:#4A5563;--ink3:#7A8594;--line:#E3E7EC;--bg:#FFFFFF;--soft:#F3F5F8;--accent:#0B63E5;--accent-ink:#FFFFFF;--ok:#0E8A4F;--ok-bg:#E3F5EB;--warn:#B25E00;--warn-bg:#FFF1DC;--busy:#B42318;--busy-bg:#FDE8E7;
@@ -2462,6 +2512,7 @@ P:{W:1512,H:848,cv:{W:700,top:1},cw:560,name:'Place details',cover:1,ask:'Design
 .pd-go small{font-size:15px;font-weight:500;opacity:.85}
 .pd-sq{flex:none;width:72px;height:72px;border-radius:20px;border:1px solid var(--line);background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:inherit;font-size:12px;font-weight:600;color:var(--ink2);cursor:pointer}
 .pd-sq svg{color:var(--ink)}
+.pd-sq[aria-pressed=true] svg{fill:currentColor}
 .pd-close:active,.pd-sq:active{background:var(--line)}
 .pd-go:active{background:#0952C0}
 </style>
@@ -2650,12 +2701,12 @@ MP:{W:760,H:426,name:'Mini player',cover:1,
   notes:[['Balanced inset controls','A 52 px Play circle with 30 px muted skip icons sits calmly inset from the corner.'],['Whisper cover light','A faint Gaussian-blurred tint from the active cover softens the matte card surface.'],['Concentric 36 px / 14 px corners','Exact 22 px inset math aligns the cover, 24/32 typography, and steady 6 px track.']],
   html:()=>{const u=++window._mpUid||(window._mpUid=1);return `<div class="nv mp" role="region" aria-label="Mini player">
     <div class="mp-glow" aria-hidden="true">
-      <img class="mp-glow-img is-cur" src="assets/album-home.jpg" alt="">
+      <img class="mp-glow-img is-cur" src="assets/album-home.jpg" fetchpriority="high" alt="">
       <img class="mp-glow-img" src="assets/album-night-drive.jpg" alt="">
       <img class="mp-glow-img" src="assets/album-glass-roads.jpg" alt="">
     </div>
     <div class="mp-art-w">
-      <img class="mp-art is-cur" src="assets/album-home.jpg" width="84" height="84" alt="">
+      <img class="mp-art is-cur" src="assets/album-home.jpg" fetchpriority="high" width="84" height="84" alt="">
       <img class="mp-art" src="assets/album-night-drive.jpg" width="84" height="84" alt="">
       <img class="mp-art" src="assets/album-glass-roads.jpg" width="84" height="84" alt="">
     </div>
@@ -2711,8 +2762,8 @@ CB:{W:980,H:550,name:'Call banner',cover:1,
       <span class="cb-div" aria-hidden="true"></span>
       <span class="cb-st-w" aria-live="polite">
         <span class="cb-st is-cur" data-lbl="incoming">Incoming</span>
-        <span class="cb-st" data-lbl="active">On call</span>
-        <span class="cb-st" data-lbl="ended">Ended</span>
+        <span class="cb-st" aria-hidden="true" data-lbl="active">On call</span>
+        <span class="cb-st" aria-hidden="true" data-lbl="ended">Ended</span>
       </span>
     </div>
   </div>`,
@@ -2779,12 +2830,12 @@ DB:{W:960,H:540,name:'Display brightness',cover:1,
     <div class="db-seg" role="group" aria-label="Display mode"><button class="on" type="button">Auto</button><button type="button">Day</button><button type="button">Night</button></div>
     <div class="db-srow">
       <span class="db-slbl">Brightness</span>
-      <div class="db-sl" role="slider" tabindex="0" aria-label="Brightness" aria-valuemin="0" aria-valuemax="100" aria-valuenow="30">
+      <div class="db-sl" role="slider" tabindex="0" aria-label="Brightness" aria-valuetext="30%" aria-valuemin="0" aria-valuemax="100" aria-valuenow="30">
         <span class="db-sf"></span>
         <span class="db-th"></span>
         <span class="db-sr"></span>
       </div>
-      <span class="db-val" aria-live="polite" aria-label="30"><span class="db-odo" aria-hidden="true"><span class="db-col is-off" data-slot="0"><span class="db-reel" style="--d:0"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="db-col" data-slot="1"><span class="db-reel" style="--d:3"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="db-col" data-slot="2"><span class="db-reel" style="--d:0"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></span></span>
+      <span class="db-val" aria-hidden="true"><span class="db-odo" aria-hidden="true"><span class="db-col is-off" data-slot="0"><span class="db-reel" style="--d:0"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="db-col" data-slot="1"><span class="db-reel" style="--d:3"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="db-col" data-slot="2"><span class="db-reel" style="--d:0"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></span></span>
     </div>
   </div>`,
   before:()=>`<div class="db-b" role="region" aria-label="Display brightness">
@@ -2818,7 +2869,7 @@ FS:{W:960,H:540,name:'Fan speed',cover:1,
     <div class="fs-sl" role="slider" tabindex="0" aria-label="Fan speed" aria-valuemin="0" aria-valuemax="6" aria-valuenow="3" aria-valuetext="Level 3">
       <span class="fs-clip"><span class="fs-fill"></span><span class="fs-dots" aria-hidden="true">${dots}</span><span class="fs-th"></span></span>
     </div>
-    <span class="fs-val" aria-live="polite" aria-label="3"><span class="fs-vp"><span class="fs-reel" style="--lvl:3" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></span></span></span>
+    <span class="fs-val" aria-hidden="true"><span class="fs-vp"><span class="fs-reel" style="--lvl:3" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></span></span></span>
   </div>`},
   before:()=>`<div class="fs-b" role="region" aria-label="Fan speed">
   <style>
@@ -2854,7 +2905,7 @@ AS:{W:960,H:540,name:'Airflow scale',cover:1,
       <span class="as-tks" aria-hidden="true">${tks}</span>
       <span class="as-nd"></span>
     </div>
-    <span class="as-val" aria-live="polite" aria-label="3"><span class="as-vp"><span class="as-reel" style="--lvl:3" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></span></span></span>
+    <span class="as-val" aria-hidden="true"><span class="as-vp"><span class="as-reel" style="--lvl:3" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></span></span></span>
   </div>`},
   before:()=>`<div class="as-b" role="region" aria-label="Airflow scale">
   <style>
@@ -3204,16 +3255,16 @@ function viewHome(){
   const count=c=>c==='All'?PUBLISHED:PUBLISHED_ENTRIES.filter(e=>e.cat===c).length;
   return `
   <div class="shell">
-    <aside class="side">
-      <a class="brand" href="./">Dashnote</a>
+    <header class="side">
+      <a class="brand" href="./"><h1>Dashnote</h1></a>
       <nav class="nav" id="nav" aria-label="Chapters"><span class="navind" id="navind"></span>${['All',...CHAPTERS].map((c,k)=>`<button class="${k?'':'on'}" data-c="${c}" type="button"><span>${c==='All'?'Index':c}</span><small class="${count(c)?'':'z'}">${count(c)}</small></button>`).join('')}${SOON.map(c=>`<button class="soon" type="button" disabled><span>${c}</span><small>Soon</small></button>`).join('')}</nav>
       <div class="side-void" id="side-void" aria-hidden="true"><canvas id="side-ascii"></canvas></div>
       <div class="foot">
-        <div class="mx" id="mx" aria-label="${PUBLISHED} of ${TOTAL} components published">${Array.from({length:TOTAL},(_,i)=>{const pe=PUBLISHED_ENTRIES[i];if(pe){const nm=(CMP[pe.s]&&CMP[pe.s].name)||pe.title;return `<a href="?${pad(pe.n)}" data-n="${pe.n}" data-nm="${nm}" aria-label="${pad(pe.n)} ${nm}"></a>`}return `<i${i===PUBLISHED?' class="next"':''}></i>`}).join('')}</div>
+        <nav class="mx" id="mx" aria-label="${PUBLISHED} of ${TOTAL} components published">${Array.from({length:TOTAL},(_,i)=>{const pe=PUBLISHED_ENTRIES[i];if(pe){const nm=(CMP[pe.s]&&CMP[pe.s].name)||pe.title;return `<a href="?${pad(pe.n)}" data-n="${pe.n}" data-nm="${nm}" aria-label="${pad(pe.n)} ${nm}"></a>`}return `<i${i===PUBLISHED?' class="next"':''}></i>`}).join('')}</nav>
         <div class="by"><span class="mxlbl" id="mxlbl"><strong>${PUBLISHED}</strong> / ${TOTAL}</span><a href="https://github.com/Paxton0209/dashnote" target="_blank" rel="noopener">GitHub</a></div>
       </div>
-    </aside>
-    <main class="mainc"><button class="ib press tgl" id="theme" type="button" aria-label="Day / Night"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13Z" fill="currentColor"/></svg></button><div class="grid" id="grid">${gridFor('All')}</div></main>
+    </header>
+    <main class="mainc"><button class="ib press tgl" id="theme" type="button" aria-label="Night mode" aria-pressed="${document.documentElement.dataset.theme==='dark'}"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13Z" fill="currentColor"/></svg></button><div class="grid" id="grid">${gridFor('All')}</div></main>
   </div>`}
 function gridFor(c){
   /* Index order is curated for visual balance across rows: diverse domains, 028/029 diagonally separated, 030 near the end. */
@@ -3325,18 +3376,37 @@ function dnPointerLocal(el,e){
   if(!r.width||!r.height)return {x:el.offsetWidth/2,y:el.offsetHeight/2};
   return {x:(e.clientX-r.left)*(el.offsetWidth/r.width),y:(e.clientY-r.top)*(el.offsetHeight/r.height)};
 }
+// Keep the mockup geometry, and give custom controls the same activation as buttons.
+function demoButton(el,name,role='button'){
+  if(name)el.setAttribute('aria-label',name);
+  if(el.matches('button,summary'))return;
+  el.setAttribute('role',role);
+  el.tabIndex=0;
+  el.addEventListener('keydown',e=>{
+    if(e.key!==' '&&e.key!=='Enter')return;
+    e.preventDefault();
+    if(!e.repeat)el.click();
+  });
+}
+function wrapButton(face,name){
+  const button=document.createElement('button');
+  button.type='button';
+  if(name)button.setAttribute('aria-label',name);
+  face.replaceWith(button);
+  button.append(face);
+  return button;
+}
 function dnAttachTouchBloom(el,lightSurface=false){
   if(!el||el.dataset.dnBloom)return;
+  demoButton(el);
   el.dataset.dnBloom='1';
   el.classList.add('dn-bloom-host');
   const ink=document.createElement('span');
   ink.className='dn-bloom'+(lightSurface?' is-light':'');
   ink.setAttribute('aria-hidden','true');
   let grow,release,pointer,start;
-  function press(e){
-    if(el.disabled||e.target.closest('.dn-bloom-host')!==el||e.button!==0||!e.isPrimary)return;
+  function bloom(point){
     clearTimeout(release);
-    pointer=e.pointerId;
     start=performance.now();
     grow?.cancel();
     if(!ink.isConnected){
@@ -3344,8 +3414,18 @@ function dnAttachTouchBloom(el,lightSurface=false){
       ink.getBoundingClientRect();
     }
     ink.classList.add('pressed');
-    if(!RM.matches)grow=dnExpand(ink,el,dnPointerLocal(el,e),450);
+    if(!RM.matches)grow=dnExpand(ink,el,point,450);
   }
+  function press(e){
+    if(el.disabled||e.target.closest('.dn-bloom-host')!==el||e.button!==0||!e.isPrimary)return;
+    pointer=e.pointerId;
+    bloom(dnPointerLocal(el,e));
+  }
+  el.addEventListener('click',e=>{
+    if(e.detail!==0)return;
+    bloom({x:el.offsetWidth/2,y:el.offsetHeight/2});
+    release=setTimeout(()=>ink.classList.remove('pressed'),180);
+  });
   function end(e){
     if(pointer!==e.pointerId)return;
     pointer=null;
@@ -3383,7 +3463,11 @@ function dnWireTile(el){
   const selected=base.cloneNode(true);
   selected.classList.add('on');
   const status=selected.querySelector('.vehicle-mode-state');
-  if(status)status.textContent='ON';
+  const label=el.getAttribute('aria-label');
+  if(status){
+    status.textContent='ON';
+    el.setAttribute('aria-label','OFF '+label);
+  }
 
   const overscan=1.12;
   let wave=null,point=null,target=base,fullClip;
@@ -3439,6 +3523,7 @@ function dnWireTile(el){
     const on=target===base;
     target=on?selected:base;
     el.setAttribute('aria-pressed',String(on));
+    if(status)el.setAttribute('aria-label',(on?'ON ':'OFF ')+label);
     const origin=e.detail&&point?point:{x:el.offsetWidth/2,y:el.offsetHeight/2};
     point=null;
     reveal(origin);
@@ -3448,10 +3533,23 @@ function dnWireTile(el){
 window.dnAttachTouchBloom=dnAttachTouchBloom;
 window.dnWireTile=dnWireTile;
 
+function selectButton(items,active,cls='on'){
+  items.forEach(item=>{
+    item.classList.toggle(cls,item===active);
+    item.setAttribute('aria-pressed',String(item===active));
+  });
+}
 function seg(el,onChange){
   const place=(b,anim)=>b&&dnMorphSegment(el,b,'ind',!anim);
   requestAnimationFrame(()=>place($('button.on',el),false));
-  $$('button',el).forEach(b=>b.onclick=()=>{if(b.classList.contains('on'))return;$$('button',el).forEach(o=>o.classList.toggle('on',o===b));place(b,true);onChange&&onChange(b)});
+  const buttons=$$('button',el);
+  selectButton(buttons,$('button.on',el));
+  buttons.forEach(b=>b.onclick=()=>{
+    if(b.classList.contains('on'))return;
+    selectButton(buttons,b);
+    place(b,true);
+    onChange?.(b);
+  });
   el._place=a=>place($('button.on',el),!!a);
 }
 addEventListener('resize',()=>$$('.chips').forEach(c=>c._place&&c._place()));
@@ -3559,9 +3657,11 @@ function setupHome(){
     mx.addEventListener('pointerleave',()=>{mxlbl.innerHTML=defLbl});
   }
   setupSideAscii();
-  $$('#nav button:not(.soon)').forEach(b=>b.onclick=()=>{
+  const chapters=$$('#nav button:not(.soon)');
+  chapters.forEach(b=>b.setAttribute('aria-pressed',String(b.classList.contains('on'))));
+  chapters.forEach(b=>b.onclick=()=>{
     if(b.classList.contains('on'))return;
-    $$('#nav button').forEach(x=>x.classList.toggle('on',x===b));
+    selectButton(chapters,b);
     moveNav();
     const c=b.dataset.c,g=$('#grid');
     g.innerHTML=gridFor(c);fit(g);
@@ -3724,7 +3824,7 @@ function sheetHTML(n){
   const stageCrop=fullStage?0:40*stageWidth/640;
   const lead=t=>{const m=t.match(/^(.+?[.:])\s(.*)$/);return m?`<b>${m[1]}</b> ${m[2]}`:t};
   return `<div class="sci">
-    <div class="dtop"><span class="dname" id="entry-title"><span class="dname-text">${CMP[e.s].name||e.title}</span> <i class="mono">${pad(e.n)}</i></span><span class="act">${afterOnly?'':`<div class="seg4" id="seg4"><span class="ind"></span><button data-v="b">Before</button><button class="on" data-v="a">After</button></div>`}
+    <div class="dtop"><span class="dname" id="entry-title"><span class="dname-text">${CMP[e.s].name||e.title}</span> <i class="mono">${pad(e.n)}</i></span><span class="act">${afterOnly?'':`<div class="seg4" id="seg4" role="group" aria-label="Comparison"><span class="ind"></span><button data-v="b">Before</button><button class="on" data-v="a">After</button></div>`}
       <button type="button" id="sheet-close" aria-label="Close details"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M4.5 4.5l11 11m0-11-11 11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
     </span></div>
     <div class="ecard"><div class="hero3${C.cover?" cov":""}${fullStage?" full-stage":""}${C.vehicle&&!C.before?" vehicle-stage":""}" data-ctx="${ctxOf(e.n)}">
@@ -4004,7 +4104,15 @@ function attachSlidingSeg(wrap,itemSel,activeCls='on',onPick){
   const items=$$(itemSel,wrap);if(!items.length)return;
   const init=items.find(x=>x.classList.contains(activeCls))||items[0];
   requestAnimationFrame(()=>dnMorphSegment(wrap,init,'seg-ind',true));
-  items.forEach((it,idx)=>it.onclick=()=>{if(it.classList.contains(activeCls))return;SFX.detent(.96+idx*.05);items.forEach(x=>x.classList.toggle(activeCls,x===it));dnMorphSegment(wrap,it,'seg-ind',false);onPick&&onPick(it,idx)});
+  items.forEach(it=>demoButton(it));
+  selectButton(items,init,activeCls);
+  items.forEach((it,idx)=>it.onclick=()=>{
+    if(it.classList.contains(activeCls))return;
+    SFX.detent(.96+idx*.05);
+    selectButton(items,it,activeCls);
+    dnMorphSegment(wrap,it,'seg-ind',false);
+    onPick?.(it,idx);
+  });
 }
 /* Dashline area-paced radial center expand/shrink solid <-> outline morph */
 const BM_REVEAL_EASE='linear(0, 0.106 6.25%, 0.207 12.5%, 0.304 18.75%, 0.395 25%, 0.482 31.25%, 0.562 37.5%, 0.638 43.75%, 0.707 50%, 0.77 56.25%, 0.827 62.5%, 0.876 68.75%, 0.919 75%, 0.953 81.25%, 0.978 87.5%, 0.994 93.75%, 1)';
@@ -4027,12 +4135,81 @@ function triggerHeartBurst(burst){
   }
 }
 
+// The original mockups include their own controls, separate from the redesigned panel.
+function wireOriginal(panel){
+  if(!panel)return;
+  const offsets=$$('input[type=radio]',panel);
+  const syncOffset=()=>offsets.forEach(input=>input.tabIndex=input.checked?0:-1);
+  offsets.forEach(input=>input.addEventListener('change',syncOffset));
+  syncOffset();
+  $$('[role="radiogroup"]',panel).forEach(group=>{
+    const radios=$$('[role="radio"]',group);
+    radios.forEach((radio,i)=>{
+      demoButton(radio,null,'radio');
+      radio.tabIndex=radio.getAttribute('aria-checked')==='true'?0:-1;
+      radio.onclick=()=>{
+        radios.forEach(r=>{
+          r.tabIndex=r===radio?0:-1;
+          r.classList.toggle('on',r===radio);
+          r.setAttribute('aria-checked',String(r===radio));
+        });
+        const tick=$('.rsp-radio svg',group);
+        if(tick) $('.rsp-radio',radio).append(tick);
+      };
+      radio.addEventListener('keydown',e=>{
+        const step={ArrowLeft:-1,ArrowUp:-1,ArrowRight:1,ArrowDown:1}[e.key];
+        if(!step)return;
+        e.preventDefault();
+        const next=radios[(i+step+radios.length)%radios.length];
+        next.click();
+        next.focus();
+      });
+    });
+  });
+  $$('[role="switch"]',panel).forEach(sw=>{
+    demoButton(sw,null,'switch');
+    const state=$('.dmb-state',sw);
+    if(state)sw.removeAttribute('aria-label');
+    sw.onclick=()=>{
+      const on=sw.getAttribute('aria-checked')!=='true';
+      sw.setAttribute('aria-checked',String(on));
+      sw.classList.toggle('on',on);
+      if(state)state.textContent=on?'ON':'OFF';
+    };
+  });
+  const num=$('.dp-number',panel);
+  if(num){
+    $$('.dp-key',panel).forEach(key=>key.onclick=()=>{
+      if(num.textContent.length<11)num.textContent+=key.textContent;
+    });
+    $('.dp-del',panel).onclick=()=>num.textContent=num.textContent.slice(0,-1);
+  }
+  const save=$('.pd-sq[aria-label="Save place"]',panel);
+  if(save){
+    save.setAttribute('aria-pressed','false');
+    save.onclick=()=>save.setAttribute('aria-pressed',String(save.getAttribute('aria-pressed')!=='true'));
+  }
+  const ranges=$$('.eub-seg button',panel);
+  ranges.forEach((button,i)=>button.onclick=()=>{
+    selectButton(ranges,button);
+    const axis=$$('.eub-axis span',panel);
+    axis[0].textContent=i?'100 km ago':'10 km ago';
+    axis[1].textContent=i?'50 km':'5 km';
+    const plot=$('.eub-chart svg',panel);
+    plot.setAttribute('aria-label',plot.getAttribute('aria-label').replace(/last [0-9]+ km/,i?'last 100 km':'last 10 km'));
+  });
+  // One-shot examples have no external action. Show the same brief feedback on activation.
+  $$('button',panel).filter(b=>!b.onclick).forEach(b=>b.onclick=()=>{
+    b.animate([{opacity:.55},{opacity:1}],{duration:180});
+  });
+}
+
 function wireSheet(){
   $('#sheet-close').onclick=dismissEntry;
   const st=$('#cstage'),sg=$('#seg4');
   if(sg)seg(sg,b=>morph(st,b.dataset.v));
   wireVehiclePreview(st);
-  $$('.cs.a button:not([role="slider"])',st).forEach(b=>b.addEventListener('mousedown',e=>e.preventDefault()));
+  wireOriginal($('.cs.b',st));
   // 001 turn-by-turn: pure info display — completely static, zero click or reveal motion
   // 002 route selection: vertical DriveScene spring gliding highlight across 3 routes + neutral bloom on bottom buttons
   const rs=$('.cs.a .nv.rs',st);
@@ -4040,7 +4217,16 @@ function wireSheet(){
     const opts=$$('.opt',rs);
     const initOpt=opts.find(x=>x.classList.contains('on'))||opts[0];
     requestAnimationFrame(()=>dnMorphSegment(rs,initOpt,'rs-ind',true,'y'));
-    opts.forEach(o=>{o.onclick=()=>{if(o.classList.contains('on'))return;SFX.touch(1);opts.forEach(x=>x.classList.toggle('on',x===o));dnMorphSegment(rs,o,'rs-ind',false,'y')}});
+    selectButton(opts,initOpt);
+    opts.forEach(o=>{
+      demoButton(o);
+      o.onclick=()=>{
+        if(o.classList.contains('on'))return;
+        SFX.touch(1);
+        selectButton(opts,o);
+        dnMorphSegment(rs,o,'rs-ind',false,'y');
+      };
+    });
     $$('.act .btn',rs).forEach(b=>dnAttachTouchBloom(b,!b.classList.contains('p')));
   }
   // 003 place details: Dashline radial center expand/shrink solid <-> outline bookmark morph + stateful color-wash chips
@@ -4049,15 +4235,18 @@ function wireSheet(){
     const bmOrig=$$('.ic svg',plCard)[1];
     if(bmOrig){
       const wrap=document.createElement('span');
-      wrap.className='bm-wrap';wrap.setAttribute('role','button');wrap.setAttribute('aria-label','Save place');
+      wrap.className='bm-wrap';
       const dPath=$('path',bmOrig)?.getAttribute('d')||'';
       const mkSvg=solid=>`<svg class="bm-layer" width="48" height="48" viewBox="0 0 48 48" fill="none"><path d="${dPath}" fill="${solid?'currentColor':'none'}" stroke="currentColor" stroke-width="${solid?2.4:2.8}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
       wrap.innerHTML=mkSvg(true);
       bmOrig.replaceWith(wrap);
       let isSolid=true,bmAnims=[];
-      wrap.onclick=()=>{
+      const save=wrapButton(wrap,'Save place');
+      save.setAttribute('aria-pressed','true');
+      save.onclick=()=>{
         bmAnims.forEach(a=>a.cancel());bmAnims=[];
         const toSolid=!isSolid;isSolid=toSolid;
+        save.setAttribute('aria-pressed',String(isSolid));
         if(RM.matches){wrap.innerHTML=mkSvg(toSolid);return}
         wrap.innerHTML=mkSvg(!toSolid)+mkSvg(toSolid);
         const [fromEl,toEl]=$$('.bm-layer',wrap);
@@ -4072,14 +4261,10 @@ function wireSheet(){
         a1.onfinish=()=>{if(!wrap.isConnected)return;wrap.innerHTML=mkSvg(isSolid);bmAnims=[]};
       };
     }
-    const chips=$$('.sub i',plCard);
+    const chips=$$('.sub i',plCard).map(face=>wrapButton(face));
     chips.forEach(c=>{
-      c.setAttribute('role','button');
-      c.setAttribute('aria-pressed',String(c.classList.contains('on')));
-      c.onclick=()=>{
-        const on=!c.classList.contains('on');
-        chips.forEach(x=>x.setAttribute('aria-pressed',String(x.classList.toggle('on',x===c&&on))));
-      };
+      c.setAttribute('aria-pressed','false');
+      c.onclick=()=>selectButton(chips,c.classList.contains('on')?null:c);
     });
     $$('.btn',plCard).forEach(b=>dnAttachTouchBloom(b,!b.classList.contains('p')));
   }
@@ -4093,7 +4278,8 @@ function wireSheet(){
     const onInit=!sw.classList.contains('off');
     knob.style.transform=`translateX(${onInit?travel:0}px)`;
     const state={anim:null,seq:null,shapePhase:0};
-    rw.setAttribute('role','switch');rw.setAttribute('aria-checked',String(onInit));
+    demoButton(rw,null,'switch');
+    rw.setAttribute('aria-checked',String(onInit));
     rw.onclick=()=>{
       const off=sw.classList.toggle('off');
       rw.setAttribute('aria-checked',String(!off));
@@ -4102,29 +4288,44 @@ function wireSheet(){
     };
   });
   const lkSeg=$('.cs.a .st .locks-card .seg',st);
-  if(lkSeg)attachSlidingSeg(lkSeg,'i','on');
+  if(lkSeg){
+    lkSeg.setAttribute('role','group');
+    lkSeg.setAttribute('aria-label','Child lock');
+    attachSlidingSeg(lkSeg,'i');
+  }
   // 006 and 015 share the same stateful reveal.
   $$('.cs.a .st .tb',st).forEach(tb=>{
-    tb.setAttribute('role','button');
-    tb.tabIndex=0;
-    tb.onkeydown=e=>{
-      if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)tb.click()}
-    };
+    demoButton(tb);
     dnWireTile(tb);
   });
-  $$('.cs.a :is(.dg-x,.rw:has(.cv),.rw:has(.ib),.rw .ib,.ns-in,.ns-it,.it-header)',st)
-    .forEach(el=>dnAttachTouchBloom(el,true));
-  $$('.cs.a :is(.pl .sub i,.rw[role=switch])',st).forEach(el=>{
-    el.tabIndex=0;
-    el.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)el.click()}};
+  // These preview actions demonstrate press feedback only, including on a keyboard.
+  $$('.cs.a .back',st).forEach(el=>dnAttachTouchBloom(el,true));
+  const icons=[
+    ['.pl .ic>svg',['Call Robo Base']],
+    ['.sr-a svg',['Add Robo Base as a stop','Go to Robo Base']],
+    ['.ns-acts svg',['Home','Work']]
+  ];
+  icons.forEach(([selector,names])=>{
+    $$('.cs.a '+selector,st).forEach((svg,i)=>dnAttachTouchBloom(wrapButton(svg,names[i]),true));
   });
+  $$('.cs.a :is(.dg-x,.rw:has(.cv),.ns-in,.ns-it,.it-header,.vehicle-mode-info button)',st)
+    .forEach(el=>dnAttachTouchBloom(el,true));
   // 008 dialog & 009 keyboard touch bloom
   $$('.cs.a .st.dg .dg-a i',st).forEach(b=>dnAttachTouchBloom(b,!b.classList.contains('dg-p')));
-  $$('.cs.a .st.kb .kb-r i',st).forEach(k=>dnAttachTouchBloom(k,!k.classList.contains('kb-go')));
+  $$('.cs.a .kb-r',st).forEach((row,i)=>{
+    row.style.setProperty('--row',i-1.5);
+    $$('i',row).forEach(key=>{
+      const button=wrapButton(key,key.getAttribute('aria-label'));
+      key.removeAttribute('aria-label');
+      dnAttachTouchBloom(button,!key.classList.contains('kb-go'));
+    });
+  });
   // 012 dial pad: pointer-origin luminance bloom on all buttons + calm single-char append/delete
   const dial=$('.cs.a .st.dial',st);
   if(dial){
     const val=$('.dp-value',dial),del=$('.dp-x',dial),call=$('.dp-c',dial);
+    val.setAttribute('role','status');
+    val.setAttribute('aria-atomic','true');
     const initStr=val.textContent.trim();
     val.innerHTML=[...initStr].map(ch=>`<span class="dp-ch">${ch}</span>`).join('');
     $$('.dp-k i',dial).forEach((k,ki)=>{
@@ -4141,6 +4342,7 @@ function wireSheet(){
       };
     });
     if(del){
+      del.setAttribute('aria-label','Delete last digit');
       dnAttachTouchBloom(del,true);
       del.onclick=()=>{
         const cur=$$('.dp-ch:not(.dp-out)',val);
@@ -4153,6 +4355,7 @@ function wireSheet(){
       };
     }
     if(call){
+      call.setAttribute('aria-label','Call');
       dnAttachTouchBloom(call,false);
       call.onclick=()=>{
         SFX.detent(1.06);
@@ -4323,8 +4526,10 @@ function wireSheet(){
       barHit.addEventListener('pointerup',endScrub);
       barHit.addEventListener('pointercancel',endScrub);
       barHit.addEventListener('keydown',ev=>{
-        if(ev.key==='ArrowRight'){ev.preventDefault();setProg(prog+5)}
-        if(ev.key==='ArrowLeft'){ev.preventDefault();setProg(prog-5)}
+        const levels={ArrowRight:prog+5,ArrowUp:prog+5,ArrowLeft:prog-5,ArrowDown:prog-5,Home:0,End:100};
+        if(!Object.hasOwn(levels,ev.key))return;
+        ev.preventDefault();
+        setProg(levels[ev.key]);
       });
     }
     const piv=setInterval(()=>{
@@ -4339,15 +4544,18 @@ function wireSheet(){
     const bAns=$('[data-act=ans]',cb),bEnd=$('[data-act=end]',cb),bMute=$('[data-act=mute]',cb),bDev=$('[data-act=dev]',cb);
     const tm=$('.cb-tm',cb),lbls=$$('.cb-st',cb);
     let sec=0,pausedUntil=0,step=0,curSt='incoming';
-    const fmt=s=>`00:${String(s).padStart(2,'0')}`;
     // Pre-built GPU-composited 0-9-0 digit reels (zero DOM writes, zero blur re-raster, silky 60fps continuous roll)
     const reelHtml=`<span class="tm-col"><span class="tm-reel">${'01234567890'.split('').map(d=>`<span>${d}</span>`).join('')}</span></span>`;
+    tm.setAttribute('aria-hidden','true');
+    tm.setAttribute('role','timer');
     tm.innerHTML=`${reelHtml}${reelHtml}<span class="tm-sep">:</span>${reelHtml}${reelHtml}`;
     const reels=$$('.tm-reel',tm);
+    [...tm.children].forEach(el=>el.setAttribute('aria-hidden','true'));
     const prevDig=[0,0,0,0];
     const setTimer=(s,anim=true)=>{
       const mins=Math.floor(s/60),secs=s%60;
       const digs=[Math.floor(mins/10)%10,mins%10,Math.floor(secs/10)%10,secs%10];
+      tm.setAttribute('aria-label',mins+' min '+secs+' s');
       for(let i=0;i<4;i++){
         const reel=reels[i],d=digs[i],p=prevDig[i];
         if(anim&&d===p)continue;
@@ -4378,6 +4586,7 @@ function wireSheet(){
     const setSt=(s,via)=>{
       if(via)pulseTap(via);
       const prev=curSt;
+      const hadFocus=cb.contains(document.activeElement);
       curSt=s;
       cb.dataset.st=s;
       sAns.classList.toggle('hide',s!=='incoming');
@@ -4389,9 +4598,14 @@ function wireSheet(){
       if(s!=='active'){bMute.classList.remove('on');bDev.classList.remove('on')}
       lbls.forEach(el=>{
         const k=el.dataset.lbl;
+        el.setAttribute('aria-hidden',String(k!==s));
         el.classList.toggle('is-cur',k===s);
         el.classList.toggle('is-prev',k===prev&&k!==s);
       });
+      tm.setAttribute('aria-hidden',String(s!=='active'));
+      if(hadFocus&&(!cb.contains(document.activeElement)||document.activeElement.disabled)){
+        (s==='active'?bEnd:$('#sheet-close')).focus({preventScroll:true});
+      }
       if(s==='active'){sec=0;setTimer(0,false)}else{
         bMute.setAttribute('aria-pressed','false');
         bDev.setAttribute('aria-pressed','false');
@@ -4432,7 +4646,11 @@ function wireSheet(){
       SFX.toggle(!off);
       dnAnimateToggleKnob(knob,off?0:32,scSwState);
     };
-    $$('.sc-d',sc).forEach(d=>{
+    $$('.sc-d',sc).forEach((d,i)=>{
+      const face=document.createElement('span');
+      face.append(...d.childNodes);
+      d.append(face);
+      d.style.setProperty('--day',i-3);
       d.setAttribute('aria-pressed',String(d.classList.contains('on')));
       d.onclick=()=>{
         const on=d.classList.toggle('on');
@@ -4452,7 +4670,6 @@ function wireSheet(){
     const setOdo=p=>{
       if(!vl)return;
       vl.dataset.dnVal=String(p);
-      vl.setAttribute('aria-label',String(p));
       if(cols.length===3){
         const h=Math.floor(p/100),t=Math.floor((p%100)/10),o=p%10;
         cols[0].classList.toggle('is-off',p<100);
@@ -4466,6 +4683,7 @@ function wireSheet(){
       sl.classList.remove('is-jump');
       sl.style.setProperty('--p',p+'%');
       sl.setAttribute('aria-valuenow',p);
+      sl.setAttribute('aria-valuetext',p+'%');
       if(p!==curP){
         curP=p;
         setOdo(p);
@@ -4515,7 +4733,6 @@ function wireSheet(){
       fs.dataset.lvl=String(n);
       fs.classList.toggle('is-zero',n===0);
       if(vl){
-        vl.setAttribute('aria-label',String(n));
         const reel=$('.fs-reel',vl);
         if(reel)reel.style.setProperty('--lvl',String(n));
         else vl.textContent=String(n);
@@ -4606,7 +4823,6 @@ function wireSheet(){
         as.dataset.lvl=String(lvl);
         as.classList.toggle('is-zero',lvl===0);
         if(vl){
-          vl.setAttribute('aria-label',String(lvl));
           const reel=$('.as-reel',vl);
           if(reel)reel.style.setProperty('--lvl',String(lvl));
         }
@@ -4709,7 +4925,15 @@ function wireSheet(){
     const list=$('.mr-list',mr),rows=$$('.mr-row',mr);
     const initRow=rows.find(r=>r.classList.contains('on'))||rows[0];
     if(list&&initRow)requestAnimationFrame(()=>dnMorphSegment(list,initRow,'mr-ind',true,'y'));
-    rows.forEach(r=>{
+    rows.forEach((r,i)=>{
+      r.onkeydown=e=>{
+        const at={ArrowUp:i-1,ArrowDown:i+1,Home:0,End:rows.length-1};
+        if(!Object.hasOwn(at,e.key))return;
+        e.preventDefault();
+        const next=rows[Math.max(0,Math.min(rows.length-1,at[e.key]))];
+        next.focus();
+        next.click();
+      };
       r.onclick=()=>{
         if(r.classList.contains('on'))return;
         SFX.touch(1);
@@ -4721,6 +4945,9 @@ function wireSheet(){
     const mrNew=$('.mr-new',mr);
     if(mrNew)dnAttachTouchBloom(mrNew,false);
   }
+  // Explicit tab stops also include native buttons with macOS WebKit's default keyboard settings.
+  $$('#sheet2 button:not([tabindex]),#sheet2 summary').forEach(el=>el.tabIndex=0);
+  $$('.cs.a button',st).forEach(b=>b.addEventListener('mousedown',e=>e.preventDefault()));
   $$('[data-copy]').forEach(b=>b.onclick=ev=>{ev.preventDefault();ev.stopPropagation();copyPrompt(b,b.dataset.copy==='svg'?CMP[ENTRIES[curN-1].s].svg:$('.ptxt').textContent)});
   $$('.pclamp').forEach(c=>{const f=()=>c.classList.toggle('end',c.scrollTop+c.clientHeight>=c.scrollHeight-2);c.addEventListener('scroll',f,{passive:true});new ResizeObserver(f).observe(c)});
   $$('details.row').forEach(d=>{const sm=$('summary',d),rb=$('.rbx',d);sm.onclick=ev=>{if(ev.target.closest('button'))return;ev.preventDefault();if(RM.matches){d.open=!d.open;return}
@@ -4839,6 +5066,7 @@ addEventListener('keydown',e=>{
   if(lensState!=='open')return;
   if(e.key==='Escape'){dismissEntry();return}
   if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+  if(e.target.matches?.('input[type=radio]'))return;
   const index=PUBLISHED_ENTRIES.findIndex(entry=>entry.n===curN);
   const next=PUBLISHED_ENTRIES[index+(e.key==='ArrowLeft'?-1:1)];
   if(next)go(next.n);
@@ -4872,7 +5100,7 @@ addEventListener('popstate',route);
 (()=>{const root=document.documentElement,q=new URLSearchParams(location.search).get('theme');
   root.dataset.theme=q==='dark'||q==='light'?q:(mem.get('theme')==='dark'?'dark':'light');
   let want=root.dataset.theme,busy=false;
-  const set=t=>{root.dataset.theme=t;mem.set('theme',t)};
+  const set=t=>{root.dataset.theme=t;$('#theme').setAttribute('aria-pressed',String(t==='dark'));mem.set('theme',t)};
   document.addEventListener('click',async ev=>{const sw=ev.target.closest('#theme');if(!sw)return;want=want==='dark'?'light':'dark';if(busy)return;
     if(!document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches){set(want);return}
     busy=true;try{while(root.dataset.theme!==want){const t=want,b=sw.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2,rad=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+180;

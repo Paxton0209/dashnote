@@ -180,7 +180,10 @@
 .vehicle-mode-wrap { position: relative; display: grid; }
 .vehicle-mode-info { position: absolute; bottom: 16px; left: 24px; display: flex; align-items: center; pointer-events: none; }
 .vehicle-mode-info > span { visibility: hidden; }
-.vehicle-mode-info > button { pointer-events: auto; width: 48px; height: 48px; border-radius: 50%; background: transparent; }
+.vehicle-mode-info > button {
+  pointer-events: auto; width: var(--hit); height: var(--hit);
+  margin: calc((48px - var(--hit)) / 2); border-radius: 50%; background: transparent;
+}
 .vehicle-mode-info > button:active { background: var(--vehicle-track); }
 button.vehicle-mode.dn-tile { padding: 0; gap: 0; background: transparent; transition: none; }
 .vehicle-mode.dn-tile::after { content: none; }

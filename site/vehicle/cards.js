@@ -479,6 +479,8 @@ function wireVehiclePreview(stage) {
         tab.classList.toggle('is-selected', active);
       }
       button.closest('.vehicle-segment')?._place?.(button);
+      const chart = preview.querySelector('.eu-chart');
+      chart.setAttribute('aria-label', `Energy use over the last ${is100 ? 100 : 10} km. Average 23.4, now ${is100 ? '18.6' : '20.0'} kilowatt-hours per 100 kilometres.`);
       const val = preview.querySelector('.eu-value');
       const dlt = preview.querySelector('.eu-delta-t');
       const xs = preview.querySelector('.eu-x-start');
