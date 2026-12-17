@@ -125,10 +125,53 @@ async function check(browser, width) {
     await close(card);
   }
   const player = page.locator('#grid .card[data-n="24"]');
-  await player.click();
-  await dialog.getByRole('button', {name:'Close details'}).click();
-  await dialog.waitFor({state:'hidden'});
-  assert(await player.evaluate(el => el === document.activeElement));
+  const closeButton = dialog.getByRole('button', {name:'Close details', exact:true});
+  const closeState = () => closeButton.evaluate(el => {
+    const rect = el.getBoundingClientRect();
+    return {
+      shown:getComputedStyle(el).opacity === '1',
+      hit:el.contains(document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2)),
+      keyboard:el.matches(':focus-visible')
+    };
+  });
+  for (const w of [width, width === 412 ? 620 : 621]) {
+    await page.setViewportSize({width:w,height:900});
+    await player.click();
+    await named();
+    const compact = w <= 620;
+    assert.deepEqual(await closeState(), {shown:compact,hit:compact,keyboard:false}, 'Pointer '+w);
+    if (compact) await closeButton.click();
+    else {
+      const target = await closeButton.boundingBox();
+      await page.mouse.move(target.x+22,target.y+22);
+      assert.deepEqual(await closeState(), {shown:false,hit:false,keyboard:false}, 'Hover '+w);
+      await page.mouse.click(8,8);
+    }
+    await dialog.waitFor({state:'hidden'});
+    assert(await player.evaluate(el => el === document.activeElement));
+    await player.press('Enter');
+    const switcher = dialog.locator('#seg4');
+    const original = await switcher.boundingBox();
+    for (let step=0; step<3; step++) await press('Tab');
+    assert.deepEqual(await closeState(), {shown:true,hit:true,keyboard:true}, 'Keyboard '+w);
+    assert.deepEqual(await switcher.boundingBox(), original, 'Comparison switch moved '+w);
+    await press('Shift+Tab');
+    assert.deepEqual(await closeState(), {shown:compact,hit:compact,keyboard:false}, 'Blur '+w);
+    await press('Tab');
+    await press('Enter');
+    await dialog.waitFor({state:'hidden'});
+    assert(await player.evaluate(el => el === document.activeElement));
+  }
+  await page.setViewportSize({width,height:width === 412 ? 823 : 960});
+  if (width === 1440) {
+    const call = page.locator('#grid .card[data-n="25"]');
+    await call.press('Enter');
+    await dialog.locator('.cs.a .cb-ans').press('Enter');
+    await dialog.locator('.cs.a .cb-end').press('Enter');
+    assert(await inside());
+    assert.deepEqual(await closeState(), {shown:false,hit:false,keyboard:false});
+    await close(call);
+  }
   await page.goto(new URL('?024', url).href);
   await dialog.waitFor();
   await named();
