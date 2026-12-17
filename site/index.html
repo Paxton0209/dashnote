@@ -348,13 +348,17 @@ h1,h2,h3,h4,p{margin:0;font-weight:inherit}
 #sheet-close{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--t2)}
 #sheet-close:hover{background:var(--fill);color:var(--ink)}
 #sheet-close:active{background:var(--fill2)}
-/* Match the sheet layout breakpoint. Reveal the keyboard target in the free
-   space before the comparison switch, keeping the switch anchored on the right. */
+/* No visible close icon at any width (Parker's call): tap the backdrop or press Esc.
+   The button stays for keyboard users and appears only on keyboard focus, in the
+   free space before the comparison switch. On phones it reserves no space, so the
+   title keeps its full width. */
+.dtop .act{position:relative}
+#sheet-close{position:absolute;right:calc(100% + 6px);top:50%;transform:translateY(-50%);transition-property:none}
+#sheet-close:not(:focus-visible){opacity:0;pointer-events:none}
 @media (width > 620px){
   .dtop{margin-right:0}
-  .dtop .act{position:relative;padding-left:50px}
-  #sheet-close{position:absolute;left:0;top:50%;transform:translateY(-50%);transition-property:none}
-  #sheet-close:not(:focus-visible){opacity:0;pointer-events:none}
+  .dtop .act{padding-left:50px}
+  #sheet-close{left:0;right:auto}
 }
 .rb{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--t2);transition:background-color .2s,color .2s}
 .rb:hover{background:var(--fill);color:var(--ink)}.rb:disabled{opacity:.3;pointer-events:none}

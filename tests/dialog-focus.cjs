@@ -138,15 +138,12 @@ async function check(browser, width) {
     await page.setViewportSize({width:w,height:900});
     await player.click();
     await named();
-    const compact = w <= 620;
-    assert.deepEqual(await closeState(), {shown:compact,hit:compact,keyboard:false}, 'Pointer '+w);
-    if (compact) await closeButton.click();
-    else {
-      const target = await closeButton.boundingBox();
-      await page.mouse.move(target.x+22,target.y+22);
-      assert.deepEqual(await closeState(), {shown:false,hit:false,keyboard:false}, 'Hover '+w);
-      await page.mouse.click(8,8);
-    }
+    // No visible close icon at any width: the backdrop and Esc close the sheet.
+    assert.deepEqual(await closeState(), {shown:false,hit:false,keyboard:false}, 'Pointer '+w);
+    const target = await closeButton.boundingBox();
+    await page.mouse.move(target.x+22,target.y+22);
+    assert.deepEqual(await closeState(), {shown:false,hit:false,keyboard:false}, 'Hover '+w);
+    await page.mouse.click(8,8);
     await dialog.waitFor({state:'hidden'});
     assert(await player.evaluate(el => el === document.activeElement));
     await player.press('Enter');
@@ -156,7 +153,7 @@ async function check(browser, width) {
     assert.deepEqual(await closeState(), {shown:true,hit:true,keyboard:true}, 'Keyboard '+w);
     assert.deepEqual(await switcher.boundingBox(), original, 'Comparison switch moved '+w);
     await press('Shift+Tab');
-    assert.deepEqual(await closeState(), {shown:compact,hit:compact,keyboard:false}, 'Blur '+w);
+    assert.deepEqual(await closeState(), {shown:false,hit:false,keyboard:false}, 'Blur '+w);
     await press('Tab');
     await press('Enter');
     await dialog.waitFor({state:'hidden'});
