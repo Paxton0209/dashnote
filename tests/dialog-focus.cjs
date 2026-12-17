@@ -47,6 +47,35 @@ async function check(browser, width) {
     const name = title.trim().replace(/\s+/g, ' ');
     assert.equal(await page.getByRole('dialog', {name, exact: true}).count(), 1, name);
   };
+  // Exercise the longest label by character count (013) and rendered width (026).
+  if (width === 412) {
+    for (const w of [375,390,430]) {
+      await page.setViewportSize({width:w, height:844});
+      for (const id of ['1','13','26']) {
+        const card = page.locator('#grid .card[data-n="'+id+'"]');
+        await card.press('Enter');
+        await dialog.waitFor();
+        await named();
+        const header = await dialog.locator('.dtop').evaluate(bar => {
+          const text = bar.querySelector('.dname-text');
+          const number = bar.querySelector('.mono');
+          const a = text.getBoundingClientRect(), b = number.getBoundingClientRect();
+          return {
+            height:bar.offsetHeight, number:number.textContent,
+            inRow:a.right <= b.left && Math.abs(a.top-b.top) < 4 &&
+              b.right <= bar.querySelector('.act').getBoundingClientRect().left,
+            clipped:number.scrollWidth > number.clientWidth,
+            overflow:getComputedStyle(text).textOverflow,
+            wraps:getComputedStyle(text).whiteSpace !== 'nowrap'
+          };
+        });
+        assert.deepEqual(header, {height:34, number:id.padStart(3,'0'), inRow:true,
+          clipped:false, overflow:'ellipsis', wraps:false}, 'Header '+id+' at '+w);
+        await close(card);
+      }
+    }
+    await page.setViewportSize({width, height:823});
+  }
   for (const id of ids) {
     const card = page.locator('#grid .card[data-n="'+id+'"]');
     await card.focus();

@@ -340,7 +340,7 @@ h1,h2,h3,h4,p{margin:0;font-weight:inherit}
 .sheet2[data-closing] .nv.cb,.sheet2[data-closing] .nv.cb *{transition:none!important;animation-play-state:paused!important;will-change:auto!important}
 .sheet2:focus,.sbody:focus{outline:none}
 .sci{flex:1;min-height:0;display:flex;flex-direction:column;padding:16px 24px 20px}
-.dtop{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding-left:2px;margin:-5px -6px 7px 0}
+.dtop{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;height:34px;padding-left:2px;margin:0 -6px 12px 0}
 .dtop .mono{color:var(--t3)}
 .dtop .act{display:flex;align-items:center;gap:6px;flex:none}
 #sheet-close{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--t2)}
@@ -857,8 +857,9 @@ h1,h2,h3,h4,p{margin:0;font-weight:inherit}
 .dp span{display:block;font-size:12px;line-height:16px;color:var(--t3)}
 .dp p{margin:4px 0 0;font-size:15px;line-height:22px;color:var(--ink)}
 .bv[data-for=b] .chg{margin-bottom:20px}
-.dname{min-width:0;font-size:15px;line-height:22px;font-weight:600;color:var(--ink)}
-.dname i{display:inline-block;margin-left:4px;font-style:normal;font:400 13px/22px var(--font);color:var(--t3);font-variant-numeric:tabular-nums}
+.dname{display:flex;align-items:baseline;gap:8px;min-width:0;white-space:nowrap;font-size:15px;line-height:22px;font-weight:600;color:var(--ink)}
+.dname-text{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.dname i{flex:none;font-style:normal;font:400 13px/22px var(--font);color:var(--t3);font-variant-numeric:tabular-nums}
 .lede+.kv{margin-top:16px}
 .kv{margin:0;padding:12px 20px;border-radius:12px;corner-shape:superellipse(1.6);background:var(--stage)}
 @media(max-width:620px){.kr{grid-template-columns:1fr!important;gap:2px!important}}
@@ -3723,7 +3724,7 @@ function sheetHTML(n){
   const stageCrop=fullStage?0:40*stageWidth/640;
   const lead=t=>{const m=t.match(/^(.+?[.:])\s(.*)$/);return m?`<b>${m[1]}</b> ${m[2]}`:t};
   return `<div class="sci">
-    <div class="dtop"><span class="dname" id="entry-title">${CMP[e.s].name||e.title} <i class="mono">${pad(e.n)}</i></span><span class="act">${afterOnly?'':`<div class="seg4" id="seg4"><span class="ind"></span><button data-v="b">Before</button><button class="on" data-v="a">After</button></div>`}
+    <div class="dtop"><span class="dname" id="entry-title"><span class="dname-text">${CMP[e.s].name||e.title}</span> <i class="mono">${pad(e.n)}</i></span><span class="act">${afterOnly?'':`<div class="seg4" id="seg4"><span class="ind"></span><button data-v="b">Before</button><button class="on" data-v="a">After</button></div>`}
       <button type="button" id="sheet-close" aria-label="Close details"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M4.5 4.5l11 11m0-11-11 11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
     </span></div>
     <div class="ecard"><div class="hero3${C.cover?" cov":""}${fullStage?" full-stage":""}${C.vehicle&&!C.before?" vehicle-stage":""}" data-ctx="${ctxOf(e.n)}">
