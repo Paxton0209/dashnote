@@ -343,8 +343,8 @@ h1,h2,h3,h4,p{margin:0;font-weight:inherit}
 .dtop{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding-left:2px;margin:-5px -6px 7px 0}
 .dtop .mono{color:var(--t3)}
 .dtop .act{display:flex;align-items:center;gap:6px;flex:none}
-#sheet-close{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--ink)}
-#sheet-close:hover{background:var(--fill)}
+#sheet-close{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--t2)}
+#sheet-close:hover{background:var(--fill);color:var(--ink)}
 #sheet-close:active{background:var(--fill2)}
 .rb{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--t2);transition:background-color .2s,color .2s}
 .rb:hover{background:var(--fill);color:var(--ink)}.rb:disabled{opacity:.3;pointer-events:none}
@@ -3724,7 +3724,7 @@ function sheetHTML(n){
   const lead=t=>{const m=t.match(/^(.+?[.:])\s(.*)$/);return m?`<b>${m[1]}</b> ${m[2]}`:t};
   return `<div class="sci">
     <div class="dtop"><span class="dname" id="entry-title">${CMP[e.s].name||e.title} <i class="mono">${pad(e.n)}</i></span><span class="act">${afterOnly?'':`<div class="seg4" id="seg4"><span class="ind"></span><button data-v="b">Before</button><button class="on" data-v="a">After</button></div>`}
-      <button type="button" id="sheet-close" aria-label="Close details"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M4.5 4.5l11 11m0-11-11 11" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button>
+      <button type="button" id="sheet-close" aria-label="Close details"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M4.5 4.5l11 11m0-11-11 11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
     </span></div>
     <div class="ecard"><div class="hero3${C.cover?" cov":""}${fullStage?" full-stage":""}${C.vehicle&&!C.before?" vehicle-stage":""}" data-ctx="${ctxOf(e.n)}">
       <div class="cstage" id="cstage" data-v="a" style="aspect-ratio:${stageWidth}/${(stageHeight-stageCrop).toFixed(1)};--stage-ar:${(stageWidth/(stageHeight-stageCrop)).toFixed(4)}">
