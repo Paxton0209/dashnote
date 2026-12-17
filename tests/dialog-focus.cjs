@@ -1,0 +1,117 @@
+// Run against a local static server for site/ with playwright-core and Chrome available.
+// Pass the server URL as the first argument. Set BROWSER=webkit to check WebKit.
+const assert = require('node:assert/strict');
+const {chromium, webkit} = require('playwright-core');
+const url = new URL(process.argv[2]);
+assert(['localhost', '127.0.0.1'].includes(url.hostname), 'Use a local preview');
+
+async function check(browser, width) {
+  const page = await browser.newPage({
+    viewport: {width, height: width === 412 ? 823 : 960},
+    reducedMotion: 'reduce'
+  });
+  page.setDefaultTimeout(5000);
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  const theme = width === 412 ? 'light' : 'dark';
+  await page.addInitScript(t => {
+    if (window === window.top && location.protocol === 'http:') localStorage.setItem('dn:theme', t);
+  }, theme);
+  const images = new Set();
+  page.on('request', request => {
+    const file = new URL(request.url()).pathname.split('/').pop();
+    if (/^(dms-bust|steer-hands)-(light|dark)\.png$/.test(file)) images.add(file);
+  });
+  await page.goto(url.href);
+  const themedImages = t => ['dms-bust-'+t+'.png', 'steer-hands-'+t+'.png'];
+  assert.deepEqual(images, new Set(themedImages(theme)), 'Unexpected cold-start images');
+  const other = theme === 'light' ? 'dark' : 'light';
+  await Promise.all([
+    ...themedImages(other).map(file => page.waitForResponse(r => r.url().endsWith('/'+file) && r.ok())),
+    page.locator('#theme').click()
+  ]);
+  assert.equal(images.size, 4, 'Missing theme assets after switching');
+  const cards = page.locator('#grid .card[data-n]');
+  const ids = await cards.evaluateAll(links => links.map(el => el.dataset.n));
+  assert(ids.length > 0);
+  const dialog = page.locator('#sheet2');
+  const press = key => page.keyboard.press(key);
+  const close = async card => {
+    await press('Escape');
+    await dialog.waitFor({state: 'hidden'});
+    assert(await card.evaluate(el => el === document.activeElement), 'Escape must restore the opener');
+  };
+  const inside = () => dialog.evaluate(el => el.contains(document.activeElement));
+  const named = async () => {
+    const title = await dialog.locator('.dname').innerText();
+    const name = title.trim().replace(/\s+/g, ' ');
+    assert.equal(await page.getByRole('dialog', {name, exact: true}).count(), 1, name);
+  };
+  for (const id of ids) {
+    const card = page.locator('#grid .card[data-n="'+id+'"]');
+    await card.focus();
+    await press('Tab');
+    assert(!await card.evaluate(el => el.contains(document.activeElement)), 'Preview took focus '+id);
+    await card.focus();
+    await press('Enter');
+    await dialog.waitFor();
+    await named();
+    const closeButton = dialog.getByRole('button', {name:'Close details', exact:true});
+    const bounds = await closeButton.boundingBox();
+    assert(bounds && bounds.width >= 44 && bounds.height >= 44 &&
+      bounds.x >= 0 && bounds.x + bounds.width <= width, 'Close target '+id);
+    assert(await inside(), 'Initial focus '+id);
+    await press('Shift+Tab');
+    assert(await inside(), 'Initial reverse Tab '+id);
+    const last = await page.evaluateHandle(() => document.activeElement);
+    await press('Tab');
+    const first = await page.evaluateHandle(() => document.activeElement);
+    assert(await inside() && await first.evaluate((el,end) => el !== end, last), 'Wrap forward '+id);
+    await press('Shift+Tab');
+    assert(await last.evaluate(el => el === document.activeElement), 'Wrap backward '+id);
+    await press('Tab');
+    for (let steps=0;;steps++) {
+      assert(steps < 80, 'Cycle did not return '+id);
+      await press('Tab');
+      assert(await inside(), 'Tab left dialog '+id);
+      if (await first.evaluate(el => el === document.activeElement)) break;
+    }
+    await first.dispose();
+    await last.dispose();
+    if (id === '24' || id === '26') {
+      const media = id === '24';
+      const control = dialog.locator(media ? '.cs.a .mp-play' : '.cs.a .sc-sw');
+      const attr = media ? 'aria-label' : 'aria-pressed';
+      const initial = await control.getAttribute(attr);
+      await control.focus();
+      await press('Enter');
+      assert.notEqual(await control.getAttribute(attr), initial, 'Inactive demo '+id);
+    }
+    if (id === '1') {
+      await press('ArrowRight');
+      assert.equal(new URL(page.url()).search, '?002');
+      assert(await inside());
+      await named();
+    }
+    await close(card);
+  }
+  const player = page.locator('#grid .card[data-n="24"]');
+  await player.click();
+  await dialog.getByRole('button', {name:'Close details'}).click();
+  await dialog.waitFor({state:'hidden'});
+  assert(await player.evaluate(el => el === document.activeElement));
+  await page.goto(new URL('?024', url).href);
+  await dialog.waitFor();
+  await named();
+  await close(player);
+  assert.deepEqual(errors, []);
+  console.log(width, ids.length, 'cards passed, including route change, demo controls and direct entry');
+  await page.close();
+}
+
+(async () => {
+  const browser = process.env.BROWSER === 'webkit' ? await webkit.launch() : await chromium.launch({channel:'chrome'});
+  try {
+    for (const width of [412,1440]) await check(browser, width);
+  } finally { await browser.close(); }
+})().catch(error => { console.error(error); process.exitCode = 1; });

@@ -281,6 +281,7 @@ h1,h2,h3,h4,p{margin:0;font-weight:inherit}
 .nav button.on{background:none;color:var(--ink);font-weight:500}
 .nav small{font-size:12px;font-weight:400;color:var(--t3);font-variant-numeric:tabular-nums}
 .nav small.z{visibility:hidden}
+:where([data-theme=light]) :is(.meta .num,.nav small,.dname .mono){color:#6e6e73}
 
 .side-void{position:relative;flex:1;min-height:40px;margin:14px 0 6px;overflow:hidden}
 .side-void canvas{display:block;width:100%;height:100%;pointer-events:none}
@@ -319,8 +320,8 @@ h1,h2,h3,h4,p{margin:0;font-weight:inherit}
 /* card focus */
 .card:focus-visible{outline:1.5px solid var(--t3);outline-offset:6px;border-radius:20px;corner-shape:superellipse(1.6)}
 /* entry: one clean column; opens from the clicked cover (spring from Dashline) */
-.ov{position:fixed;inset:0;z-index:40;visibility:hidden}
-.ov.open{visibility:visible}
+.ov{position:fixed;inset:0;z-index:40;display:none}
+.ov.open{display:block}
 .veil{position:absolute;inset:0;background:rgba(0,0,0,.06);opacity:0;touch-action:none}
 .ov.open .veil{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);will-change:opacity}
 [data-theme=dark] .veil{background:rgba(0,0,0,.35)}
@@ -339,9 +340,12 @@ h1,h2,h3,h4,p{margin:0;font-weight:inherit}
 .sheet2[data-closing] .nv.cb,.sheet2[data-closing] .nv.cb *{transition:none!important;animation-play-state:paused!important;will-change:auto!important}
 .sheet2:focus,.sbody:focus{outline:none}
 .sci{flex:1;min-height:0;display:flex;flex-direction:column;padding:16px 24px 20px}
-.dtop{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;height:34px;padding:0 0 0 2px;margin-bottom:12px}
+.dtop{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding-left:2px;margin:-5px -6px 7px 0}
 .dtop .mono{color:var(--t3)}
 .dtop .act{display:flex;align-items:center;gap:6px;flex:none}
+#sheet-close{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--ink)}
+#sheet-close:hover{background:var(--fill)}
+#sheet-close:active{background:var(--fill2)}
 .rb{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--t2);transition:background-color .2s,color .2s}
 .rb:hover{background:var(--fill);color:var(--ink)}.rb:disabled{opacity:.3;pointer-events:none}
 .cstage{position:relative;overflow:hidden;user-select:none}
@@ -445,17 +449,17 @@ h1,h2,h3,h4,p{margin:0;font-weight:inherit}
 [data-theme=dark] .cov .kp:not(.is-b) .nv.da::after{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 1px 0 rgba(255,255,255,.05)}
 .nv.da .da-h{position:absolute;left:32px;right:32px;top:24px;margin:0;text-align:center;font-weight:500;font-size:28px;line-height:40px;color:var(--fg)}
 .nv.da .da-fig{position:absolute;left:171px;bottom:0;width:226px;height:196px;display:block;pointer-events:none;user-select:none}
-.nv.da .da-fig-dark,[data-theme=dark] .cov .kp:not(.is-b) .nv.da .da-fig-light{display:none}
-[data-theme=dark] .cov .kp:not(.is-b) .nv.da .da-fig-dark{display:block}
+.nv.da .da-fig{background:center / contain no-repeat url("assets/dms-bust-light.png")}
+[data-theme=dark] .nv.da .da-fig{background-image:url("assets/dms-bust-dark.png")}
 /* 023 hands-on alert (ADAS steering wheel) */
 .nv.ho{position:relative;width:576px;height:284px;flex-direction:column;align-items:center;border-radius:20px;overflow:hidden;box-shadow:var(--preview-shadow)}
 .nv.ho::after{content:"";position:absolute;inset:0;border-radius:inherit;corner-shape:inherit;box-shadow:inset 0 0 0 1px rgba(29,29,31,.05);pointer-events:none}
 [data-theme=dark] .cov .kp:not(.is-b) .nv.ho::after{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 1px 0 rgba(255,255,255,.05)}
 .nv.ho .ho-h{position:absolute;left:32px;right:32px;top:24px;margin:0;text-align:center;font-weight:500;font-size:28px;line-height:40px;color:var(--fg)}
 .nv.ho .ho-s{position:absolute;left:32px;right:32px;top:64px;margin:0;text-align:center;font-weight:500;font-size:20px;line-height:28px;color:var(--mfg)}
-.nv.ho .ho-fig{position:absolute;left:190px;top:110px;width:196px;height:152px;object-fit:contain;display:block;pointer-events:none;user-select:none}
-.nv.ho .ho-fig-dark,[data-theme=dark] .cov .kp:not(.is-b) .nv.ho .ho-fig-light{display:none}
-[data-theme=dark] .cov .kp:not(.is-b) .nv.ho .ho-fig-dark{display:block}
+.nv.ho .ho-fig{position:absolute;left:190px;top:110px;width:196px;height:152px;display:block;pointer-events:none;user-select:none}
+.nv.ho .ho-fig{background:center / contain no-repeat url("assets/steer-hands-light.png")}
+[data-theme=dark] .nv.ho .ho-fig{background-image:url("assets/steer-hands-dark.png")}
 /* 024 mini player (Bencho 1:1 slim horizontal bar + whisper cover ambient light + Paxton HMI tokens) */
 .nv.mp{--mp-track:rgba(29,29,31,.11);--mp-fill:#1D1D1F;--mp-ink:#1D1D1F;--mp-ink-fg:#FFFFFF;--mp-skip:rgba(29,29,31,.58);--mp-skip-hi:#1D1D1F;position:relative;width:524px;height:162px;border-radius:36px;corner-shape:superellipse(1.6);overflow:hidden;box-shadow:var(--preview-shadow);box-sizing:border-box}
 .nv.mp::after{content:"";position:absolute;inset:0;border-radius:inherit;corner-shape:inherit;box-shadow:inset 0 0 0 1px rgba(29,29,31,.06);pointer-events:none;z-index:4}
@@ -698,7 +702,10 @@ h1,h2,h3,h4,p{margin:0;font-weight:inherit}
 .pl .hd{justify-content:space-between}.pl .ic{display:flex;gap:20px}
 .pl .inf{display:flex;flex-direction:column;gap:12px}.pl .nm{display:flex;flex-direction:column;gap:4px}
 .pl .tags{display:flex;gap:12px}.pl .tags i{font-style:normal;height:38px;min-width:80px;padding:0 16px;display:flex;align-items:center;justify-content:center;border-radius:999px;background:var(--muted);color:var(--mfg);font-size:20px;line-height:28px}
-.pl .tags i.in{background:var(--info-bg);color:var(--info)}
+.pl .tags i.in{background:var(--info-bg);color:var(--fg)}
+/* Keep the original blue fills and change only the label foreground. */
+[data-theme=light][data-color=on] .nv.rs .opt .tag,
+[data-theme=light][data-color=on] .mr-card .mr-row.on .mr-tag{color:var(--ink)}
 .pl .rp{display:flex;align-items:center;gap:16px;padding:12px 20px;border-radius:16px;background:var(--subtle)}.pl .rp .d{flex:1;display:flex;align-items:center;gap:4px}
 .pl .sub{display:flex;flex-direction:column;gap:12px}.pl .sub div{display:flex;gap:12px}
 .pl .sub i{font-style:normal;flex:1 0 0;height:44px;display:flex;align-items:center;justify-content:center;padding:0 12px;border-radius:999px;background:var(--muted);font-size:20px;line-height:28px}
@@ -850,8 +857,8 @@ h1,h2,h3,h4,p{margin:0;font-weight:inherit}
 .dp span{display:block;font-size:12px;line-height:16px;color:var(--t3)}
 .dp p{margin:4px 0 0;font-size:15px;line-height:22px;color:var(--ink)}
 .bv[data-for=b] .chg{margin-bottom:20px}
-.dname{display:inline-flex;align-items:baseline;gap:8px;font-size:15px;line-height:22px;font-weight:600;color:var(--ink)}
-.dname i{font-style:normal;font:400 13px/22px var(--font);color:var(--t3);font-variant-numeric:tabular-nums}
+.dname{min-width:0;font-size:15px;line-height:22px;font-weight:600;color:var(--ink)}
+.dname i{display:inline-block;margin-left:4px;font-style:normal;font:400 13px/22px var(--font);color:var(--t3);font-variant-numeric:tabular-nums}
 .lede+.kv{margin-top:16px}
 .kv{margin:0;padding:12px 20px;border-radius:12px;corner-shape:superellipse(1.6);background:var(--stage)}
 @media(max-width:620px){.kr{grid-template-columns:1fr!important;gap:2px!important}}
@@ -2581,8 +2588,7 @@ DA:{W:760,H:426,name:'Driver alert',cover:1,
   notes:[['One line, 28/40','Single instruction reads in under a second with clear top breathing room.'],['Calm sculptural figure','Neutral bust shows the phone without cartoon clutter.'],['Zero buttons','Transient DMS alert clears automatically once focused.']],
   html:()=>`<div class="nv da" role="alert" aria-label="Driver alert">
     <p class="da-h">Keep your eyes on the road</p>
-    <img class="da-fig da-fig-light" src="assets/dms-bust-light.png" width="226" height="196" alt="">
-    <img class="da-fig da-fig-dark" src="assets/dms-bust-dark.png" width="226" height="196" alt="">
+    <span class="da-fig" aria-hidden="true"></span>
   </div>`,
   before:()=>`<div class="da-b" role="alert" aria-label="Driver alert">
   <style>
@@ -2615,8 +2621,7 @@ HO:{W:760,H:426,name:'Hands-on alert',cover:1,
   html:()=>`<div class="nv ho" role="alert" aria-label="Hands-on alert">
     <p class="ho-h">Hold the steering wheel</p>
     <p class="ho-s">Otherwise assisted driving will exit</p>
-    <img class="ho-fig ho-fig-light" src="assets/steer-hands-light.png" width="196" height="152" alt="">
-    <img class="ho-fig ho-fig-dark" src="assets/steer-hands-dark.png" width="196" height="152" alt="">
+    <span class="ho-fig" aria-hidden="true"></span>
   </div>`,
   before:()=>`<div class="ho-b" role="alert" aria-label="Hands-on alert">
   <style>
@@ -3217,7 +3222,7 @@ function gridFor(c){
   return list.map(e=>{
     const soon=!e.s,C=!soon&&CMP[e.s]&&CMP[e.s].cover?CMP[e.s]:null;
     const nm=C?C.name:(soon?'Coming soon':e.title);
-    return `<a class="card ${soon?'soon':''}${C?' hc':''}" data-n="${e.n}" href="?${pad(e.n)}"><div class="thumb${C?' cov':''}" data-ctx="${ctxOf(e.n)}">${C?cmpCover(e.s):''}</div><div class="meta"><span class="ttl">${nm}</span><b class="num">${pad(e.n)}</b></div></a>`;
+    return `<a class="card ${soon?'soon':''}${C?' hc':''}" data-n="${e.n}" href="?${pad(e.n)}"><div class="thumb${C?' cov':''}" inert data-ctx="${ctxOf(e.n)}">${C?cmpCover(e.s):''}</div><div class="meta"><span class="ttl">${nm}</span><b class="num">${pad(e.n)}</b></div></a>`;
   }).join('');
 }
 
@@ -3574,7 +3579,7 @@ function setupHome(){
    (lensPose), both started on the same timeline tick. */
 const lensEase='cubic-bezier(.32,.72,0,1)',lensReduced=matchMedia('(prefers-reduced-motion: reduce)'),lensCompact=matchMedia('(max-width:620px)');
 const RM=lensReduced,COMPACT=lensCompact;
-let lensMotion=[],lensState='closed',lensAnchor=null,curN=0,lensGen=0,closeByKey=false;
+let lensMotion=[],lensState='closed',lensAnchor=null,curN=0,lensGen=0,restoreFocus=false;
 const stopLens=()=>{lensMotion.forEach(a=>a.cancel());lensMotion=[]};
 function lensAnimate(el,frames,options){
   const a=el.animate(frames,{fill:'both',...options});lensMotion.push(a);return a;
@@ -3718,7 +3723,9 @@ function sheetHTML(n){
   const stageCrop=fullStage?0:40*stageWidth/640;
   const lead=t=>{const m=t.match(/^(.+?[.:])\s(.*)$/);return m?`<b>${m[1]}</b> ${m[2]}`:t};
   return `<div class="sci">
-    <div class="dtop"><span class="dname">${CMP[e.s].name||e.title}<i class="mono">${pad(e.n)}</i></span><span class="act">${afterOnly?'':`<div class="seg4" id="seg4"><span class="ind"></span><button data-v="b">Before</button><button class="on" data-v="a">After</button></div>`}</span></div>
+    <div class="dtop"><span class="dname" id="entry-title">${CMP[e.s].name||e.title} <i class="mono">${pad(e.n)}</i></span><span class="act">${afterOnly?'':`<div class="seg4" id="seg4"><span class="ind"></span><button data-v="b">Before</button><button class="on" data-v="a">After</button></div>`}
+      <button type="button" id="sheet-close" aria-label="Close details"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M4.5 4.5l11 11m0-11-11 11" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button>
+    </span></div>
     <div class="ecard"><div class="hero3${C.cover?" cov":""}${fullStage?" full-stage":""}${C.vehicle&&!C.before?" vehicle-stage":""}" data-ctx="${ctxOf(e.n)}">
       <div class="cstage" id="cstage" data-v="a" style="aspect-ratio:${stageWidth}/${(stageHeight-stageCrop).toFixed(1)};--stage-ar:${(stageWidth/(stageHeight-stageCrop)).toFixed(4)}">
         ${cmp(e.s,'a')}${afterOnly?'':cmp(e.s,'b')}
@@ -3730,7 +3737,7 @@ function sheetHTML(n){
       </div>
       <p class="cq">Before: AI’s first answer to “${(C.asks||[C.ask||p0]).join('” and “')}”</p>`}
       <div class="grp">
-        <div class="phead"><b>Prompt</b>${copyButton('prompt')}<span class="cp-status" role="status"></span></div><div class="pclamp"><pre class="ptxt">${p1}</pre></div>
+        <div class="phead"><b id="prompt-title">Prompt</b>${copyButton('prompt')}<span class="cp-status" role="status"></span></div><div class="pclamp" tabindex="0" role="region" aria-labelledby="prompt-title"><pre class="ptxt">${p1}</pre></div>
           <div class="pfoot">${TESTED[e.s]?`<span class="tested">Tested on ${TESTED_BY[e.s]||'Claude Opus 5.5'}, ${TESTED[e.s]}% match to ${C.testReference||'Figma'}</span>`:'<span></span>'}${CMP[e.s].svg?copyButton('svg'):''}</div>
       </div>
     </article></div>
@@ -4020,6 +4027,7 @@ function triggerHeartBurst(burst){
 }
 
 function wireSheet(){
+  $('#sheet-close').onclick=dismissEntry;
   const st=$('#cstage'),sg=$('#seg4');
   if(sg)seg(sg,b=>morph(st,b.dataset.v));
   wireVehiclePreview(st);
@@ -4719,20 +4727,25 @@ function wireSheet(){
     if(d.open){d.classList.add('closing');rb.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-4px)'}],{duration:120,easing:'ease-out',fill:'forwards'}).onfinish=()=>{d.open=false;d.classList.remove('closing');rb.getAnimations().forEach(a=>a.cancel())}}
     else{d.open=true;rb.animate([{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],{duration:180,easing:'ease-out'})}}});
 }
+function dismissEntry(){
+  restoreFocus=true;
+  if(urlEntry())go();else closeInsp();
+}
 function ensureOv(){let ov=$('#ov');if(ov)return ov;ov=document.createElement('div');ov.className='ov';ov.id='ov';
-  ov.innerHTML='<div class="veil" id="veil"></div><div class="sheet2" id="sheet2" role="dialog" aria-modal="true" tabindex="-1"><div class="sbody" id="sbody" tabindex="-1"></div></div>';
+  ov.innerHTML='<div class="veil" id="veil"></div><div class="sheet2" id="sheet2" role="dialog" aria-modal="true" aria-labelledby="entry-title" tabindex="-1"><div class="sbody" id="sbody" tabindex="-1"></div></div>';
   document.body.appendChild(ov);$('#veil').onclick=()=>{if(urlEntry())go();else closeInsp()};return ov}
 function center(sh){if(lensCompact.matches){sh.style.top='';return}sh.style.top=Math.round(Math.max(28,(innerHeight-sh.offsetHeight)/2))+'px'}
 function openEntry(n){
   SFX.tap(1.06,1);
   const ov=ensureOv(),sheet=$('#sheet2'),body=$('#sbody'),veil=$('#veil');
-  if(lensState==='open'){if(!lensCompact.matches&&!lensReduced.matches){ghost(curN,0);if(!dotFor(n))ghost(n,1)}curN=n;body.innerHTML=sheetHTML(n);fit(body);wireSheet();body.scrollTop=0;lensAnimate(body.firstElementChild,[{opacity:0},{opacity:1}],{duration:180,easing:'ease-out'});return}
+  if(lensState==='open'){if(!lensCompact.matches&&!lensReduced.matches){ghost(curN,0);if(!dotFor(n))ghost(n,1)}curN=n;body.innerHTML=sheetHTML(n);fit(body);wireSheet();body.scrollTop=0;body.focus({preventScroll:true});lensAnimate(body.firstElementChild,[{opacity:0},{opacity:1}],{duration:180,easing:'ease-out'});return}
   if(lensState==='closing'){const a=lensAnchor;finishLens();lensAnchor=a}
   const gen=++lensGen;
   stopLens();sheet.removeAttribute('data-closing');sheet.style.transformOrigin='';sheet.style.opacity='';
   const dot=dotFor(n),source=dot?null:sourceFor(n,false);
-  curN=n;body.innerHTML=sheetHTML(n);fit(body);
-  lensState='open';ov.classList.add('open');document.body.classList.add('lock','dim');
+  curN=n;ov.classList.add('open');body.innerHTML=sheetHTML(n);fit(body);
+  lensState='open';document.body.classList.add('lock','dim');
+  $('#app').inert=true;
   center(sheet);body.scrollTop=0;body.focus({preventScroll:true});wireSheet();
   const end=sheet.getBoundingClientRect(),art=$('.hero3',sheet).getBoundingClientRect();
   veil.style.opacity=1;
@@ -4757,8 +4770,9 @@ function finishLens(){
   $$('#grid .thumb').forEach(t=>{t.style.visibility=t.style.transform='';t.offsetWidth;t.style.transition=''});
   $$('.mx a').forEach(a=>{a.style.visibility='';a.style.opacity=''});
   $('#veil').style.opacity='';$('#ov').classList.remove('open');document.body.classList.remove('lock','dim');$('#sbody').innerHTML='';
-  const focus=closeByKey&&lensAnchor?.isConnected?lensAnchor:null;
-  lensState='closed';curN=0;lensAnchor=null;closeByKey=false;
+  $('#app').inert=false;
+  const focus=restoreFocus?(lensAnchor?.isConnected?lensAnchor:thumbFor(curN)?.closest('.card')):null;
+  lensState='closed';curN=0;lensAnchor=null;restoreFocus=false;
   if(focus)focus.focus({preventScroll:true});
 }
 function closeInsp(){
@@ -4806,9 +4820,23 @@ function go(n){
   if(location.search+location.hash!==(n?`?${pad(n)}`:''))history.pushState(null,'',target);
   route();
 }
+function cycleSheetFocus(e){
+  const sheet=$('#sheet2');
+  // The inactive comparison and disabled demo controls change while the sheet is open.
+  const stops=$$('a[href],button,input,select,textarea,summary,[tabindex]',sheet).filter(el=>
+    el.tabIndex>=0&&!el.matches(':disabled')&&!el.closest('[inert]')&&
+    el.getClientRects().length&&getComputedStyle(el).visibility==='visible');
+  const current=stops.indexOf(document.activeElement);
+  if(current>=0&&current!==(e.shiftKey?0:stops.length-1))return;
+  e.preventDefault();
+  const target=e.shiftKey?stops[stops.length-1]:stops[0];
+  (target||sheet).focus();
+}
 addEventListener('keydown',e=>{
-  if(e.defaultPrevented||!curN||lensState!=='open')return;
-  if(e.key==='Escape'){closeByKey=true;if(urlEntry())go();else closeInsp();return}
+  if(e.defaultPrevented||!curN)return;
+  if(e.key==='Tab'&&!e.metaKey&&!e.ctrlKey&&!e.altKey){cycleSheetFocus(e);return}
+  if(lensState!=='open')return;
+  if(e.key==='Escape'){dismissEntry();return}
   if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
   const index=PUBLISHED_ENTRIES.findIndex(entry=>entry.n===curN);
   const next=PUBLISHED_ENTRIES[index+(e.key==='ArrowLeft'?-1:1)];
