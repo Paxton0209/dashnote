@@ -34,3 +34,21 @@ Resources: `cockpit://rules`, `cockpit://tokens`, `cockpit://components`. Prompt
 ```bash
 printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | node server.mjs
 ```
+
+## Optional local design audits
+
+Set `COCKPIT_AUDIT_CLI` to the absolute path of an installed Node audit CLI and
+`COCKPIT_AUDIT_ROOT` to a dedicated directory containing approved fixtures.
+Keep these settings outside source control. The server uses the existing Node
+runtime, invokes no shell, and requires no additional server dependencies.
+The engine must support `icon` and `screen`, the `--stdout` JSON option, and
+exit codes 0 (completed) and 2 (input errors).
+
+| Tool | Example arguments |
+|---|---|
+| `audit_icon` | `{"files":["sample.svg"]}` |
+| `audit_screen` | `{"files":["screen.html","frame.png"],"profile":"hmi","mode":"Dark"}` |
+
+Place frame.json beside frame.png. HTML is treated as a static fixture.
+Results include object-level findings and summary counts. The other tools
+continue to work without audit configuration.

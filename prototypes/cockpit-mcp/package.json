@@ -4,7 +4,7 @@
   "description": "MCP server that gives AI agents a cockpit HMI guideline, tokens, components and a layout checker.",
   "type": "module",
   "bin": { "cockpit-mcp": "server.mjs" },
-  "files": ["server.mjs", "check.mjs", "data"],
+  "files": ["server.mjs", "check.mjs", "audit.mjs", "data"],
   "engines": { "node": ">=18" },
   "license": "MIT"
 }

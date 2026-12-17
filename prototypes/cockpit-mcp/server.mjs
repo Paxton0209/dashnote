@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { auditTools, runAudit } from './audit.mjs';
 import { checkLayout } from './check.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -49,6 +50,7 @@ Process: 1) call cockpit_component for each control you use; 2) bind colors to c
 }
 
 const TOOLS = [
+  ...auditTools,
   { name: 'cockpit_brief', description: 'Start here. Returns the condensed cockpit HMI design brief (canvas, golden split, bars, must-follow rules, process) to apply before generating any in-car screen.', inputSchema: { type: 'object', properties: { task: { type: 'string', description: 'What you are about to design, e.g. "climate control screen"' } } } },
   { name: 'cockpit_guidelines', description: 'Search the cockpit guideline. Filter by section (Framework, Proportion, Type, Icons, Controls, Grouping and spacing, Component properties, States and color, Patterns from production, Build · …) or free-text query. Returns rules with ids, severity and reference values.', inputSchema: { type: 'object', properties: { query: { type: 'string' }, section: { type: 'string' }, id: { type: 'string' } } } },
   { name: 'cockpit_tokens', description: 'Design tokens (color, size, radius, space, type, state, layout) for Day (light) or Night (dark) mode, as flat JSON or CSS variables.', inputSchema: { type: 'object', properties: { mode: { type: 'string', enum: ['light', 'dark'] }, format: { type: 'string', enum: ['json', 'css'] } }, required: ['mode'] } },
@@ -59,6 +61,8 @@ const TOOLS = [
 
 function callTool(name, a = {}) {
   switch (name) {
+    case 'audit_icon':
+    case 'audit_screen': return text(runAudit(name, a));
     case 'cockpit_brief': return text(brief(a.task));
     case 'cockpit_guidelines': {
       let r = RULES;
