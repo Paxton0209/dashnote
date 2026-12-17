@@ -999,6 +999,24 @@ body.lock{overflow:hidden}
 .dn-bloom.pressed{opacity:.10;transition-duration:90ms}
 .sheet2 .cs.a .dn-bloom-host:active{transform:none!important}
 .sheet2 .cs.a .dn-bloom-host:disabled{cursor:default}
+/* After examples: expand only the pointer target, keeping the painted box
+   (and the feedback layer inside it) at its original size. Weekdays and
+   route header buttons already scale with --hit below. */
+.cs.a :is(.mp-btn,.mp-bar-hit,.sc-sw,.sc-edit,.db-sl)::before{
+  content:"";position:absolute;inset:var(--hit-inset);background:transparent
+}
+.cs.a :is(.sc-sw,.sc-edit){position:relative}
+.cs.a .sc-edit.dn-bloom-host,
+.cs.a .nv.mp .mp-btn.mp-play{overflow:visible}
+/* Distribute the spare space to the outer edges of the player. In card
+   coordinates the buttons end at y=92, the scrub area starts at y=93. */
+.cs.a .mp-prev{--hit-inset:-17px 0 -5px -22px}
+.cs.a .mp-play{--hit-inset:-14px -7px -2px -9px}
+.cs.a .mp-next{--hit-inset:-17px -20px -5px -2px}
+.cs.a .mp-bar-hit{--hit-inset:-32px 0 -12px}
+.cs.a .sc-sw{--hit-inset:-10px 0}
+.cs.a .sc-edit{--hit-inset:-12px -8px}
+.cs.a .db-sl{--hit-inset:-14px 0}
 .sheet2 .cs.a :is(.ns-acts svg,.sr-a svg,.pl .ic>svg,.back){cursor:pointer;transition:opacity .14s}
 .sheet2 .cs.a :is(.ns-acts svg,.sr-a svg,.pl .ic>svg,.back):active{opacity:.45;transition:none}
 .sheet2 .cs.a :is(.dg-x,.ib){border-radius:50%}
