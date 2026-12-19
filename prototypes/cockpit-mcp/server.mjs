@@ -117,7 +117,7 @@ const send = o => process.stdout.write(JSON.stringify(o) + '\n');
 createInterface({ input: process.stdin }).on('line', line => {
   if (!line.trim()) return;
   let msg; try { msg = JSON.parse(line); } catch { return send({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } }); }
-  if (msg.id === undefined) return; // notification
+  if (msg === null || typeof msg !== 'object' || msg.id === undefined) return; // notification or non-object (null must not crash the loop)
   try { send({ jsonrpc: '2.0', id: msg.id, result: handle(msg) }); }
   catch (e) { send({ jsonrpc: '2.0', id: msg.id, error: { code: e.code || -32603, message: e.message } }); }
 });
