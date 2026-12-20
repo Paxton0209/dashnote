@@ -20,10 +20,22 @@ async function check(browser, width) {
   const images = new Set();
   page.on('request', request => {
     const file = new URL(request.url()).pathname.split('/').pop();
-    if (/^(dms-bust|steer-hands)-(light|dark)\.png$/.test(file)) images.add(file);
+    if (/^(dms-bust|steer-hands)-(light|dark)\.(png|avif)$/.test(file)) images.add(file);
   });
+  // Browsers that decode AVIF never fetch the PNG fallback.
+  const themedImages = t => ['dms-bust-'+t+'.avif', 'steer-hands-'+t+'.avif'];
+  const loaded = themedImages(theme).map(file => page.waitForResponse(r => r.url().endsWith('/'+file) && r.ok()));
   await page.goto(url.href);
-  const themedImages = t => ['dms-bust-'+t+'.png', 'steer-hands-'+t+'.png'];
+  // Covers load these pictures only near the viewport: both sit within reach at 1440 px,
+  // and below the fold at 412 px until the reader scrolls to them.
+  if (width === 412) {
+    await page.waitForLoadState('networkidle');
+    assert.deepEqual(images, new Set(), 'Covers below the fold must not load their pictures');
+    for (const fig of await page.locator('#grid .thumb.cov').filter({has: page.locator('.da-fig,.ho-fig')}).all())
+      await fig.scrollIntoViewIfNeeded();
+  }
+  await Promise.all(loaded);
+  if (width === 412) await page.evaluate(() => scrollTo(0, 0));
   assert.deepEqual(images, new Set(themedImages(theme)), 'Unexpected cold-start images');
   const other = theme === 'light' ? 'dark' : 'light';
   await Promise.all([

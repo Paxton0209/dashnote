@@ -2,14 +2,17 @@
    with the ambient glow drifting and, for the assistant, the orb's fluid turning. */
 /* orb art exported from the Figma voice-orb instances at 4× */
 const VO_ORB = { user: 'voice/orb-user.png', thinking: 'voice/orb-thinking.png', reply: 'voice/orb-reply.png', ask: 'voice/orb-ask.png' };
+/* smaller copies made by scripts/prepare-images.py; the PNG stays as the fallback */
+const VO_ORB_NEXT = { user: ['voice/orb-user.avif', 'image/avif'], thinking: ['voice/orb-thinking.webp', 'image/webp'], reply: ['voice/orb-reply.avif', 'image/avif'], ask: ['voice/orb-ask.avif', 'image/avif'] };
+const voPicture = (kind, attrs) => `<picture><source srcset="${VO_ORB_NEXT[kind][0]}" type="${VO_ORB_NEXT[kind][1]}"><img src="${VO_ORB[kind]}" alt=""${attrs}></picture>`;
 const voOrb = kind => {
-  const src = VO_ORB[kind], img = `<img src="${src}" alt="" width="48" height="48">`;
+  const img = voPicture(kind, ' width="48" height="48"');
   /* base art stays still; reply/ask turn two screen-blended copies + front luminous core filament; thinking drifts three grain layers */
   const flow = kind === 'user' ? '' : `<span class="vo-flow">${img.repeat(kind === 'thinking' ? 3 : 2)}</span>`;
   const core = (kind === 'reply' || kind === 'ask') ? '<span class="vo-core"></span>' : '';
   return `<span class="vo-orb${kind === 'reply' || kind === 'ask' ? ' is-fluid' : ''} is-${kind}" aria-hidden="true">${img}${flow}${core}</span>`;
 };
-const voHalo = kind => (kind === 'reply' || kind === 'ask') ? `<span class="vo-halo" aria-hidden="true"><img src="${VO_ORB[kind]}" alt=""></span>` : '';
+const voHalo = kind => (kind === 'reply' || kind === 'ask') ? `<span class="vo-halo" aria-hidden="true">${voPicture(kind, '')}</span>` : '';
 const voPill = (kind, text, textW, cover, script) =>
   `<div class="vo-pill" data-kind="${kind}"${cover ? '' : ` data-live data-script="${script}" data-text="${text}"`} role="status">
     ${voHalo(kind)}<span class="vo-glow"><i></i><i></i><i></i><i></i><i></i></span>${voOrb(kind)}

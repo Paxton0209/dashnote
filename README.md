@@ -52,6 +52,7 @@ See [prototypes/cockpit-mcp/README.md](prototypes/cockpit-mcp/README.md) for the
 | `docs/` | Product definition, decisions log, reference deconstruction, card guidelines, and motion specs |
 | `prototypes/cockpit-mcp/` | Zero-dependency MCP server with automotive HMI rules, tokens, and layout checker |
 | `before/` | Reference "Before" AI first-draft prototypes |
+| `scripts/` | Regenerate the AVIF/WebP image copies and the split Halden fonts in `site/` (see `scripts/README.md`) |
 | `tests/` | Prompt evaluation and component checks |
 
 ## Local preview
