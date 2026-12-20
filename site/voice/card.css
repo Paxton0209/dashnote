@@ -78,6 +78,7 @@
 .vo-halo { position: absolute; z-index: -1; left: -14px; top: -14px; width: 100px; height: 100px; border-radius: 50%; opacity: .52; filter: blur(18px); pointer-events: none; background: radial-gradient(circle at 46% 52%, rgba(64, 206, 255, .72) 0%, rgba(10, 132, 255, .42) 38%, rgba(94, 92, 230, .16) 62%, transparent 78%); }
 .vo-pill[data-live] .vo-halo { will-change: transform, opacity; }
 .vo-pill[data-kind=ask] .vo-halo { background: radial-gradient(circle at 46% 52%, rgba(158, 124, 255, .72) 0%, rgba(129, 71, 238, .42) 38%, rgba(196, 132, 252, .16) 62%, transparent 78%); }
+.vo-halo picture, .vo-orb picture { display: contents; }
 .vo-halo img { width: 100%; height: 100%; display: none; border-radius: 50%; }
 :root[data-theme=dark] .vo-halo { opacity: .28; background: none; z-index: -2; }
 :root[data-theme=dark] .vo-halo img { display: block; }
@@ -88,7 +89,7 @@
 /* ---------- orb ---------- */
 /* clip-path keeps a true circle even while the inner layers move (border-radius + transformed children leaves corners) */
 .vo-orb { position: relative; z-index: 2; flex: none; width: 48px; height: 48px; border-radius: 50%; overflow: hidden; isolation: isolate; }
-.vo-orb > img { clip-path: circle(24px at 50% 50%); }
+.vo-orb > picture > img { clip-path: circle(24px at 50% 50%); }
 /* subtle tinted contact shadow beneath the blue/violet orbs to ground them physically on the light pill */
 .vo-pill[data-kind=reply] .vo-orb { box-shadow: 0 3px 7px -2px rgba(10, 44, 118, .20), 0 1px 2px rgba(10, 30, 82, .10); }
 .vo-pill[data-kind=ask] .vo-orb { box-shadow: 0 3px 7px -2px rgba(56, 24, 122, .20), 0 1px 2px rgba(42, 18, 92, .10); }
@@ -150,21 +151,21 @@
 .vo-orb .vo-flow img { opacity: 0; mix-blend-mode: screen; }
 .vo-pill[data-live] .vo-orb.is-fluid { transform: scale(calc(1 + var(--lv, 0) * .05)); }
 .vo-pill[data-live] .vo-orb.is-fluid .vo-flow img { opacity: calc(.15 + var(--lv, 0) * .55); transform: rotate(calc(var(--rot, 0) * 1deg)) scale(calc(1.15 + var(--lv, 0) * .15)); }
-.vo-pill[data-live] .vo-orb.is-fluid .vo-flow img + img { opacity: calc(.1 + var(--lv, 0) * .45); transform: rotate(calc(var(--rot, 0) * -1.4deg)) scale(calc(1.2 + var(--lv, 0) * .12)); }
+.vo-pill[data-live] .vo-orb.is-fluid .vo-flow picture + picture img { opacity: calc(.1 + var(--lv, 0) * .45); transform: rotate(calc(var(--rot, 0) * -1.4deg)) scale(calc(1.2 + var(--lv, 0) * .12)); }
 /* light-mode Assistant speech: more expressive rhythmic pulse and luminous fluid wave tied to speech syllables */
 :root:not([data-theme=dark]) .vo-pill[data-kind=reply][data-live] .vo-orb.is-fluid { transform: scale(calc(1 + var(--lv, 0) * .095)); }
 :root:not([data-theme=dark]) .vo-pill[data-kind=reply][data-live] .vo-orb.is-fluid .vo-flow img { opacity: calc(.22 + var(--lv, 0) * .72); transform: rotate(calc(var(--rot, 0) * 1.15deg)) scale(calc(1.14 + var(--lv, 0) * .26)); filter: brightness(calc(1 + var(--lv, 0) * .22)); }
-:root:not([data-theme=dark]) .vo-pill[data-kind=reply][data-live] .vo-orb.is-fluid .vo-flow img + img { opacity: calc(.16 + var(--lv, 0) * .62); transform: rotate(calc(var(--rot, 0) * -1.65deg)) scale(calc(1.22 + var(--lv, 0) * .22)); }
+:root:not([data-theme=dark]) .vo-pill[data-kind=reply][data-live] .vo-orb.is-fluid .vo-flow picture + picture img { opacity: calc(.16 + var(--lv, 0) * .62); transform: rotate(calc(var(--rot, 0) * -1.65deg)) scale(calc(1.22 + var(--lv, 0) * .22)); }
 @keyframes vo-swirl { from { transform: rotate(0) scale(1.15); } 50% { transform: rotate(180deg) scale(1.3); } to { transform: rotate(360deg) scale(1.15); } }
 @keyframes vo-pulse { from { opacity: .15; } to { opacity: .6; } }
 
 /* thinking: the grain drifts irregularly inside the sphere instead of spinning — three layers at different depths */
 .vo-orb.is-thinking .vo-flow { -webkit-mask-image: radial-gradient(circle, #000 58%, transparent 72%); mask-image: radial-gradient(circle, #000 58%, transparent 72%); }
 .vo-orb.is-thinking .vo-flow img { mix-blend-mode: normal; opacity: .55; }
-.vo-pill[data-live] .vo-orb.is-thinking .vo-flow img:nth-child(1) { animation: vo-grain-a 4.6s ease-in-out infinite alternate; }
-.vo-pill[data-live] .vo-orb.is-thinking .vo-flow img:nth-child(2) { animation: vo-grain-b 3.4s ease-in-out infinite alternate; }
-.vo-pill[data-live] .vo-orb.is-thinking .vo-flow img:nth-child(3) { animation: vo-grain-c 5.6s ease-in-out infinite alternate; }
-.vo-pill[data-live] .vo-orb.is-thinking > img { animation: vo-grain-base 3s ease-in-out infinite alternate; }
+.vo-pill[data-live] .vo-orb.is-thinking .vo-flow picture:nth-child(1) img { animation: vo-grain-a 4.6s ease-in-out infinite alternate; }
+.vo-pill[data-live] .vo-orb.is-thinking .vo-flow picture:nth-child(2) img { animation: vo-grain-b 3.4s ease-in-out infinite alternate; }
+.vo-pill[data-live] .vo-orb.is-thinking .vo-flow picture:nth-child(3) img { animation: vo-grain-c 5.6s ease-in-out infinite alternate; }
+.vo-pill[data-live] .vo-orb.is-thinking > picture > img { animation: vo-grain-base 3s ease-in-out infinite alternate; }
 @keyframes vo-grain-a { 0% { transform: translate(-7px, 4px) scale(1.5); opacity: .25; } 30% { transform: translate(6px, -6px) scale(1.75); opacity: .95; } 65% { transform: translate(-4px, -7px) scale(1.6); opacity: .4; } 100% { transform: translate(7px, 6px) scale(1.85); opacity: .9; } }
 @keyframes vo-grain-b { 0% { transform: translate(6px, -5px) scale(2) rotate(40deg); opacity: .85; } 40% { transform: translate(-7px, 6px) scale(1.8) rotate(58deg); opacity: .2; } 100% { transform: translate(4px, 8px) scale(2.2) rotate(30deg); opacity: .8; } }
 @keyframes vo-grain-c { 0% { transform: translate(0, 7px) scale(1.3) rotate(-25deg); opacity: .2; } 50% { transform: translate(-8px, -4px) scale(1.45) rotate(-12deg); opacity: .75; } 100% { transform: translate(7px, -6px) scale(1.35) rotate(-34deg); opacity: .3; } }
