@@ -171,7 +171,7 @@ const VEHICLE_BEFORE = {
       font-size: 30px;
       line-height: 36px;
       font-weight: 700;
-      letter-spacing: -0.02em;
+      letter-spacing: 0;
     }
     .pkb-desc {
       margin: 8px 0 0;
@@ -247,7 +247,7 @@ const VEHICLE_BEFORE = {
       font-family: inherit;
       font-size: 19px;
       font-weight: 600;
-      letter-spacing: -0.005em;
+      letter-spacing: 0;
       cursor: pointer;
       transition: background-color .15s ease, transform .1s ease;
     }
@@ -307,7 +307,7 @@ const VEHICLE_BEFORE = {
   display:grid;place-items:center;color:#3A4452}
 .dmb-icon svg{width:40px;height:40px}
 .dmb-text{display:flex;flex-direction:column;gap:12px}
-.dmb-name{font-size:22px;font-weight:600;line-height:1.15;letter-spacing:-.01em}
+.dmb-name{font-size:22px;font-weight:600;line-height:1.15;letter-spacing:0}
 .dmb-state{align-self:flex-start;font-size:15px;font-weight:600;letter-spacing:.08em;
   color:var(--muted);background:var(--off-bg);border-radius:999px;padding:7px 14px;line-height:1}
 .dmb-info{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;top:12px;right:12px;
@@ -369,12 +369,12 @@ const VEHICLE_BEFORE = {
     .eub-card{width:772px;height:430px;box-sizing:border-box;padding:28px 28px 24px;background:#FFFFFF;border-radius:24px;box-shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.08);font-family:'Inter',system-ui,sans-serif;color:#0F172A;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
     .eub-card *{box-sizing:border-box;margin:0}
     .eub-head{display:flex;align-items:center;justify-content:space-between;height:52px}
-    .eub-title{font-size:26px;font-weight:600;letter-spacing:-.01em}
+    .eub-title{font-size:26px;font-weight:600;letter-spacing:0}
     .eub-seg{display:flex;padding:4px;background:#F1F5F9;border-radius:14px;gap:4px}
     .eub-seg button{font:inherit;font-size:17px;font-weight:500;color:#475569;background:transparent;border:0;border-radius:10px;height:44px;padding:0 20px;cursor:pointer}
     .eub-seg button[aria-pressed="true"]{background:#FFFFFF;color:#0F172A;font-weight:600;box-shadow:0 1px 3px rgba(15,23,42,.14)}
     .eub-reading{margin-top:18px;display:flex;align-items:baseline;gap:10px}
-    .eub-value{font-size:64px;font-weight:700;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+    .eub-value{font-size:64px;font-weight:700;line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums}
     .eub-unit{font-size:22px;font-weight:500;color:#64748B}
     .eub-compare{margin-top:12px;display:inline-flex;align-items:center;gap:8px;align-self:flex-start;height:34px;padding:0 14px 0 10px;border-radius:17px;background:#E6F5EE;color:#0B6B43;font-size:17px;font-weight:500}
     .eub-compare svg{flex:none}
